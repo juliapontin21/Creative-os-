@@ -411,9 +411,9 @@ function render(){
   if(MODE==='loading'){app.innerHTML=`<div class="wrap"><div class="boot"><div><span class="rec-dot"></span></div><div>Abrindo seu Creative OS…</div></div></div>`;return}
   if(MODE==='login'){app.innerHTML=`<div class="wrap">${vLogin()}</div>`;return}
   if(MODE==='error'){app.innerHTML=`<div class="wrap"><div class="boot"><div class="notice bad">${h(UI._err||'Algo deu errado.')}</div><button class="btn" onclick="location.reload()">Tentar de novo</button></div></div>`;return}
-  const body=({falar:vFalar,inicio:vInicio,roteiros:vRoteiros,ideias:vIdeias,producao:vProducaoMC,calendario:vCalTikTok,ajustes:vAjustes,produtos:vProdutos,mais:vMais,agenda:vCalendario}[UI.view]||vInicio)();
+  const body=({falar:vFalar,inicio:vInicio,roteiros:vRoteiros,ideias:vIdeias,producao:vProducaoMC,calendario:vCalTikTok,ajustes:vAjustes,produtos:vProdutos,mais:vMais,agenda:vCalendario,pendencias:vPendencias}[UI.view]||vInicio)();
   app.innerHTML=`<div class="wrap">${body}</div>
-  <nav class="bottom" aria-label="Navegação"><div class="in">${VIEWS.map(([k,l])=>`<button class="${UI.view===k||(k==='mais'&&['roteiros','ideias','agenda','ajustes'].includes(UI.view))?'on':''}" data-act="go" data-v="${k}">${I[k]}${l}</button>`).join('')}</div></nav>`;
+  <nav class="bottom" aria-label="Navegação"><div class="in">${VIEWS.map(([k,l])=>`<button class="${UI.view===k||(k==='mais'&&['roteiros','ideias','agenda','ajustes','pendencias'].includes(UI.view))?'on':''}" data-act="go" data-v="${k}">${I[k]}${l}</button>`).join('')}</div></nav>`;
   if(UI.detail)renderDetail();
 }
 function reminders(){
@@ -459,12 +459,15 @@ function emptyAll(){return KEYS.every(k=>!S[k].length)}
 
 /* ---------- INÍCIO ---------- */
 function vInicio(){
-  const d=new Date();const R=reminders();const top=R.filter(r=>r.lvl!=='info').slice(0,3);
-  const items=calItems().filter(i=>i.date===TODAY);
+  const d=new Date(),dia_=MC.loaded&&!mcOff();
+  // O "Seu dia" já mostra amostras, atrasos e revisões: os lembretes não repetem.
+  const R=reminders().filter(r=>!(dia_&&/amostra|para você revisar|atrasad/i.test(r.text)));const top=R.filter(r=>r.lvl!=='info').slice(0,3);
+  const dia=UI.dia||TODAY,items=calItems().filter(i=>i.date===dia&&i.kind!=='mc');
   return topBar(`${['Bom dia','Boa tarde','Boa noite'][d.getHours()<12?0:d.getHours()<18?1:2]}, Julia`,fmtD(TODAY),bell())+modeNote()+
-  (top.length?`<div class="sec" style="margin-top:4px"><div class="sec-h"><h2>Lembretes</h2>${R.length>top.length?`<button class="btn ghost sm" data-act="reminders">Ver todos (${R.length})</button>`:''}</div><div class="list">${top.map(remRow).join('')}</div></div>`:'')+
-  mcPainel()+
-  (items.length?`<div class="sec"><div class="sec-h"><h2>Hoje na agenda</h2><button class="btn ghost sm" data-act="go" data-v="calendario">Agenda</button></div><div class="card">${items.map(calRow).join('')}</div></div>`:'');
+  (dia_?seuDia():'')+
+  (top.length?`<div class="sec"><div class="sec-h"><h2>Lembretes</h2>${R.length>top.length?`<button class="btn ghost sm" data-act="reminders">Ver todos (${R.length})</button>`:''}</div><div class="list">${top.map(remRow).join('')}</div></div>`:'')+
+  (items.length?`<div class="sec"><div class="sec-h"><h2>${dia===TODAY?'Hoje':'Neste dia'} na agenda</h2><button class="btn ghost sm" data-act="go" data-v="agenda">Agenda</button></div><div class="card">${items.map(calRow).join('')}</div></div>`:'')+
+  `<details class="sec"><summary class="sec-h" style="cursor:pointer"><h2>Visão da semana</h2><span class="small muted">toque para abrir</span></summary>${mcPainel()}</details>`;
 }
 function calRow(it){
   if(it.kind==='mc')return`<button class="cal-item card tap" style="border:0;padding:8px 0;background:transparent" ${it.act}><span class="time">${h(it.time)||'—'}</span><span class="stripe t-publicacao grow"><b>${h(it.label)}</b><br><span class="small muted">${h(it.sub||'')}</span></span></button>`;
@@ -1960,10 +1963,11 @@ function mcTakeCard(t){
 function mcGravacao(){
   const P=UI.mc.prod;
   let o=`<div class="sec"><div class="tabs">${[['casa','Dentro de casa'],['externa','Externas']].map(([k,l])=>`<button class="${P.local===k?'on':''}" data-act="mc-plocal" data-k="${k}">${l}</button>`).join('')}</div>`;
+  if(P.sessao)return sessaoLista(P.sessao);
   if(!P.cenario){
     const cs=mcCenarios(P.local);
     if(!cs.length)return o+`<div class="empty">Nada para gravar aqui ainda. Depois que você aprovar os roteiros, o Claude monta os takes por cenário.</div></div>`;
-    return o+`<div class="list">${cs.map(c=>{const ts=MC.S.takes.filter(t=>t.cenario===c),pend=ts.filter(t=>t.status!=='recebido').length,cont=MC.S.videos.filter(v=>v.gravacao==='continuo'&&v.cenario===c&&mst(v,'roteiro')==='aprovado'&&mst(v,'captacao')!=='completa').length;return`<button class="card tap" data-act="mc-pcen" data-k="${h(c)}"><div class="row between"><h3>${h(c)}</h3>${pend+cont===0?'<span class="chip ok">Tudo gravado</span>':`<span class="chip acc">${pend+cont} a gravar</span>`}</div><span class="small muted">${pend} take(s) · ${cont} contínuo(s)</span>${ts.length?`<div class="bar acc"><i style="width:${Math.round(100*(ts.length-pend)/ts.length)}%"></i></div>`:''}</button>`}).join('')}</div></div>`;
+    return o+`<div class="list">${cs.map(c=>{const ts=MC.S.takes.filter(t=>t.cenario===c),pend=ts.filter(t=>t.status!=='recebido').length,cont=MC.S.videos.filter(v=>v.gravacao==='continuo'&&v.cenario===c&&mst(v,'roteiro')==='aprovado'&&mst(v,'captacao')!=='completa').length;return`<button class="card tap" data-act="mc-pcen" data-k="${h(c)}"><div class="row between"><h3>${h(c)}</h3>${pend+cont===0?'<span class="chip ok">Tudo gravado</span>':`<span class="chip acc">${pend+cont} a gravar</span>`}</div><span class="small muted">${pend} take(s) · ${cont} contínuo(s)</span>${ts.length?`<div class="bar acc"><i style="width:${Math.round(100*(ts.length-pend)/ts.length)}%"></i></div>`:''}</button>`}).join('')}</div></div>`+sessoesCard();
   }
   mcCont('gravacao',{cenario:P.cenario,produto:P.produto||'',modo:P.modo,local:P.local});
   o+=`<div class="row small"><button class="btn sm ghost" data-act="mc-pcen" data-k="">${P.local==='casa'?'Dentro de casa':'Externas'}</button>›<b>${h(P.cenario)}</b>${P.produto?`›<button class="btn sm ghost" data-act="mc-pprod" data-k="">${h(mProd(P.produto))}</button>`:''}</div>
@@ -2470,9 +2474,97 @@ function vRegras(){
 
 /* ---------- Mais ---------- */
 function vMais(){
-  const it=[['roteiros','Roteiros','Lista, revisão e aprovação'],['ideias','Notas','Ideias, referências e etiquetas'],['agenda','Agenda','Compromissos'],['ajustes','Ajustes','TikTok, conta e regras']];
+  const np=MC.loaded&&!mcOff()?pendencias().length:0;const it=[['pendencias','Pendências',np?`${np} itens travando conteúdo`:'O que trava cada conteúdo'],['roteiros','Roteiros','Lista, revisão e aprovação'],['ideias','Notas','Ideias, referências e etiquetas'],['agenda','Agenda','Compromissos'],['ajustes','Ajustes','TikTok, conta e regras']];
   return topBar('Mais','Outras áreas')+`<div class="sec"><div class="list">${it.map(([v,l,s])=>`<button class="card tap" data-act="go" data-v="${v}"><b>${l}</b><span class="small muted">${s}</span></button>`).join('')}<div class="card" style="opacity:.6"><b>Performance</b><span class="small muted">Em breve: vendas, GMV e vídeos campeões</span></div></div></div>`;
 }
+
+/* ============ SEU DIA, PENDÊNCIAS E SESSÕES DE GRAVAÇÃO ============ */
+UI.dia=null;
+/* Takes "com fala" pedem rosto e cenário montado; "sem fala" são mãos, produto e B-roll. */
+const tkGrupo=t=>/sem fala|narra/i.test(t.tipo||'')||!String(t.fala||'').trim()?'semfala':'fala';
+const TKG={fala:['Com fala (rosto)','🎙'],semfala:['Sem fala (mãos, produto, B-roll)','✋']};
+function sessoes(){
+  const pend=MC.S.takes.filter(t=>t.status!=='recebido'&&t.id!=='T000'),g={};
+  pend.forEach(t=>{const k=(t.local||'casa')+'|'+(t.cenario||'Sem cenário')+'|'+tkGrupo(t);(g[k]=g[k]||{local:t.local||'casa',cenario:t.cenario||'Sem cenário',grupo:tkGrupo(t),takes:[]}).takes.push(t)});
+  return Object.values(g).map(s=>({...s,prods:new Set(s.takes.map(t=>t.produto)).size})).sort((a,b)=>(a.local!=='casa')-(b.local!=='casa')||b.takes.length-a.takes.length);
+}
+function sessoesCard(){
+  const S=sessoes();if(!S.length)return'';
+  return`<div class="sec"><div class="sec-h"><h2>Sessões de gravação</h2><span class="small muted">${S.reduce((n,s)=>n+s.takes.length,0)} takes</span></div><div class="small muted">Grave tudo de um cenário e de um jeito de uma vez, sem trocar a montagem.</div>
+  <div class="list">${S.map(s=>`<button class="card tap" data-act="ses-open" data-k="${h(s.local+'|'+s.cenario+'|'+s.grupo)}" style="gap:2px"><div class="row between"><b>${TKG[s.grupo][1]} ${h(s.cenario)}</b><span class="chip acc">${s.takes.length} take${s.takes.length>1?'s':''}</span></div><span class="small muted">${s.local==='casa'?'Dentro de casa':'Externa'} · ${TKG[s.grupo][0]} · ${s.prods} produto${s.prods>1?'s':''}</span></button>`).join('')}</div></div>`;
+}
+function sessaoLista(key){
+  const [local,cenario,grupo]=key.split('|'),ord={GANCHO:0,PONTE:1,CORPO:2,CTA:3,BROLL:4};
+  const ts=MC.S.takes.filter(t=>t.status!=='recebido'&&t.id!=='T000'&&(t.local||'casa')===local&&(t.cenario||'Sem cenário')===cenario&&tkGrupo(t)===grupo).sort((a,b)=>String(mProd(a.produto)).localeCompare(mProd(b.produto))||(ord[a.etiqueta]??5)-(ord[b.etiqueta]??5)||numSort(a,b));
+  const por={};ts.forEach(t=>(por[t.produto]=por[t.produto]||[]).push(t));
+  return`<div class="sec"><button class="btn ghost sm" data-act="ses-back" style="align-self:flex-start">← Sessões</button><h2>${TKG[grupo][1]} ${h(cenario)}</h2><div class="small muted">${TKG[grupo][0]} · ${ts.length} take${ts.length===1?'':'s'} pendente${ts.length===1?'':'s'}</div>
+  ${Object.entries(por).map(([p,l])=>`<div class="sec-h" style="margin-top:12px"><h3>${h(mProd(p))}</h3><span class="small muted">${l.length}</span></div><div class="list">${l.map(mcTakeCard).join('')}</div>`).join('')||'<div class="notice ok">Tudo desta sessão já foi enviado.</div>'}</div>`;
+}
+
+/* ---------- Central de pendências: o que trava cada conteúdo ---------- */
+function pendencias(){
+  const P=[],add=(grupo,txt,act,lvl='')=>P.push({grupo,txt,act,lvl});
+  pAtivos().forEach(p=>{
+    const falta=[!p.recebidoEm&&'data de recebimento',!p.preco&&'preço',p.comissaoPct==null&&'comissão',!(p.roteiro&&(p.roteiro.beneficios||p.roteiro.descricao))&&'informações para roteiro'].filter(Boolean);
+    if(falta.length)add('Produto sem informações',`<b>${h(p.nome)}</b>: falta ${falta.join(', ')}`,`data-act="pd-open" data-id="${h(p.id)}"`);
+    const z=pPrazo(p);if(z&&!z.ok&&z.nivel!=='ok')add('Amostra perto do vencimento',`<b>${h(p.nome)}</b>: ${z.dias<0?'prazo vencido':`vence em ${z.dias} dia${z.dias===1?'':'s'}`}`,`data-act="pd-open" data-id="${h(p.id)}"`,'bad');
+    if(!pVideos(p).length)add('Produto sem roteiro',`<b>${h(p.nome)}</b>: nenhum roteiro ainda`,`data-act="pd-roteirizar1" data-id="${h(p.id)}"`);
+  });
+  const tkProd={},narProd={},insProd={};
+  MC.S.videos.forEach(v=>{
+    const r=mst(v,'roteiro'),c=mst(v,'captacao'),e=mst(v,'edicao'),pub=mst(v,'publicacao'),t=`<b>${h(v.id)}</b> · ${h(mProd(v.produto))}`;
+    if(pub==='postado')return;
+    if(r!=='aprovado'){add('Roteiro aguardando você',t,`data-act="mc-revfilt"`);return}
+    if(e==='em_revisao'){add('Edição para você revisar',t,`data-act="mc-ed" data-id="${h(v.id)}"`,'warn');return}
+    if(e==='editado'){
+      if(vAtrasado(v))add('Publicação atrasada',`${t} (era ${fmtShort(v.publicacao.data)})`,`data-act="cal-dia" data-d="${v.publicacao.data}"`,'warn');
+      else if(!vPub(v)&&pub!=='rascunho')add('Pronto sem data',t,`data-act="go" data-v="calendario"`);
+      return}
+    if(c!=='completa'){
+      const tk=arr(v.takes).filter(id=>{const x=mById('takes',id);return x&&x.status!=='recebido'}).length,ins=[...arr(v.insercoes),...arr(v.insercoesTakes)].filter(id=>{const x=mById('insercoes',id);return x&&x.status!=='recebido'}).length;
+      const acc=(o,n)=>{const g=o[v.produto]=o[v.produto]||{v:0,n:0};g.v++;g.n+=n};
+      if(tk)acc(tkProd,tk);if(v.narracao&&v.narracao.precisa&&v.narracao.status!=='recebida')acc(narProd,1);if(ins)acc(insProd,ins);
+      if(tk||ins||(v.narracao&&v.narracao.precisa&&v.narracao.status!=='recebida'))return}
+    if(!['fila','em_edicao'].includes(e))add('Edição pendente',`${t}: gravado, falta mandar pra edição`,`data-act="mc-ed" data-id="${h(v.id)}"`);
+  });
+  const porProd=(o,grupo,un,act)=>Object.entries(o).sort((x,y)=>y[1].n-x[1].n).forEach(([p,g])=>add(grupo,`<b>${h(mProd(p))}</b>: ${g.n} ${g.n>1?un.replace('ção','ções').replace(/e$/,'es').replace(/([^s])$/,'$1s'):un} · trava ${g.v} vídeo${g.v>1?'s':''}`,act));
+  porProd(tkProd,'Takes pendentes','take',`data-act="go" data-v="producao"`);
+  porProd(narProd,'Narração pendente','narração',`data-act="mc-parea" data-k="narracoes"`);
+  porProd(insProd,'Inserções pendentes','inserção',`data-act="mc-parea" data-k="insercoes"`);
+  return P;
+}
+const PEND_ORD=['Amostra perto do vencimento','Publicação atrasada','Edição para você revisar','Roteiro aguardando você','Produto sem informações','Produto sem roteiro','Takes pendentes','Narração pendente','Inserções pendentes','Edição pendente','Pronto sem data'];
+function vPendencias(){
+  let o=topBar('Pendências','O que trava cada conteúdo');const off=mcOff();if(off)return o+off;
+  const P=pendencias(),g={};P.forEach(x=>(g[x.grupo]=g[x.grupo]||[]).push(x));
+  if(!P.length)return o+'<div class="notice ok" style="margin-top:12px">Nada travado agora.</div>';
+  return o+PEND_ORD.filter(k=>g[k]).map(k=>`<details class="sec card" ${['Amostra perto do vencimento','Publicação atrasada','Edição para você revisar'].includes(k)?'open':''}><summary class="row between" style="cursor:pointer"><b>${k}</b><span class="chip ${g[k][0].lvl}">${g[k].length}</span></summary><div class="list" style="margin-top:8px">${g[k].slice(0,60).map(x=>`<button class="mc-item" ${x.act} style="padding:8px 2px"><span class="grow small">${x.txt}</span><span class="muted">›</span></button>`).join('')}${g[k].length>60?`<div class="small muted">+${g[k].length-60}</div>`:''}</div></details>`).join('');
+}
+
+/* ---------- Seu dia (Início) ---------- */
+function seuDia(){
+  const d=UI.dia||TODAY,vs=vidsOn(d),post=vs.filter(v=>mst(v,'publicacao')==='postado').length,meta=metaDia(d),e=estoque();
+  const pub=vs.filter(v=>mst(v,'publicacao')!=='postado').length;
+  const edFila=MC.S.videos.filter(v=>['fila','em_edicao','pronto'].includes(mst(v,'edicao'))).length,rev=MC.S.videos.filter(v=>mst(v,'edicao')==='em_revisao').length;
+  const nar=MC.S.videos.filter(v=>v.narracao&&v.narracao.precisa&&v.narracao.status!=='recebida'&&mst(v,'roteiro')==='aprovado').length;
+  const S=sessoes(),tk=S.reduce((n,s)=>n+s.takes.length,0);
+  const alertas=[];
+  pAtivos().forEach(p=>{const z=pPrazo(p);if(z&&!z.ok&&z.nivel!=='ok'&&z.dias<=3)alertas.push(['bad',`<b>${h(p.nome)}</b>: ${z.dias<0?'amostra vencida':`amostra vence em ${z.dias} dia${z.dias===1?'':'s'}`}. Priorize o 1º vídeo publicado.`,`data-act="pd-open" data-id="${h(p.id)}"`])});
+  const atr=MC.S.videos.filter(vAtrasado).length;if(atr)alertas.push(['warn',`<b>${atr} postage${atr>1?'ns':'m'} atrasada${atr>1?'s':''}</b> para redistribuir.`,`data-act="cal-atrasados"`]);
+  if(e.cobre<e.dias)alertas.push(['warn',`<b>Estoque baixo:</b> os vídeos prontos cobrem ${e.cobre} de ${e.dias} dias (faltam ${e.deficit}).`,`data-act="go" data-v="calendario"`]);
+  pAtivos().filter(p=>p.potencial).forEach(p=>alertas.push(['ok',`<b>${h(p.nome)}</b>: ${p.potencial==='viral'?'viralizou':'vendendo bem'}. Oportunidade de regravar.`,`data-act="pd-open" data-id="${h(p.id)}"`]));
+  const box=(n,l,act)=>`<button class="kpi card tap" ${act}><b>${n}</b><span>${l}</span></button>`;
+  return`<div class="sec" style="margin-top:4px"><div class="row between"><button class="icon-btn" data-act="dia-n" data-n="-1" aria-label="Dia anterior">‹</button><h2>${d===TODAY?'Seu dia':fmtD(d)}</h2><button class="icon-btn" data-act="dia-n" data-n="1" aria-label="Próximo dia">›</button></div>
+  <div class="card" style="gap:6px"><div class="row between"><b>Postagens ${d===TODAY?'de hoje':'do dia'}</b><span class="mono">${post}/${meta}</span></div><div class="bar ${post>=meta?'':'acc'}"><i style="width:${Math.min(100,Math.round(100*post/Math.max(1,meta)))}%"></i></div><div class="small muted">${vs.length} programada${vs.length===1?'':'s'} · ${Math.max(0,meta-post)} para bater a meta</div></div>
+  <div class="kpis">${box(pub,'Publicar',`data-act="cal-dia" data-d="${d}"`)}${box(tk,'Takes a gravar',`data-act="go" data-v="producao"`)}${box(edFila,'Para editar',`data-act="mc-parea" data-k="edicao"`)}${box(rev,'Edições p/ revisar',`data-act="mc-parea" data-k="edicao"`)}${box(nar,'Narrações',`data-act="mc-parea" data-k="narracoes"`)}${box(e.prontos,'Prontos (estoque)',`data-act="go" data-v="calendario"`)}</div>
+  ${alertas.length?`<div class="list" style="margin-top:10px">${alertas.slice(0,6).map(([l,t,a])=>`<button class="notice ${l==='ok'?'ok':l==='bad'?'bad':''} card tap" style="border:0;text-align:left;display:block" ${a}>${t}</button>`).join('')}</div>`:''}
+  <button class="btn sm" data-act="go" data-v="pendencias" style="align-self:flex-start;margin-top:8px">Ver central de pendências</button></div>`;
+}
+Object.assign(ACT,{
+  'dia-n':d=>{UI.dia=addDays(UI.dia||TODAY,Number(d.n));render()},
+  'ses-open':d=>{UI.mc.prod.sessao=d.k;UI.mc.prod.area='gravacao';if(UI.view!=='producao')go('producao');else{render();window.scrollTo(0,0)}},
+  'ses-back':()=>{UI.mc.prod.sessao=null;render()}
+});
 
 /* ============ CALENDÁRIO DO TIKTOK (publicações) ============ */
 /* Mostra os vídeos do Meu Criativo com data de postagem, a meta do dia, atrasados, estoque e a fila de prontos sem data. */
