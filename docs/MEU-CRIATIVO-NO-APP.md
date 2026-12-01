@@ -43,11 +43,12 @@ Cada produto é `mc_docs` com `col = 'produtos'` (ids `P01`, `P02`…). Além de
 
 | Campo | O que é |
 |---|---|
-| `nome`, `marca`, `categoria` (Skincare, Beleza, Casa, Cabelo), `subcategoria` | Identificação |
+| `nome`, `marca`, `categoria` (Skincare, Beleza, Casa, Cabelo, Moda), `subcategoria` | Identificação |
 | `foto` | Imagem pequena (data URL JPEG ~360 px) |
-| `recebidoEm` (AAAA-MM-DD), `prazoOficial` | Prazo da amostra: recebimento + 15 dias, ou o oficial se vier antes |
+| `recebidoEm` (AAAA-MM-DD), `prazoOficial` | Prazo da amostra: recebimento + 15 dias, ou o oficial se vier antes. Com `origem = compra` não há prazo |
 | `link` | Link no TikTok Shop |
 | `preco`, `comissaoPct`, `promocao` (true/false), `precoPromo`, `origem` (amostra, compra, parceria) | Comercial; a comissão por venda é calculada no app |
+| `obs`, `variacaoRecebida` | Observações livres (prioridade, onde gravar) e cor/tamanho recebido |
 | `disponibilidade` | `disponivel`, `acabando` ou `acabou` |
 | `arquivado` | true tira das filas, preserva o histórico |
 | `roteiro` | `{descricao, composicao, beneficios, diferenciais, modoUso, dores, publico, objecoes, restricoes, narrativas}` |

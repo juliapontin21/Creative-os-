@@ -2242,7 +2242,7 @@ function mcCalItems(){
 /* Regras editáveis em Ajustes → Regras (doc config/regras). */
 const REG_DEF={prazoDias:15,metaPorProduto:20,comissaoAlta:10,viralViews:30000,replicacoes:10,vendasDia:5,vendasDias:10,semPostarDias:15,maxPorDia:5,estoqueDias:7,gravacaoDiasSemana:2,edicaoJanela:'18h às 22h',metaDiaAte:30,metaDiaAteData:'2026-12-31',metaDiaDepois:15};
 const REG=()=>Object.assign({},REG_DEF,MC.regras||{});
-const CATS=['Skincare','Beleza','Casa','Cabelo'];
+const CATS=['Skincare','Beleza','Casa','Cabelo','Moda'];
 const DISP={disponivel:['Disponível','ok'],acabando:['Acabando','warn'],acabou:['Acabou','bad']};
 const ORIG={amostra:'Amostra',compra:'Compra própria',parceria:'Parceria'};
 const RF=[['descricao','Descrição do produto'],['composicao','Ingredientes e composição'],['beneficios','Principais benefícios'],['diferenciais','Diferenciais competitivos'],['modoUso','Modo de utilização'],['dores','Dores do consumidor'],['publico','Público-alvo'],['objecoes','Objeções de compra'],['restricoes','Restrições de comunicação'],['narrativas','Ideias de narrativas']];
@@ -2261,7 +2261,8 @@ function pStats(p){
 }
 /* Prazo: recebimento + 15 dias (ou o prazo oficial da amostra, se vier antes). Só cumpre com a 1ª publicação. */
 function pPrazo(p,s){
-  if(!p.recebidoEm)return null;
+  // O prazo de 15 dias é da amostra: compra própria não tem.
+  if(!p.recebidoEm||p.origem==='compra')return null;
   let lim=addDays(p.recebidoEm,REG().prazoDias);
   if(p.prazoOficial&&p.prazoOficial<lim)lim=p.prazoOficial;
   if((s||pStats(p)).post>0)return{lim,ok:true};
@@ -2341,8 +2342,9 @@ function pFicha(p){
       <div class="small">Recebido em ${fmtD(p.recebidoEm)} · prazo ${fmtD(z.lim)}${z.ok?'':z.dias>=0?` (faltam ${z.dias} dia${z.dias===1?'':'s'})`:` (passou ${-z.dias} dia${z.dias===-1?'':'s'})`}</div>
       ${['Produto cadastrado',s.roteiros?'Primeiro roteiro criado':'',s.gravado?'Primeiro vídeo gravado':'',s.editados?'Primeiro vídeo editado':'',s.post?'Primeiro vídeo publicado':''].map((x,i)=>{const L=['Produto cadastrado','Primeiro roteiro criado','Primeiro vídeo gravado','Primeiro vídeo editado','Primeiro vídeo publicado'][i];return`<div class="small">${x?'✅':'⬜'} ${L}</div>`}).join('')}
       <div class="small muted">O prazo só conta como cumprido com o primeiro vídeo publicado.</div></div>`;
+    else if(p.origem==='compra')o+=`<div class="notice info">Compra própria: sem prazo de amostra.</div>`;
     else o+=`<div class="notice">Sem data de recebimento: preencha para o app controlar o prazo de ${REG().prazoDias} dias.</div>`;
-    o+=`<div class="card"><div class="row between"><h3>Cadastro</h3><button class="btn sm" data-act="pd-edit" data-id="${h(p.id)}">Editar</button></div>${mcKv({marca:p.marca,categoria:p.categoria,subcategoria:p.subcategoria,link:p.link,origem:ORIG[p.origem]||p.origem,promocao:p.promocao?'Sim':'',preco_promocional:p.precoPromo?brl(p.precoPromo):'',prazo_oficial:p.prazoOficial?fmtD(p.prazoOficial):''})}</div>
+    o+=`<div class="card"><div class="row between"><h3>Cadastro</h3><button class="btn sm" data-act="pd-edit" data-id="${h(p.id)}">Editar</button></div>${mcKv({marca:p.marca,categoria:p.categoria,subcategoria:p.subcategoria,link:p.link,origem:ORIG[p.origem]||p.origem,promocao:p.promocao?'Sim':'',preco_promocional:p.precoPromo?brl(p.precoPromo):'',prazo_oficial:p.prazoOficial?fmtD(p.prazoOficial):'',variação_recebida:p.variacaoRecebida,observações:p.obs})}</div>
     <div class="card"><h3>Para roteirização</h3>${mcKv(Object.fromEntries(RF.map(([k,l])=>[l,(p.roteiro||{})[k]])))}</div>
     ${arr(p.referencias).length?`<div class="card"><h3>Referências de outros criadores</h3>${p.referencias.map(r=>`<div class="small" style="padding:6px 0;border-top:1px solid var(--line)">${r.link?`<a href="${h(r.link)}" target="_blank" rel="noopener" style="color:var(--accent);word-break:break-all">${h(r.criador||r.link)}</a>`:h(r.criador||'')} ${r.gancho?`· <b>${h(r.gancho)}</b>`:''} ${r.obs?`<br><span class="muted">${h(r.obs)}</span>`:''}</div>`).join('')}</div>`:''}
     ${p.banco1?`<details class="card"><summary><b>Conhecimento do produto</b> (Meu Criativo)</summary>${mcKv(p.banco1)}</details>`:''}${p.banco2?`<details class="card"><summary><b>Curadoria criativa</b> (Meu Criativo)</summary>${mcKv(p.banco2)}</details>`:''}
@@ -2386,6 +2388,7 @@ function pForm(p){
   ${f('precoPromo','Preço promocional (R$)',p.precoPromo,'number','step="0.01" min="0"')}
   <label class="f">Origem<select id="pf-origem">${Object.entries(ORIG).map(([k,l])=>`<option value="${k}" ${(p.origem||'amostra')===k?'selected':''}>${l}</option>`).join('')}</select></label>
   ${f('prazoOficial','Prazo oficial da amostra (se houver)',p.prazoOficial,'date')}
+  <label class="f">Observações<textarea id="pf-obs" style="min-height:50px" placeholder="Ex.: sem pressa, gravar na academia">${h(p.obs||'')}</textarea></label>
   <h3>Para roteirização</h3>${RF.map(([k,l])=>`<label class="f">${l}<textarea id="pf-r-${k}" style="min-height:60px">${h(r[k]||'')}</textarea></label>`).join('')}
   <h3>Referências de outros criadores</h3><div class="small muted">Uma por linha: link | criador | gancho | observação</div>
   <textarea id="pf-refs" style="min-height:70px">${h(arr(p.referencias).map(x=>[x.link,x.criador,x.gancho,x.obs].map(y=>y||'').join(' | ')).join('\n'))}</textarea>
@@ -2396,7 +2399,7 @@ async function pSalvar(id){
   const nome=g('nome');if(!nome)return toast('Coloque o nome do produto.');
   const roteiro={};RF.forEach(([k])=>{const v=g('r-'+k);if(v)roteiro[k]=v});
   const referencias=g('refs').split('\n').map(l=>l.split('|').map(x=>x.trim())).filter(a=>a.some(Boolean)).map(([link,criador,gancho,obs])=>({link,criador,gancho,obs}));
-  const data={nome,marca:g('marca'),categoria:g('categoria'),subcategoria:g('subcategoria'),recebidoEm:g('recebidoEm'),link:g('link'),preco:n('preco'),comissaoPct:n('comissaoPct'),promocao:!!document.getElementById('pf-promocao')?.checked,precoPromo:n('precoPromo'),origem:g('origem'),prazoOficial:g('prazoOficial'),foto:g('foto'),roteiro,referencias,atualizadoEm:TODAY};
+  const data={nome,marca:g('marca'),categoria:g('categoria'),subcategoria:g('subcategoria'),recebidoEm:g('recebidoEm'),link:g('link'),preco:n('preco'),comissaoPct:n('comissaoPct'),promocao:!!document.getElementById('pf-promocao')?.checked,precoPromo:n('precoPromo'),origem:g('origem'),prazoOficial:g('prazoOficial'),obs:g('obs'),foto:g('foto'),roteiro,referencias,atualizadoEm:TODAY};
   const old=id&&mById('produtos',id);
   if(old){
     const mud=[];if(old.preco!==data.preco)mud.push(`preço ${brl(old.preco)} → ${brl(data.preco)}`);if(old.comissaoPct!==data.comissaoPct)mud.push(`comissão ${old.comissaoPct??'—'}% → ${data.comissaoPct??'—'}%`);if(!!old.promocao!==data.promocao)mud.push(data.promocao?'entrou em promoção':'saiu da promoção');
@@ -2569,7 +2572,7 @@ Object.assign(ACT,{
 /* ============ CALENDÁRIO DO TIKTOK (publicações) ============ */
 /* Mostra os vídeos do Meu Criativo com data de postagem, a meta do dia, atrasados, estoque e a fila de prontos sem data. */
 UI.cal={modo:'mes',base:null,sel:null,prontos:true};
-const CAT_COR={Skincare:'#7C4DFF',Beleza:'#C0175A',Casa:'#0B7F62',Cabelo:'#A35F00'};
+const CAT_COR={Skincare:'#7C4DFF',Beleza:'#C0175A',Casa:'#0B7F62',Cabelo:'#A35F00',Moda:'#2F6FB2'};
 const metaDia=d=>{const r=REG();return d<=r.metaDiaAteData?Number(r.metaDiaAte):Number(r.metaDiaDepois)};
 const PUBST=['programar','agendado','postado','rascunho'];
 const vPub=v=>PUBST.includes(mst(v,'publicacao'))&&v.publicacao&&v.publicacao.data;
