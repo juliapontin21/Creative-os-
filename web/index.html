@@ -2225,7 +2225,7 @@ const CATS=['Skincare','Beleza','Casa','Cabelo'];
 const DISP={disponivel:['Disponível','ok'],acabando:['Acabando','warn'],acabou:['Acabou','bad']};
 const ORIG={amostra:'Amostra',compra:'Compra própria',parceria:'Parceria'};
 const RF=[['descricao','Descrição do produto'],['composicao','Ingredientes e composição'],['beneficios','Principais benefícios'],['diferenciais','Diferenciais competitivos'],['modoUso','Modo de utilização'],['dores','Dores do consumidor'],['publico','Público-alvo'],['objecoes','Objeções de compra'],['restricoes','Restrições de comunicação'],['narrativas','Ideias de narrativas']];
-UI.pd={f:{cat:'',disp:'',st:'',q:'',chip:''},sel:{},open:null,tab:'geral',arq:false};
+UI.pd={f:{cat:'',disp:'',st:'',q:'',chip:''},sel:{},open:null,tab:'geral',arq:false,ant:false};
 const brl=n=>n==null||n===''||isNaN(n)?'—':Number(n).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
 const pComissao=p=>{const pr=Number(p.precoPromo&&p.promocao?p.precoPromo:p.preco),pc=Number(p.comissaoPct);return pr&&pc?pr*pc/100:null};
 function pVideos(p){return MC.S.videos.filter(v=>v.produto===p.id)}
@@ -2269,14 +2269,15 @@ function pScore(p){
   return[base,z&&!z.ok?z.dias:999,p.recebidoEm||'9999'];
 }
 const pCmp=(a,b)=>{const x=pScore(a),y=pScore(b);for(let i=0;i<3;i++){if(x[i]<y[i])return-1;if(x[i]>y[i])return 1}return numSort(a,b)};
-const pAtivos=()=>MC.S.produtos.filter(p=>!p.arquivado);
+const pNovo=p=>!!p.cadastradoEm;
+const pAtivos=()=>MC.S.produtos.filter(p=>pNovo(p)&&!p.arquivado);
 
 /* ---------- lista / dashboard ---------- */
 function vProdutos(){
   let o=topBar('Produtos','Gestão e prioridade de gravação',`<button class="icon-btn" data-act="pd-novo" aria-label="Cadastrar produto">＋</button>`);
   const off=mcOff();if(off)return o+off;
   if(UI.pd.open&&mById('produtos',UI.pd.open))return o+pFicha(mById('produtos',UI.pd.open));
-  const F=UI.pd.f,all=UI.pd.arq?MC.S.produtos.filter(p=>p.arquivado):pAtivos();
+  const F=UI.pd.f,ant=MC.S.produtos.filter(p=>!pNovo(p)),all=UI.pd.ant?ant:UI.pd.arq?MC.S.produtos.filter(p=>pNovo(p)&&p.arquivado):pAtivos();
   const info=all.map(p=>({p,...pMotivos(p)}));
   const kp=[['ativos','Produtos ativos',info.length],['vencer','Amostras a vencer',info.filter(x=>x.z&&!x.z.ok&&x.z.nivel!=='ok').length],['nunca','Nunca gravados',info.filter(x=>!x.s.gravado).length],['regravar','Regravação indicada',info.filter(x=>x.p.potencial).length],['meta','Meta atingida',info.filter(x=>x.s.post>=REG().metaPorProduto).length]];
   const q=norm(F.q);
@@ -2288,10 +2289,10 @@ function vProdutos(){
   <div class="sec"><input type="search" id="pd-q" placeholder="Buscar produto ou marca" value="${h(F.q)}">
   <div class="row" style="flex-wrap:nowrap"><select id="pd-cat"><option value="">Todas as categorias</option>${CATS.concat([...new Set(MC.S.produtos.map(p=>p.categoria).filter(c=>c&&!CATS.includes(c)))]).map(c=>`<option ${F.cat===c?'selected':''}>${h(c)}</option>`).join('')}</select>
   <select id="pd-disp"><option value="">Qualquer disponibilidade</option>${Object.entries(DISP).map(([k,d])=>`<option value="${k}" ${F.disp===k?'selected':''}>${d[0]}</option>`).join('')}</select></div>
-  <div class="scroll-x">${[['comissao','Comissão alta'],['promo','Em promoção']].map(([k,l])=>`<button class="chip btn ${F.chip===k?'on':''}" data-act="pd-chip" data-k="${F.chip===k?'':k}">${l}</button>`).join('')}<button class="chip btn ${UI.pd.arq?'on':''}" data-act="pd-arqv">${UI.pd.arq?'Ver ativos':'Arquivados'}</button></div></div>`;
+  <div class="scroll-x">${[['comissao','Comissão alta'],['promo','Em promoção']].map(([k,l])=>`<button class="chip btn ${F.chip===k?'on':''}" data-act="pd-chip" data-k="${F.chip===k?'':k}">${l}</button>`).join('')}<button class="chip btn ${UI.pd.arq?'on':''}" data-act="pd-arqv">${UI.pd.arq?'Ver ativos':'Arquivados'}</button>${ant.length?`<button class="chip btn ${UI.pd.ant?'on':''}" data-act="pd-ant">Produtos anteriores (${ant.length})</button>`:''}</div></div>${UI.pd.ant?'<div class="notice info">Produtos que já estavam no app antes da gestão de produtos. Eles ficam como estão e não entram nas prioridades nem nos alertas.</div>':''}`;
   if(nsel)o+=`<div class="notice info" style="position:sticky;top:64px;z-index:5"><span class="grow"><b>${nsel}</b> selecionado${nsel>1?'s':''}</span><button class="btn sm pri" data-act="pd-roteirizar">Pedir roteiros</button><button class="btn sm ghost" data-act="pd-limpasel">Limpar</button></div>`;
-  o+=`<div class="sec"><div class="sec-h"><h2>${UI.pd.arq?'Arquivados':'Ordenado por prioridade'}</h2><span class="small muted">${L.length}</span></div>`;
-  if(!MC.S.produtos.length)return o+`<div class="empty">Nenhum produto ainda. Toque em ＋ para cadastrar o primeiro.</div></div>`;
+  o+=`<div class="sec"><div class="sec-h"><h2>${UI.pd.ant?'Produtos anteriores':UI.pd.arq?'Arquivados':'Ordenado por prioridade'}</h2><span class="small muted">${L.length}</span></div>`;
+  if(!all.length&&!UI.pd.ant&&!UI.pd.arq)return o+`<div class="empty">Nenhum produto cadastrado na gestão ainda. Toque em ＋ para cadastrar o próximo produto que chegar.</div></div>`;
   o+=`<div class="pd-grid">${L.map(pCard).join('')||'<div class="empty">Nada com esses filtros.</div>'}</div></div>`;
   return o;
 }
@@ -2411,7 +2412,8 @@ Object.assign(ACT,{
   'pd-tab':d=>{UI.pd.tab=d.k;render()},
   'pd-edit':d=>pForm(mById('produtos',d.id)),
   'pd-chip':d=>{UI.pd.f.chip=d.k||'';render()},
-  'pd-arqv':()=>{UI.pd.arq=!UI.pd.arq;render()},
+  'pd-arqv':()=>{UI.pd.arq=!UI.pd.arq;UI.pd.ant=false;render()},
+  'pd-ant':()=>{UI.pd.ant=!UI.pd.ant;UI.pd.arq=false;render()},
   'pd-disp':async d=>{const p=mById('produtos',d.id);if(!p||(p.disponibilidade||'disponivel')===d.k)return;if(await pLog(p,`Disponibilidade: ${DISP[p.disponibilidade||'disponivel'][0]} → ${DISP[d.k][0]}`,{disponibilidade:d.k})){toast('Disponibilidade: '+DISP[d.k][0]);render()}},
   'pd-arq':async d=>{const p=mById('produtos',d.id);const a=!p.arquivado;if(a&&!confirm('Arquivar este produto? Ele sai das filas, mas o histórico fica guardado.'))return;if(await pLog(p,a?'Produto arquivado':'Produto restaurado',{arquivado:a})){toast(a?'Arquivado':'Restaurado');UI.pd.open=null;render()}},
   'pd-limpasel':()=>{UI.pd.sel={};render()},
