@@ -178,6 +178,20 @@ body.is-dragging{overflow:hidden;touch-action:none}
 .boot{display:grid;place-items:center;min-height:60vh;color:var(--muted);text-align:center;gap:10px}
 .sim{font-size:.7rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--warn);background:var(--warn-soft);border-radius:6px;padding:2px 6px}
 .folder{font-family:var(--f-mono);font-size:.74rem;background:var(--sunk);border-radius:8px;padding:8px 10px;overflow-x:auto;white-space:nowrap}
+/* Calendário TikTok */
+.tk-mes{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;margin-top:4px}
+.tk-dia{border:1px solid var(--line);background:var(--surface);border-radius:9px;min-height:74px;padding:4px 3px;display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;min-width:0}
+.tk-dia.out{opacity:.4}.tk-dia.today{border:2px solid var(--accent)}.tk-dia.late{background:#FFF4C2}
+.tk-dia .dn{font-size:.74rem;font-weight:700}
+.tk-n{font-family:var(--f-mono);font-size:.68rem;padding:1px 4px;border-radius:5px;background:var(--sunk);color:var(--muted)}
+.tk-n.part{background:var(--warn-soft);color:var(--warn)}.tk-n.full{background:var(--ok-soft);color:var(--ok)}
+.tk-pl{font-size:.62rem;border:1px dashed var(--accent);color:var(--accent);border-radius:5px;padding:0 3px}
+.tk-cats{display:flex;gap:2px}.tk-cats i{width:6px;height:6px;border-radius:50%}
+.tk-late{font-size:.58rem;font-weight:800;color:#7A5A00}
+.tk-vid{display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-left:4px solid var(--c);background:var(--surface);border-radius:10px;padding:6px 8px;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.tk-vid.late{background:#FFF4C2}.tk-vid.dragging{opacity:.35}
+.tk-open{border:0;background:none;padding:0;text-align:left;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+details.sec.card>summary{list-style:none}
 /* Produtos */
 .pd-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
 .pd-card{gap:8px}.pd-card.pd-off{opacity:.6}
@@ -381,7 +395,7 @@ function render(){
   if(MODE==='loading'){app.innerHTML=`<div class="wrap"><div class="boot"><div><span class="rec-dot"></span></div><div>Abrindo seu Creative OS…</div></div></div>`;return}
   if(MODE==='login'){app.innerHTML=`<div class="wrap">${vLogin()}</div>`;return}
   if(MODE==='error'){app.innerHTML=`<div class="wrap"><div class="boot"><div class="notice bad">${h(UI._err||'Algo deu errado.')}</div><button class="btn" onclick="location.reload()">Tentar de novo</button></div></div>`;return}
-  const body=({falar:vFalar,inicio:vInicio,roteiros:vRoteiros,ideias:vIdeias,producao:vProducaoMC,calendario:vCalendario,ajustes:vAjustes,produtos:vProdutos,mais:vMais,agenda:vCalendario}[UI.view]||vInicio)();
+  const body=({falar:vFalar,inicio:vInicio,roteiros:vRoteiros,ideias:vIdeias,producao:vProducaoMC,calendario:vCalTikTok,ajustes:vAjustes,produtos:vProdutos,mais:vMais,agenda:vCalendario}[UI.view]||vInicio)();
   app.innerHTML=`<div class="wrap">${body}</div>
   <nav class="bottom" aria-label="Navegação"><div class="in">${VIEWS.map(([k,l])=>`<button class="${UI.view===k||(k==='mais'&&['roteiros','ideias','agenda','ajustes'].includes(UI.view))?'on':''}" data-act="go" data-v="${k}">${I[k]}${l}</button>`).join('')}</div></nav>`;
   if(UI.detail)renderDetail();
@@ -859,14 +873,15 @@ function applyDatesPopup(){
 /* ---------- ARRASTAR (toque longo + arrastar; mouse também) ---------- */
 let DRAG=null,PEND=null;
 function dragStart(src,x,y){
+  if(src.dataset.dragVideo){const v=mById('videos',src.dataset.dragVideo);if(!v)return;const g=document.createElement('div');g.className='drag-ghost';g.textContent='📅 '+v.id+' · '+mProd(v.produto);document.body.appendChild(g);DRAG={vid:v.id,from:src.dataset.from,g,src,over:null};src.classList.add('dragging');document.body.classList.add('is-dragging');dragMove(x,y);return}
   const t=byId('takes',src.dataset.dragTake);if(!t)return;
   const g=document.createElement('div');g.className='drag-ghost';g.textContent='🎬 '+t.desc;document.body.appendChild(g);
   DRAG={id:t.id,from:src.dataset.from,g,src,over:null};src.classList.add('dragging');document.body.classList.add('is-dragging');dragMove(x,y);
 }
 function dragMove(x,y){if(!DRAG)return;DRAG.g.style.left=x+'px';DRAG.g.style.top=(y-34)+'px';
   const el=document.elementFromPoint(x,y)?.closest('[data-dropday]');if(DRAG.over&&DRAG.over!==el)DRAG.over.classList.remove('drop-on');if(el){el.classList.add('drop-on');DRAG.over=el}else DRAG.over=null}
-function dragEnd(){if(!DRAG)return;const to=DRAG.over?.dataset.dropday;DRAG.g.remove();DRAG.src.classList.remove('dragging');DRAG.over?.classList.remove('drop-on');document.body.classList.remove('is-dragging');const {id,from}=DRAG;DRAG=null;UI._justDragged=Date.now();if(to&&to!==from)moveTakes([id],to)}
-function pendStart(e,x,y){const src=e.target.closest('[data-drag-take]');if(!src||e.target.closest('.chk,button:not(.tdesc)'))return;PEND={src,x,y,timer:setTimeout(()=>{if(PEND){dragStart(PEND.src,PEND.x,PEND.y);PEND=null}},380)}}
+function dragEnd(){if(!DRAG)return;const to=DRAG.over?.dataset.dropday;DRAG.g.remove();DRAG.src.classList.remove('dragging');DRAG.over?.classList.remove('drop-on');document.body.classList.remove('is-dragging');const {id,from,vid}=DRAG;DRAG=null;UI._justDragged=Date.now();if(vid){if(to!==undefined&&to!==from)calMover(vid,to);return}if(to&&to!==from)moveTakes([id],to)}
+function pendStart(e,x,y){const src=e.target.closest('[data-drag-take],[data-drag-video]');if(!src||e.target.closest('.chk,button:not(.tdesc):not(.tk-open)'))return;PEND={src,x,y,timer:setTimeout(()=>{if(PEND){dragStart(PEND.src,PEND.x,PEND.y);PEND=null}},380)}}
 function pendCancel(){if(PEND){clearTimeout(PEND.timer);PEND=null}}
 document.addEventListener('touchstart',e=>{const p=e.touches[0];pendStart(e,p.clientX,p.clientY)},{passive:true});
 document.addEventListener('touchmove',e=>{const p=e.touches[0];if(DRAG){e.preventDefault();dragMove(p.clientX,p.clientY)}else if(PEND&&Math.hypot(p.clientX-PEND.x,p.clientY-PEND.y)>10)pendCancel()},{passive:false});
@@ -875,7 +890,7 @@ document.addEventListener('touchcancel',()=>{pendCancel();dragEnd()});
 document.addEventListener('mousedown',e=>{if(e.button===0)pendStart(e,e.clientX,e.clientY)});
 document.addEventListener('mousemove',e=>{if(DRAG)dragMove(e.clientX,e.clientY);else if(PEND&&Math.hypot(e.clientX-PEND.x,e.clientY-PEND.y)>6)pendCancel()});
 document.addEventListener('mouseup',()=>{pendCancel();dragEnd()});
-document.addEventListener('contextmenu',e=>{if(e.target.closest('[data-drag-take]'))e.preventDefault()});
+document.addEventListener('contextmenu',e=>{if(e.target.closest('[data-drag-take],[data-drag-video]'))e.preventDefault()});
 /* ---------- PROJETOS, PRODUTOS, INDICADORES ---------- */
 function vProjetos(){
   const tab=UI.projTab;
@@ -2197,7 +2212,9 @@ function mcCalItems(){
   const out=[];
   arr(UI.tt?.drafts).forEach(r=>{if(!r.sent_at||['erro','ignorado','substituido'].includes(r.status))return;const d=iso(new Date(r.sent_at));out.push({kind:'mc',type:'publicacao',date:d,time:'',label:(r.status==='publicado'?'Publicado: ':'Rascunho: ')+[r.video_code,r.product].filter(Boolean).join(' · '),sub:r.status==='publicado'?'Publicado no TikTok':'Rascunho no TikTok · cole a legenda e publique',act:'data-act="go-tt"'})});
   const inTT=new Set(arr(UI.tt?.drafts).map(r=>r.video_code).filter(Boolean));
-  MC.S.videos.forEach(v=>{const d=v.publicacao&&v.publicacao.data;if(!d||inTT.has(v.id))return;out.push({kind:'mc',type:'publicacao',date:String(d).slice(0,10),time:v.publicacao.hora||'',label:'Postar: '+v.id+' · '+mProd(v.produto),sub:MST.publicacao[mst(v,'publicacao')]?.[0]||'',act:`data-act="mc-ed" data-id="${h(v.id)}"`})});
+  const porDia={};MC.S.videos.forEach(v=>{const d=v.publicacao&&v.publicacao.data;if(!d||inTT.has(v.id))return;(porDia[String(d).slice(0,10)]=porDia[String(d).slice(0,10)]||[]).push(v)});
+  Object.entries(porDia).forEach(([d,vs])=>out.push({kind:'mc',type:'publicacao',date:d,time:'',label:`TikTok: ${vs.length} postage${vs.length>1?'ns':'m'}`,sub:[...new Set(vs.map(v=>mProd(v.produto)))].slice(0,3).join(' · '),act:`data-act="cal-dia" data-d="${d}"`}));
+  if(false)MC.S.videos.forEach(v=>{const d=v.publicacao&&v.publicacao.data;if(!d||inTT.has(v.id))return;out.push({kind:'mc',type:'publicacao',date:String(d).slice(0,10),time:v.publicacao.hora||'',label:'Postar: '+v.id+' · '+mProd(v.produto),sub:MST.publicacao[mst(v,'publicacao')]?.[0]||'',act:`data-act="mc-ed" data-id="${h(v.id)}"`})});
   return out;
 }
 
@@ -2440,6 +2457,131 @@ function vMais(){
   const it=[['roteiros','Roteiros','Lista, revisão e aprovação'],['ideias','Notas','Ideias, referências e etiquetas'],['agenda','Agenda','Compromissos'],['ajustes','Ajustes','TikTok, conta e regras']];
   return topBar('Mais','Outras áreas')+`<div class="sec"><div class="list">${it.map(([v,l,s])=>`<button class="card tap" data-act="go" data-v="${v}"><b>${l}</b><span class="small muted">${s}</span></button>`).join('')}<div class="card" style="opacity:.6"><b>Performance</b><span class="small muted">Em breve: vendas, GMV e vídeos campeões</span></div></div></div>`;
 }
+
+/* ============ CALENDÁRIO DO TIKTOK (publicações) ============ */
+/* Mostra os vídeos do Meu Criativo com data de postagem, a meta do dia, atrasados, estoque e a fila de prontos sem data. */
+UI.cal={modo:'mes',base:null,sel:null,prontos:true};
+const CAT_COR={Skincare:'#7C4DFF',Beleza:'#C0175A',Casa:'#0B7F62',Cabelo:'#A35F00'};
+const metaDia=d=>{const r=REG();return d<=r.metaDiaAteData?Number(r.metaDiaAte):Number(r.metaDiaDepois)};
+const PUBST=['programar','agendado','postado','rascunho'];
+const vPub=v=>PUBST.includes(mst(v,'publicacao'))&&v.publicacao&&v.publicacao.data;
+const vidsOn=d=>MC.S.videos.filter(v=>vPub(v)&&String(v.publicacao.data).slice(0,10)===d);
+const vAtrasado=v=>mst(v,'publicacao')==='programar'&&v.publicacao&&v.publicacao.data&&v.publicacao.data<TODAY;
+const vCor=v=>CAT_COR[(mById('produtos',v.produto)||{}).categoria]||'var(--t-pub)';
+const prontosSemData=()=>MC.S.videos.filter(v=>mst(v,'edicao')==='editado'&&!vPub(v)&&!['postado','rascunho'].includes(mst(v,'publicacao'))).sort((a,b)=>{const pa=mById('produtos',a.produto),pb=mById('produtos',b.produto);return(pa&&pb&&pNovo(pa)&&pNovo(pb)?pCmp(pa,pb):0)||numSort(a,b)});
+function prodOrder(){const novos=pAtivos().sort(pCmp).map(p=>p.id),resto=MC.S.produtos.filter(p=>!novos.includes(p.id)&&!p.arquivado&&p.disponibilidade!=='acabou').sort(numSort).map(p=>p.id);return[...novos,...resto]}
+/* Estoque: vídeos editados ainda não postados (com ou sem data futura) × meta dos próximos N dias, respeitando o máximo por produto/dia. */
+function estoque(){
+  const r=REG(),dias=Number(r.estoqueDias)||7,max=Number(r.maxPorDia)||5;
+  const prontos=MC.S.videos.filter(v=>mst(v,'edicao')==='editado'&&!['postado','rascunho'].includes(mst(v,'publicacao'))&&!(vPub(v)&&v.publicacao.data<TODAY));
+  let meta=0;for(let i=0;i<dias;i++)meta+=metaDia(addDays(TODAY,i));
+  const porProd={};prontos.forEach(v=>porProd[v.produto]=(porProd[v.produto]||0)+1);
+  let cobre=0,rest={...porProd};
+  for(let i=0;i<60;i++){const cap=metaDia(addDays(TODAY,i));let feito=0;for(const k of Object.keys(rest)){const n=Math.min(max,rest[k],cap-feito);if(n>0){rest[k]-=n;feito+=n}if(feito>=cap)break}if(feito<cap)break;cobre++}
+  return{prontos:prontos.length,meta,dias,cobre,deficit:Math.max(0,meta-prontos.length)};
+}
+function slotLivre(d,ign){const used=new Set(vidsOn(d).filter(v=>v.id!==ign).map(v=>v.publicacao.hora));for(let m=7*60;m<=23*60+30;m+=30){const hh=String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');if(!used.has(hh))return hh}return''}
+async function calMover(id,to){
+  const v=mById('videos',id);if(!v)return;
+  if(!to){if(await mcSave('videos',id,{status:{...(v.status||{}),publicacao:'aprovado'},publicacao:{...(v.publicacao||{}),data:'',hora:''}})){toast(id+' voltou para Prontos sem data');render()}return}
+  if(mst(v,'publicacao')==='agendado'&&!confirm(id+' já está agendado no TikTok Studio. Mudar a data aqui não muda lá. Continuar?'))return;
+  const max=Number(REG().maxPorDia)||5,mesmo=vidsOn(to).filter(x=>x.produto===v.produto&&x.id!==id).length;
+  if(mesmo>=max)return toast(`${fmtD(to)} já tem ${max} vídeos de ${mProd(v.produto)}. Escolha outro dia.`);
+  const hora=v.publicacao&&v.publicacao.data===to&&v.publicacao.hora?v.publicacao.hora:slotLivre(to,id);
+  const st=mst(v,'publicacao')==='agendado'?'agendado':'programar';
+  if(await mcSave('videos',id,{status:{...(v.status||{}),publicacao:st},publicacao:{...(v.publicacao||{}),data:to,hora}})){toast(`${id} → ${fmtD(to)}${hora?' · '+hora:''}`);render()}
+}
+/* Sugestão de plano (rascunho): distribui os prontos sem data a partir de amanhã, pela prioridade dos produtos, até a meta do dia e no máximo N por produto. */
+function calSugerir(){
+  const max=Number(REG().maxPorDia)||5,fila={};prontosSemData().forEach(v=>(fila[v.produto]=fila[v.produto]||[]).push(v.id));
+  const ordem=prodOrder().filter(p=>fila[p]).concat(Object.keys(fila).filter(p=>!prodOrder().includes(p)));
+  const itens=[],falta=[];let d=addDays(TODAY,1),guard=0;
+  while(ordem.some(p=>fila[p].length)&&guard++<60){
+    let cap=metaDia(d)-vidsOn(d).length;const porP={};vidsOn(d).forEach(v=>porP[v.produto]=(porP[v.produto]||0)+1);
+    let mexeu=true;while(cap>0&&mexeu){mexeu=false;for(const p of ordem){if(cap<=0)break;if(fila[p].length&&(porP[p]||0)<max){itens.push({v:fila[p].shift(),d});porP[p]=(porP[p]||0)+1;cap--;mexeu=true}}}
+    if(cap>0)falta.push({d,n:cap});d=addDays(d,1);
+  }
+  const plano={criadoEm:new Date().toISOString(),itens,falta};
+  MC.estado.plano=plano;if(MC.on)SB.rpc('mc_merge',{p_col:'estado',p_id:'continuar',p_patch:{plano}});
+  toast(itens.length?`Sugestão com ${itens.length} vídeo${itens.length>1?'s':''}. Confira e aprove.`:'Não há vídeos prontos sem data para distribuir.');render();
+}
+async function calAprovar(){
+  const P=MC.estado.plano;if(!P||!P.itens.length)return;
+  if(!confirm(`Aprovar o plano? ${P.itens.length} vídeos ganham data de postagem e vão para a fila "Para programar".`))return;
+  let n=0;for(const it of P.itens){const v=mById('videos',it.v);if(!v||vPub(v))continue;if(await mcSave('videos',it.v,{status:{...(v.status||{}),publicacao:'programar'},publicacao:{...(v.publicacao||{}),data:it.d,hora:slotLivre(it.d,it.v)}}))n++}
+  MC.estado.plano=null;if(MC.on)SB.rpc('mc_merge',{p_col:'estado',p_id:'continuar',p_patch:{plano:null}});toast(n+' vídeos programados');render();
+}
+const planoOn=d=>arr(MC.estado.plano&&MC.estado.plano.itens).filter(i=>i.d===d);
+
+function vCalTikTok(){
+  const C=UI.cal,base=C.base||TODAY,sel=C.sel||TODAY;
+  let o=topBar('Calendário','Postagens do TikTok',`<button class="icon-btn" data-act="go" data-v="agenda" aria-label="Compromissos" title="Compromissos">🗓</button>`);
+  const off=mcOff();if(off)return o+off;
+  const e=estoque(),P=MC.estado.plano;
+  o+=`<div class="card" style="gap:6px"><div class="row between"><b>Estoque de vídeos prontos</b><span class="chip ${e.cobre>=e.dias?'ok':'warn'}">cobre ${e.cobre} de ${e.dias} dias</span></div>
+  <div class="bar ${e.cobre>=e.dias?'':'acc'}"><i style="width:${Math.min(100,Math.round(100*e.prontos/Math.max(1,e.meta)))}%"></i></div>
+  <div class="small muted">${e.prontos} prontos · meta de ${e.meta} para ${e.dias} dias${e.deficit?` · <b style="color:var(--warn)">faltam ${e.deficit}</b>`:''}</div></div>`;
+  if(P&&arr(P.itens).length)o+=`<div class="notice" style="margin-top:10px"><span class="grow"><b>Plano sugerido (rascunho):</b> ${P.itens.length} vídeos de ${fmtShort(P.itens[0].d)} a ${fmtShort(P.itens[P.itens.length-1].d)}.${arr(P.falta).length?` Faltam vídeos para bater a meta em ${P.falta.length} dia${P.falta.length>1?'s':''}.`:''} Aparece tracejado no calendário.</span><button class="btn sm pri" data-act="cal-aprovar">Aprovar</button><button class="btn sm ghost" data-act="cal-descartar">Descartar</button></div>`;
+  o+=`<div class="tabs" style="margin-top:10px">${[['dia','Dia'],['semana','Semana'],['mes','Mês']].map(([k,l])=>`<button class="${C.modo===k?'on':''}" data-act="cal-modo" data-k="${k}">${l}</button>`).join('')}</div>`;
+  const atr=MC.S.videos.filter(vAtrasado);
+  if(atr.length)o+=`<div class="notice" style="margin-top:10px;background:#FFF4C2;color:#7A5A00"><span class="grow"><b>${atr.length} atrasado${atr.length>1?'s':''}</b>: a data passou e não foi postado. Arraste para outro dia.</span><button class="btn sm" data-act="cal-atrasados">Ver</button></div>`;
+  if(C.modo==='mes')o+=calMes(base);else if(C.modo==='semana')o+=calSemana(sel);else o+=calDia(sel);
+  if(C.modo!=='mes')o+=calProntos();
+  return o;
+}
+function calCell(d){
+  const vs=vidsOn(d),m=metaDia(d),pl=planoOn(d).length,a=vs.some(vAtrasado),n=vs.length;
+  const cats=[...new Set(vs.map(vCor))].slice(0,4);
+  return{n,m,pl,a,cats};
+}
+function calMes(base){
+  const [y,mo]=base.split('-').map(Number),first=new Date(y,mo-1,1),start=addDays(iso(first),-((first.getDay()+6)%7)),last=new Date(y,mo,0),end=addDays(iso(last),(7-((last.getDay()+6)%7)-1));
+  let o=`<div class="sec"><div class="row between"><button class="icon-btn" data-act="cal-nav" data-n="-1" aria-label="Mês anterior">‹</button><h2>${MONL[mo-1]} ${y}</h2><button class="icon-btn" data-act="cal-nav" data-n="1" aria-label="Próximo mês">›</button></div>
+  <div class="cal-wd">${['seg','ter','qua','qui','sex','sáb','dom'].map(x=>`<span>${x}</span>`).join('')}</div><div class="tk-mes">`;
+  for(let d=start;d<=end;d=addDays(d,1)){const c=calCell(d),out=d.slice(5,7)!==String(mo).padStart(2,'0'),pct=c.m?c.n/c.m:0;
+    o+=`<button class="tk-dia ${out?'out':''} ${d===TODAY?'today':''} ${c.a?'late':''}" data-act="cal-dia" data-d="${d}" data-dropday="${d}"><span class="dn">${+d.slice(8)}</span>
+    <span class="tk-n ${pct>=1?'full':pct>0?'part':''}">${c.n}/${c.m}</span>${c.pl?`<span class="tk-pl">+${c.pl}</span>`:''}<span class="tk-cats">${c.cats.map(x=>`<i style="background:${x}"></i>`).join('')}</span>${c.a?'<span class="tk-late">atrasado</span>':''}</button>`}
+  o+=`</div><div class="row small muted" style="gap:10px;margin-top:6px">${Object.entries(CAT_COR).map(([k,c])=>`<span><i style="display:inline-block;width:9px;height:9px;border-radius:50%;background:${c}"></i> ${k}</span>`).join('')}<span>+n = plano sugerido</span></div></div>`;
+  return o;
+}
+function vChip(v,d){const p=mById('produtos',v.produto)||{},late=vAtrasado(v);
+  return`<div class="tk-vid ${late?'late':''}" data-drag-video="${h(v.id)}" data-from="${h(d||'')}" style="--c:${vCor(v)}"><span class="grip">⋮⋮</span><button class="grow tk-open" data-act="mc-ed" data-id="${h(v.id)}"><b class="mono">${h(v.id)}</b> <span class="small">${h(p.nome||v.produto||'')}</span>${v.publicacao&&v.publicacao.hora?` <span class="small muted">· ${h(v.publicacao.hora)}</span>`:''}</button>${late?'<span class="chip warn">atrasado</span>':d?mpill('publicacao',mst(v,'publicacao')):'<span class="chip ok">Pronto</span>'}${d?`<button class="btn sm ghost" data-act="cal-tirar" data-id="${h(v.id)}" title="Tirar a data">✕</button>`:''}</div>`}
+function calSemana(d){
+  const ws=addDays(d,-((new Date(d+'T12:00:00').getDay()+6)%7));
+  let o=`<div class="sec"><div class="row between"><button class="icon-btn" data-act="cal-dian" data-n="-7" aria-label="Semana anterior">‹</button><h2>${fmtShort(ws)} – ${fmtShort(addDays(ws,6))}</h2><button class="icon-btn" data-act="cal-dian" data-n="7" aria-label="Próxima semana">›</button></div><div class="small muted">Segure um vídeo e arraste para outro dia.</div><div class="list">`;
+  for(let i=0;i<7;i++){const dd=addDays(ws,i),c=calCell(dd),vs=vidsOn(dd),por={};vs.forEach(v=>(por[v.produto]=por[v.produto]||[]).push(v));
+    o+=`<div class="card wk-day" data-dropday="${dd}" style="gap:6px"><button class="row between" style="border:0;background:none;padding:0" data-act="cal-dia" data-d="${dd}"><b style="${dd===TODAY?'color:var(--accent)':''}">${fmtD(dd)}</b><span class="chip ${c.n>=c.m?'ok':c.n?'warn':''}">${c.n}/${c.m}${c.pl?` · +${c.pl} plano`:''}</span></button>
+    ${Object.entries(por).map(([p,l])=>`<div class="row small" style="gap:6px"><i style="width:9px;height:9px;border-radius:50%;background:${vCor(l[0])}"></i><b>${h(mProd(p))}</b> <span class="muted">${l.length} vídeo${l.length>1?'s':''}${l.some(vAtrasado)?' · atrasado':''}</span></div>`).join('')||'<span class="small muted">Nenhuma postagem · solte um vídeo aqui</span>'}</div>`}
+  return o+`</div></div>`;
+}
+function calDia(d){
+  const vs=vidsOn(d).sort((a,b)=>String(a.publicacao.hora||'99').localeCompare(String(b.publicacao.hora||'99'))),c=calCell(d),pl=planoOn(d);
+  let o=`<div class="sec"><div class="row between"><button class="icon-btn" data-act="cal-dian" data-n="-1" aria-label="Dia anterior">‹</button><h2>${fmtD(d)}</h2><button class="icon-btn" data-act="cal-dian" data-n="1" aria-label="Próximo dia">›</button></div>${weekStripTk(d)}
+  <div class="row between"><b>Postagens: ${c.n}/${c.m}</b>${c.n<c.m?`<span class="small muted">faltam ${c.m-c.n} para a meta</span>`:'<span class="chip ok">meta do dia</span>'}</div>
+  <div class="list" data-dropday="${d}" style="min-height:60px">${vs.map(v=>vChip(v,d)).join('')||'<div class="empty">Nada para postar neste dia. Arraste um vídeo pronto para cá.</div>'}</div>
+  ${pl.length?`<div class="small muted">Plano sugerido para este dia: ${pl.map(i=>h(i.v)).join(', ')}</div>`:''}</div>`;
+  return o;
+}
+function weekStripTk(d){const ws=addDays(d,-((new Date(d+'T12:00:00').getDay()+6)%7));return`<div class="wk-strip">${Array.from({length:7},(_,i)=>{const dd=addDays(ws,i),n=vidsOn(dd).length;return`<button class="wk-pill ${dd===d?'on':''} ${dd===TODAY?'today':''}" data-act="cal-dia" data-d="${dd}" data-dropday="${dd}"><span>${WD[new Date(dd+'T12:00:00').getDay()]}</span><b>${+dd.slice(8)}</b>${n?`<i>${n}</i>`:''}</button>`}).join('')}</div>`}
+function calProntos(){
+  const L=prontosSemData();
+  return`<details class="sec card" ${UI.cal.prontos?'open':''} data-dropday=""><summary class="row between" style="cursor:pointer" data-act="cal-prontos"><b>Prontos sem data</b><span class="chip">${L.length}</span></summary>
+  <div class="small muted" style="margin:6px 0">Vídeos editados que ainda não têm dia. Segure e arraste para um dia da faixa acima${UI.cal.modo==='semana'?' ou da semana':''}. Para tirar a data de um vídeo, arraste ele de volta para cá.</div>
+  <div class="row"><button class="btn sm pri" data-act="cal-sugerir">Sugerir plano automático</button></div>
+  <div class="list" style="margin-top:8px">${L.slice(0,80).map(v=>vChip(v,'')).join('')||'<div class="empty">Nenhum vídeo pronto sem data.</div>'}</div></details>`;
+}
+Object.assign(ACT,{
+  'cal-modo':d=>{UI.cal.modo=d.k;render()},
+  'cal-nav':d=>{const b=UI.cal.base||TODAY,[y,m]=b.split('-').map(Number),n=new Date(y,m-1+Number(d.n),1);UI.cal.base=iso(n);render()},
+  'cal-dia':d=>{UI.cal.sel=d.d;UI.cal.modo='dia';if(UI.view!=='calendario')go('calendario');else{render();window.scrollTo(0,0)}},
+  'cal-dian':d=>{UI.cal.sel=addDays(UI.cal.sel||TODAY,Number(d.n));render()},
+  'cal-tirar':d=>calMover(d.id,''),
+  'cal-sugerir':()=>calSugerir(),
+  'cal-aprovar':()=>calAprovar(),
+  'cal-descartar':()=>{MC.estado.plano=null;if(MC.on)SB.rpc('mc_merge',{p_col:'estado',p_id:'continuar',p_patch:{plano:null}});render()},
+  'cal-prontos':()=>{UI.cal.prontos=!UI.cal.prontos},
+  'cal-atrasados':()=>{const a=MC.S.videos.filter(vAtrasado).map(v=>v.publicacao.data).sort()[0];if(a){UI.cal.sel=a;UI.cal.modo='dia';render()}}
+});
 
 /* ============ MODO WEB (Fase 2): Supabase + Google Drive ============ */
 let SB=null,SESSION=null,WEBCFG=null,GTOK=null;const DRIVE={folders:{},checked:{}};
