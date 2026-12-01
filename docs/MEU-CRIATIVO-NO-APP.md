@@ -6,9 +6,10 @@ Os roteiros, produtos, takes, inserções, ideias e pedidos do Meu Criativo pass
 
 | Aba | O que tem |
 |---|---|
-| **Início** | Lembretes, semana (roteiros registrados, distribuição por produto), indicadores, "Precisam de você", continuar de onde parou, pedidos para o Claude, agenda de hoje |
+| **Início** | **Seu dia** (navega por data): postagens do dia × meta, publicar, takes a gravar, edições, narrações, estoque e alertas (amostra a vencer, atrasados, estoque baixo, viralizou). Embaixo, lembretes, agenda do dia e a visão da semana (recolhida) |
+| **Mais → Pendências** | Central do que trava cada conteúdo: produto sem informações ou sem roteiro, roteiro a aprovar, takes/narração/inserções pendentes (por produto), edição, pronto sem data, publicação atrasada. Cada item leva ao lugar de resolver |
 | **Roteiros** | Lista com busca e filtros, revisão em sequência (aprovar, pedir ajuste, ditar), produtos com os dois bancos |
-| **Produção** | Gravação por cenário (casa/externas → cenário → blocados/contínuos → produto → takes), narrações, inserções, edição. Botão **Subir** envia direto ao Drive; ⟳ confere os envios |
+| **Produção** | **Sessões de gravação** (takes pendentes agrupados por cenário e por com fala/sem fala, de todos os produtos) e gravação por cenário (casa/externas → cenário → blocados/contínuos → produto → takes), narrações, inserções, edição. Botão **Subir** envia direto ao Drive; ⟳ confere os envios |
 | **Notas** | Ideias rápidas e vídeos de referência (como antes), **Ideias de produto** (do Meu Criativo) e plano do mês |
 | **Agenda** | Postagens e compromissos, agora com os rascunhos enviados ao TikTok e as datas de publicação dos roteiros |
 | **⚙ Ajustes** | TikTok (rascunhos) e Conta (backup, importar roteiros do painel) |
