@@ -35,3 +35,28 @@ Saíram: Captar agora e Projetos.
 > - **Envio de arquivos**: a Júlia sobe takes, narrações, contínuos e inserções pelo próprio app (Produção → Subir). Os nomes continuam `MeuCriativo T014 CORPO - …`, `MeuCriativo NAR-V012 - …`, `MeuCriativo VC-V012 - …`, `MeuCriativo X003 - …`, em `Meu Criativo / <produto> / <V012> / Takes brutos` ou `Inserções`. A antiga página de envio não é mais usada.
 > - **Fila de edição**: depois de gravado, a Júlia escolhe no app quais vídeos mandar pra edição (botão **Mandar pra edição**, ou todos os gravados de uma vez). O vídeo fica com `status.edicao = "fila"` e nasce um pedido `editar_video` para o Claude. Quando ela pedir "edita a fila", edite os vídeos com `edicao = "fila"` em ordem (ao começar, `em_edicao`; prévia mandada, `em_revisao`; aprovado e salvo, `editado`). O painel **Edição da semana** (Produção → Edição) mostra quanto já foi editado e quanto falta, no total e por produto.
 > - **TikTok**: o vídeo aprovado é salvo em `Editado` (com o arquivo `V012 - legenda.txt`). Nada vai sozinho para o TikTok: no app, a Júlia toca em **Programar** (`status.publicacao = "programar"`, com `publicacao.data` e `publicacao.hora`; a skill **Agendamento de Post** programa no TikTok Studio e muda para `agendado`) ou em **Mandar pro rascunho** (vai para a caixa de entrada do TikTok e muda para `rascunho`). Quando ela publica, `postado`.
+
+## Produtos (aba Produtos) — campos para o Claude preencher
+
+Cada produto é `mc_docs` com `col = 'produtos'` (ids `P01`, `P02`…). Além de `banco1`/`banco2`, a aba Produtos usa:
+
+| Campo | O que é |
+|---|---|
+| `nome`, `marca`, `categoria` (Skincare, Beleza, Casa, Cabelo), `subcategoria` | Identificação |
+| `foto` | Imagem pequena (data URL JPEG ~360 px) |
+| `recebidoEm` (AAAA-MM-DD), `prazoOficial` | Prazo da amostra: recebimento + 15 dias, ou o oficial se vier antes |
+| `link` | Link no TikTok Shop |
+| `preco`, `comissaoPct`, `promocao` (true/false), `precoPromo`, `origem` (amostra, compra, parceria) | Comercial; a comissão por venda é calculada no app |
+| `disponibilidade` | `disponivel`, `acabando` ou `acabou` |
+| `arquivado` | true tira das filas, preserva o histórico |
+| `roteiro` | `{descricao, composicao, beneficios, diferenciais, modoUso, dores, publico, objecoes, restricoes, narrativas}` |
+| `referencias` | `[{link, criador, gancho, obs}]` — considerar ao roteirizar |
+| `potencial` | `viral` ou `vendas` quando houver dado de performance (regravação indicada) |
+| `metricas` | `{views, interacoes, vendas, gmv, comissao, atualizadoEm}` (fase Performance) |
+| `historico` | `[{em, txt}]` — o app registra mudanças de preço, disponibilidade e arquivamento |
+
+**Cadastro por foto e link (pela conversa):** a Júlia manda a foto e o link; o Claude lê, preenche os campos acima com `mc_merge('produtos','P09', …)` (próximo número livre) e **não inventa** o que não conseguir confirmar. Deixe vazio e diga o que faltou.
+
+**Pedidos `roteirizar`** (botão "Pedir roteiros" na aba Produtos, para um ou vários produtos) trazem quantidade, aparição, estrutura, cenário, complexidade e observações no texto do pedido.
+
+As regras (prazo, meta de 20, comissão alta, viral etc.) ficam em `config/regras` e são editáveis em Ajustes → Regras.

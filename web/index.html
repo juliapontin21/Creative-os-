@@ -194,6 +194,15 @@ body.is-dragging{overflow:hidden;touch-action:none}
 .boot{display:grid;place-items:center;min-height:60vh;color:var(--muted);text-align:center;gap:10px}
 .sim{font-size:.7rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--warn);background:var(--warn-soft);border-radius:6px;padding:2px 6px}
 .folder{font-family:var(--f-mono);font-size:.74rem;background:var(--sunk);border-radius:8px;padding:8px 10px;overflow-x:auto;white-space:nowrap}
+/* Produtos */
+.pd-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+.pd-card{gap:8px}.pd-card.pd-off{opacity:.6}
+.pd-open{display:flex;gap:10px;align-items:center;border:0;background:none;padding:0;text-align:left;min-width:0;flex:1}
+.pd-foto{width:48px;height:48px;border-radius:10px;object-fit:cover;flex:none;background:var(--sunk)}
+.pd-foto.lg{width:72px;height:72px}
+.pd-sem{display:grid;place-items:center;font-family:var(--f-display);font-weight:800;color:var(--muted);font-size:1.2rem}
+.pd-chk{padding:4px 6px 0 0}.pd-chk input{width:20px;height:20px;accent-color:var(--accent)}
+.kpi.pd-on{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
 /* Meu Criativo */
 .mc-id{font-family:var(--f-mono);font-size:.76rem;font-weight:500;color:var(--muted);white-space:nowrap}
 .mc-item{display:flex;gap:10px;align-items:center;padding:11px 2px;border:0;border-top:1px solid var(--line);background:none;text-align:left;width:100%;min-width:0}
@@ -374,21 +383,23 @@ const I={
   ideias:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 00-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0012 3z"/></svg>',
   producao:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="13" height="11" rx="2"/><path d="M16 11l5-3v9l-5-3"/></svg>',
   calendario:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>',
+  produtos:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></svg>',
+  mais:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg>',
   roteiros:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h8l4 4v14H7z"/><path d="M15 3v4h4M10 12h6M10 16h6"/></svg>',
   projetos:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>'
 };
 
 /* ============ RENDER PRINCIPAL ============ */
-const VIEWS=[['inicio','Início'],['roteiros','Roteiros'],['producao','Produção'],['ideias','Notas'],['calendario','Agenda']];
+const VIEWS=[['inicio','Início'],['produtos','Produtos'],['producao','Produção'],['calendario','Calendário'],['mais','Mais']];
 function render(){
   applyCtxs();
   const app=document.getElementById('app');
   if(MODE==='loading'){app.innerHTML=`<div class="wrap"><div class="boot"><div><span class="rec-dot"></span></div><div>Abrindo seu Creative OS…</div></div></div>`;return}
   if(MODE==='login'){app.innerHTML=`<div class="wrap">${vLogin()}</div>`;return}
   if(MODE==='error'){app.innerHTML=`<div class="wrap"><div class="boot"><div class="notice bad">${h(UI._err||'Algo deu errado.')}</div><button class="btn" onclick="location.reload()">Tentar de novo</button></div></div>`;return}
-  const body=({falar:vFalar,inicio:vInicio,roteiros:vRoteiros,ideias:vIdeias,producao:vProducaoMC,calendario:vCalendario,ajustes:vAjustes}[UI.view]||vInicio)();
+  const body=({falar:vFalar,inicio:vInicio,roteiros:vRoteiros,ideias:vIdeias,producao:vProducaoMC,calendario:vCalendario,ajustes:vAjustes,produtos:vProdutos,mais:vMais,agenda:vCalendario}[UI.view]||vInicio)();
   app.innerHTML=`<div class="wrap">${body}</div>
-  <nav class="bottom" aria-label="Navegação"><div class="in">${VIEWS.map(([k,l])=>`<button class="${UI.view===k?'on':''}" data-act="go" data-v="${k}">${I[k]}${l}</button>`).join('')}</div></nav>`;
+  <nav class="bottom" aria-label="Navegação"><div class="in">${VIEWS.map(([k,l])=>`<button class="${UI.view===k||(k==='mais'&&['roteiros','ideias','agenda','ajustes'].includes(UI.view))?'on':''}" data-act="go" data-v="${k}">${I[k]}${l}</button>`).join('')}</div></nav>`;
   if(UI.detail)renderDetail();
 }
 function reminders(){
@@ -416,7 +427,8 @@ function reminders(){
   S.pubs.filter(p=>p.status!=='Publicado'&&p.date>=TODAY&&diffDays(TODAY,p.date)<=1).forEach(p=>{const c=byId('contents',p.contentId);add(92,'acc',`Postar <b>${h(c?.title||'conteúdo')}</b> no ${h(p.platform)} ${rel(p.date)}${p.time?' às '+h(p.time):''}.`,c?open(c):'')});
   S.pubs.filter(p=>p.status!=='Publicado'&&p.date<TODAY).forEach(p=>{const c=byId('contents',p.contentId);add(93,'bad',`Postagem atrasada: <b>${h(c?.title||'conteúdo')}</b> (${fmtShort(p.date)}).`,c?open(c):'')});
   if(OLD)S.contents.forEach(c=>{if(contentConflicts(c).length)add(70,'bad',`Conflito de datas em <b>${h(c.title)}</b>.`,open(c))});
-  if(MC.on){const rv=MC.S.videos.filter(v=>mst(v,'roteiro')==='a_revisar').length,ed=MC.S.videos.filter(v=>mst(v,'edicao')==='em_revisao').length,tt=arr(UI.tt?.drafts).filter(r=>r.status==='no_tiktok').length;
+  if(MC.on){pAtivos().forEach(p=>{const z=pPrazo(p);if(z&&!z.ok&&z.nivel!=='ok')add(z.nivel==='atencao'?86:98,z.nivel==='atencao'?'warn':'bad',`<b>${h(p.nome)}</b>: ${z.dias<0?'prazo da amostra vencido':z.dias===0?'amostra vence hoje':`amostra vence em ${z.dias} dia${z.dias>1?'s':''}`}. Falta o 1º vídeo publicado.`,`data-act="pd-open" data-id="${h(p.id)}"`)});
+    const rv=MC.S.videos.filter(v=>mst(v,'roteiro')==='a_revisar').length,ed=MC.S.videos.filter(v=>mst(v,'edicao')==='em_revisao').length,tt=arr(UI.tt?.drafts).filter(r=>r.status==='no_tiktok').length;
     if(ed)add(91,'warn',`<b>${ed} ediç${ed>1?'ões':'ão'} para você revisar.</b>`,`data-act="go" data-v="producao"`);
     if(tt)add(89,'acc',`<b>${tt} rascunho${tt>1?'s':''} no TikTok</b> esperando legenda e publicação.`,`data-act="go-tt"`);
     if(rv)add(72,'warn',`<b>${rv} roteiro${rv>1?'s':''} a revisar.</b>`,`data-act="mc-revfilt"`)}
@@ -1729,6 +1741,7 @@ function mcApply(r){
   const doc=Object.assign({id:r.id},r.data||{});
   if(r.col==='estado'&&r.id==='continuar'){MC.estado=r.data||{};return}
   if(r.col==='config'&&r.id==='geral'){MC.config=r.data||{};return}
+  if(r.col==='config'&&r.id==='regras'){MC.regras=r.data||{};return}
   if(!MC.S[r.col])return;
   const L=MC.S[r.col],i=L.findIndex(x=>x.id===r.id);if(i>=0)L[i]=doc;else L.push(doc);
 }
@@ -2143,7 +2156,7 @@ Object.assign(ACT,{
   'mc-ed':d=>{UI.mc.ed=d.id;go('producao')},
   'mc-edback':()=>{UI.mc.ed=null;render()},
   'mc-back':()=>{if(UI.mc.rev&&UI.mc.lista)UI.mc.rev=null;else{UI.mc.rev=null;UI.mc.lista=null}render();window.scrollTo(0,0)},
-  'mc-rtab':d=>{UI.mc.rtab=d.k;UI.mc.produto=null;render()},
+  'mc-rtab':d=>{if(d.k==='produtos'){go('produtos');return}UI.mc.rtab=d.k;UI.mc.produto=null;render()},
   'mc-revstart':()=>mcOpenRev(UI.mc.lista.ids,0),
   'mc-revat':d=>mcOpenRev(UI.mc.lista.ids,+d.i),
   'mc-revfilt':()=>mcOpenRev(mcFilt().map(v=>v.id),0),
@@ -2202,6 +2215,244 @@ function mcCalItems(){
   const inTT=new Set(arr(UI.tt?.drafts).map(r=>r.video_code).filter(Boolean));
   MC.S.videos.forEach(v=>{const d=v.publicacao&&v.publicacao.data;if(!d||inTT.has(v.id))return;out.push({kind:'mc',type:'publicacao',date:String(d).slice(0,10),time:v.publicacao.hora||'',label:'Postar: '+v.id+' · '+mProd(v.produto),sub:MST.publicacao[mst(v,'publicacao')]?.[0]||'',act:`data-act="mc-ed" data-id="${h(v.id)}"`})});
   return out;
+}
+
+/* ============ PRODUTOS (gestão, prazos, prioridade) ============ */
+/* Regras editáveis em Ajustes → Regras (doc config/regras). */
+const REG_DEF={prazoDias:15,metaPorProduto:20,comissaoAlta:10,viralViews:30000,replicacoes:10,vendasDia:5,vendasDias:10,semPostarDias:15,maxPorDia:5,estoqueDias:7,gravacaoDiasSemana:2,edicaoJanela:'18h às 22h',metaDiaAte:30,metaDiaAteData:'2026-12-31',metaDiaDepois:15};
+const REG=()=>Object.assign({},REG_DEF,MC.regras||{});
+const CATS=['Skincare','Beleza','Casa','Cabelo'];
+const DISP={disponivel:['Disponível','ok'],acabando:['Acabando','warn'],acabou:['Acabou','bad']};
+const ORIG={amostra:'Amostra',compra:'Compra própria',parceria:'Parceria'};
+const RF=[['descricao','Descrição do produto'],['composicao','Ingredientes e composição'],['beneficios','Principais benefícios'],['diferenciais','Diferenciais competitivos'],['modoUso','Modo de utilização'],['dores','Dores do consumidor'],['publico','Público-alvo'],['objecoes','Objeções de compra'],['restricoes','Restrições de comunicação'],['narrativas','Ideias de narrativas']];
+UI.pd={f:{cat:'',disp:'',st:'',q:'',chip:''},sel:{},open:null,tab:'geral',arq:false};
+const brl=n=>n==null||n===''||isNaN(n)?'—':Number(n).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const pComissao=p=>{const pr=Number(p.precoPromo&&p.promocao?p.precoPromo:p.preco),pc=Number(p.comissaoPct);return pr&&pc?pr*pc/100:null};
+function pVideos(p){return MC.S.videos.filter(v=>v.produto===p.id)}
+function pStats(p){
+  const vs=pVideos(p),post=vs.filter(v=>mst(v,'publicacao')==='postado');
+  const datas=post.map(v=>(v.publicacao&&(v.publicacao.postadoEm||v.publicacao.data))||'').filter(Boolean).sort();
+  const ultima=datas[datas.length-1]||'';
+  const takesOk=MC.S.takes.filter(t=>t.produto===p.id&&t.status==='recebido').length;
+  const gravado=takesOk>0||vs.some(v=>['parcial','completa'].includes(mst(v,'captacao')));
+  const ideiasAbertas=MC.S.ideias.filter(i=>i.produto===p.id&&(i.status||'pendente')==='pendente').length;
+  return{vs,post:post.length,ultima,gravado,ideiasAbertas,roteiros:vs.length,editados:vs.filter(v=>mst(v,'edicao')==='editado').length};
+}
+/* Prazo: recebimento + 15 dias (ou o prazo oficial da amostra, se vier antes). Só cumpre com a 1ª publicação. */
+function pPrazo(p,s){
+  if(!p.recebidoEm)return null;
+  let lim=addDays(p.recebidoEm,REG().prazoDias);
+  if(p.prazoOficial&&p.prazoOficial<lim)lim=p.prazoOficial;
+  if((s||pStats(p)).post>0)return{lim,ok:true};
+  const d=diffDays(TODAY,lim);
+  return{lim,ok:false,dias:d,nivel:d<0?'vencido':d<=1?'critico':d<=3?'urgente':d<=7?'atencao':'ok'};
+}
+const PZ={vencido:['Prazo vencido','bad'],critico:['Vence amanhã','bad'],urgente:['Vence em poucos dias','bad'],atencao:['Prazo chegando','warn']};
+/* Motivos de prioridade, na ordem que a Júlia definiu. */
+function pMotivos(p){
+  const s=pStats(p),z=pPrazo(p,s),r=REG(),m=[];
+  if(z&&!z.ok&&z.nivel!=='ok')m.push({k:1,t:z.dias<0?`Prazo vencido há ${-z.dias} dia${z.dias===-1?'':'s'}`:z.dias===0?'Vence hoje':`Vence em ${z.dias} dia${z.dias>1?'s':''}`,c:z.nivel==='atencao'?'warn':'bad'});
+  if(Number(p.comissaoPct)>=r.comissaoAlta)m.push({k:2,t:`Comissão alta (${Number(p.comissaoPct)}%)`,c:'acc'});
+  if(p.promocao)m.push({k:3,t:'Em promoção',c:'acc'});
+  if(!s.gravado)m.push({k:4,t:'Nunca gravado',c:'warn'});
+  if(p.potencial)m.push({k:5,t:p.potencial==='viral'?'Viralizou · regravar':'Vendendo bem · regravar',c:'ok'});
+  if(s.ideiasAbertas)m.push({k:6,t:`${s.ideiasAbertas} ideia${s.ideiasAbertas>1?'s':''} sem executar`,c:''});
+  if(s.post&&s.ultima&&diffDays(s.ultima,TODAY)>=r.semPostarDias)m.push({k:7,t:`${diffDays(s.ultima,TODAY)} dias sem postar`,c:''});
+  if(s.post>=r.metaPorProduto)m.push({k:9,t:'Meta atingida',c:'ok'});
+  return{m:m.sort((a,b)=>a.k-b.k),s,z};
+}
+function pScore(p){
+  const {m,z}=pMotivos(p),disp=p.disponibilidade||'disponivel';
+  let base=m.length?m[0].k:8;
+  if(disp==='acabando'&&base>1)base=Math.max(1.5,base-2);
+  if(disp==='acabou')base+=20;
+  return[base,z&&!z.ok?z.dias:999,p.recebidoEm||'9999'];
+}
+const pCmp=(a,b)=>{const x=pScore(a),y=pScore(b);for(let i=0;i<3;i++){if(x[i]<y[i])return-1;if(x[i]>y[i])return 1}return numSort(a,b)};
+const pAtivos=()=>MC.S.produtos.filter(p=>!p.arquivado);
+
+/* ---------- lista / dashboard ---------- */
+function vProdutos(){
+  let o=topBar('Produtos','Gestão e prioridade de gravação',`<button class="icon-btn" data-act="pd-novo" aria-label="Cadastrar produto">＋</button>`);
+  const off=mcOff();if(off)return o+off;
+  if(UI.pd.open&&mById('produtos',UI.pd.open))return o+pFicha(mById('produtos',UI.pd.open));
+  const F=UI.pd.f,all=UI.pd.arq?MC.S.produtos.filter(p=>p.arquivado):pAtivos();
+  const info=all.map(p=>({p,...pMotivos(p)}));
+  const kp=[['ativos','Produtos ativos',info.length],['vencer','Amostras a vencer',info.filter(x=>x.z&&!x.z.ok&&x.z.nivel!=='ok').length],['nunca','Nunca gravados',info.filter(x=>!x.s.gravado).length],['regravar','Regravação indicada',info.filter(x=>x.p.potencial).length],['meta','Meta atingida',info.filter(x=>x.s.post>=REG().metaPorProduto).length]];
+  const q=norm(F.q);
+  let L=info.filter(x=>(!F.cat||x.p.categoria===F.cat)&&(!F.disp||(x.p.disponibilidade||'disponivel')===F.disp)&&(!q||norm([x.p.nome,x.p.marca,x.p.categoria,x.p.subcategoria].join(' ')).includes(q))
+    &&(!F.chip||(F.chip==='vencer'?x.z&&!x.z.ok&&x.z.nivel!=='ok':F.chip==='nunca'?!x.s.gravado:F.chip==='regravar'?x.p.potencial:F.chip==='meta'?x.s.post>=REG().metaPorProduto:F.chip==='comissao'?Number(x.p.comissaoPct)>=REG().comissaoAlta:F.chip==='promo'?x.p.promocao:true)));
+  L.sort((a,b)=>pCmp(a.p,b.p));
+  const nsel=Object.values(UI.pd.sel).filter(Boolean).length;
+  o+=`<div class="kpis" style="grid-template-columns:repeat(auto-fill,minmax(130px,1fr))">${kp.map(([k,l,n])=>`<button class="kpi card tap ${F.chip===k||(k==='ativos'&&!F.chip)?'pd-on':''}" data-act="pd-chip" data-k="${k==='ativos'?'':k}"><b>${n}</b><span>${l}</span></button>`).join('')}</div>
+  <div class="sec"><input type="search" id="pd-q" placeholder="Buscar produto ou marca" value="${h(F.q)}">
+  <div class="row" style="flex-wrap:nowrap"><select id="pd-cat"><option value="">Todas as categorias</option>${CATS.concat([...new Set(MC.S.produtos.map(p=>p.categoria).filter(c=>c&&!CATS.includes(c)))]).map(c=>`<option ${F.cat===c?'selected':''}>${h(c)}</option>`).join('')}</select>
+  <select id="pd-disp"><option value="">Qualquer disponibilidade</option>${Object.entries(DISP).map(([k,d])=>`<option value="${k}" ${F.disp===k?'selected':''}>${d[0]}</option>`).join('')}</select></div>
+  <div class="scroll-x">${[['comissao','Comissão alta'],['promo','Em promoção']].map(([k,l])=>`<button class="chip btn ${F.chip===k?'on':''}" data-act="pd-chip" data-k="${F.chip===k?'':k}">${l}</button>`).join('')}<button class="chip btn ${UI.pd.arq?'on':''}" data-act="pd-arqv">${UI.pd.arq?'Ver ativos':'Arquivados'}</button></div></div>`;
+  if(nsel)o+=`<div class="notice info" style="position:sticky;top:64px;z-index:5"><span class="grow"><b>${nsel}</b> selecionado${nsel>1?'s':''}</span><button class="btn sm pri" data-act="pd-roteirizar">Pedir roteiros</button><button class="btn sm ghost" data-act="pd-limpasel">Limpar</button></div>`;
+  o+=`<div class="sec"><div class="sec-h"><h2>${UI.pd.arq?'Arquivados':'Ordenado por prioridade'}</h2><span class="small muted">${L.length}</span></div>`;
+  if(!MC.S.produtos.length)return o+`<div class="empty">Nenhum produto ainda. Toque em ＋ para cadastrar o primeiro.</div></div>`;
+  o+=`<div class="pd-grid">${L.map(pCard).join('')||'<div class="empty">Nada com esses filtros.</div>'}</div></div>`;
+  return o;
+}
+function pFoto(p,cls='pd-foto'){return p.foto?`<img class="${cls}" src="${h(p.foto)}" alt="">`:`<div class="${cls} pd-sem">${h((p.nome||'?').slice(0,1))}</div>`}
+function pCard(x){
+  const p=x.p,disp=DISP[p.disponibilidade||'disponivel'],meta=REG().metaPorProduto,pct=Math.min(100,Math.round(100*x.s.post/meta)),mo=x.m[0];
+  return`<div class="card pd-card ${p.disponibilidade==='acabou'?'pd-off':''}"><div class="row" style="flex-wrap:nowrap;align-items:flex-start">
+  <label class="pd-chk" aria-label="Selecionar"><input type="checkbox" data-pdsel="${h(p.id)}" ${UI.pd.sel[p.id]?'checked':''}></label>
+  <button class="pd-open" data-act="pd-open" data-id="${h(p.id)}">${pFoto(p)}<span class="grow" style="min-width:0"><b>${h(p.nome||p.id)}</b><br><span class="small muted">${h(p.categoria||'Sem categoria')} · <span class="chip ${disp[1]}" style="padding:0 7px">${disp[0]}</span></span></span></button></div>
+  ${mo?`<span class="chip ${mo.c}" style="align-self:flex-start">${h(mo.t)}</span>`:'<span class="small muted">Sem pendência de prioridade</span>'}
+  <div class="row" style="flex-wrap:nowrap"><div class="bar ${x.s.post>=meta?'':'acc'} grow"><i style="width:${pct}%"></i></div><span class="mono small">${x.s.post}/${meta}</span></div></div>`;
+}
+
+/* ---------- ficha ---------- */
+function pFicha(p){
+  const t=UI.pd.tab,{m,s,z}=pMotivos(p),disp=p.disponibilidade||'disponivel',com=pComissao(p),meta=REG().metaPorProduto;
+  let o=`<div class="sec"><button class="btn ghost sm" data-act="pd-back" style="align-self:flex-start">← Produtos</button>
+  <div class="row" style="flex-wrap:nowrap;align-items:flex-start">${pFoto(p,'pd-foto lg')}<div class="grow" style="min-width:0"><span class="mc-id">${h(p.id)}</span><h2>${h(p.nome||p.id)}</h2><div class="small muted">${[p.marca,p.categoria,p.subcategoria].filter(Boolean).map(h).join(' · ')||'Complete o cadastro'}</div></div></div>
+  <div class="chips">${m.map(x=>`<span class="chip ${x.c}">${h(x.t)}</span>`).join('')}</div>
+  <div class="row" style="gap:6px">${Object.entries(DISP).map(([k,d])=>`<button class="btn sm ${disp===k?'pri':''}" data-act="pd-disp" data-id="${h(p.id)}" data-k="${k}">${d[0]}</button>`).join('')}</div>
+  <div class="tabs">${[['geral','Visão geral'],['ideias','Ideias'],['videos','Roteiros e vídeos'],['result','Resultados'],['hist','Histórico']].map(([k,l])=>`<button class="${t===k?'on':''}" data-act="pd-tab" data-k="${k}">${l}</button>`).join('')}</div></div>`;
+  if(t==='geral'){
+    o+=`<div class="sec"><div class="kpis"><div class="kpi"><b>${brl(p.promocao&&p.precoPromo?p.precoPromo:p.preco)}</b><span>${p.promocao&&p.precoPromo?'Preço promocional':'Preço de venda'}</span></div><div class="kpi"><b>${brl(com)}</b><span>Comissão${p.comissaoPct?` (${p.comissaoPct}%)`:''} por venda</span></div><div class="kpi"><b>${s.post}/${meta}</b><span>Publicados</span></div><div class="kpi"><b>${p.recebidoEm?fmtShort(p.recebidoEm):'—'}</b><span>Recebimento</span></div><div class="kpi"><b>${s.ultima?rel(s.ultima):'—'}</b><span>Última publicação</span></div><div class="kpi"><b>${s.roteiros}</b><span>Roteiros</span></div></div>`;
+    if(z)o+=`<div class="card"><div class="row between"><h3>Controle da amostra</h3>${z.ok?'<span class="chip ok">Cumprido</span>':PZ[z.nivel]?`<span class="chip ${PZ[z.nivel][1]}">${PZ[z.nivel][0]}</span>`:'<span class="chip">No prazo</span>'}</div>
+      <div class="small">Recebido em ${fmtD(p.recebidoEm)} · prazo ${fmtD(z.lim)}${z.ok?'':z.dias>=0?` (faltam ${z.dias} dia${z.dias===1?'':'s'})`:` (passou ${-z.dias} dia${z.dias===-1?'':'s'})`}</div>
+      ${['Produto cadastrado',s.roteiros?'Primeiro roteiro criado':'',s.gravado?'Primeiro vídeo gravado':'',s.editados?'Primeiro vídeo editado':'',s.post?'Primeiro vídeo publicado':''].map((x,i)=>{const L=['Produto cadastrado','Primeiro roteiro criado','Primeiro vídeo gravado','Primeiro vídeo editado','Primeiro vídeo publicado'][i];return`<div class="small">${x?'✅':'⬜'} ${L}</div>`}).join('')}
+      <div class="small muted">O prazo só conta como cumprido com o primeiro vídeo publicado.</div></div>`;
+    else o+=`<div class="notice">Sem data de recebimento: preencha para o app controlar o prazo de ${REG().prazoDias} dias.</div>`;
+    o+=`<div class="card"><div class="row between"><h3>Cadastro</h3><button class="btn sm" data-act="pd-edit" data-id="${h(p.id)}">Editar</button></div>${mcKv({marca:p.marca,categoria:p.categoria,subcategoria:p.subcategoria,link:p.link,origem:ORIG[p.origem]||p.origem,promocao:p.promocao?'Sim':'',preco_promocional:p.precoPromo?brl(p.precoPromo):'',prazo_oficial:p.prazoOficial?fmtD(p.prazoOficial):''})}</div>
+    <div class="card"><h3>Para roteirização</h3>${mcKv(Object.fromEntries(RF.map(([k,l])=>[l,(p.roteiro||{})[k]])))}</div>
+    ${arr(p.referencias).length?`<div class="card"><h3>Referências de outros criadores</h3>${p.referencias.map(r=>`<div class="small" style="padding:6px 0;border-top:1px solid var(--line)">${r.link?`<a href="${h(r.link)}" target="_blank" rel="noopener" style="color:var(--accent);word-break:break-all">${h(r.criador||r.link)}</a>`:h(r.criador||'')} ${r.gancho?`· <b>${h(r.gancho)}</b>`:''} ${r.obs?`<br><span class="muted">${h(r.obs)}</span>`:''}</div>`).join('')}</div>`:''}
+    ${p.banco1?`<details class="card"><summary><b>Conhecimento do produto</b> (Meu Criativo)</summary>${mcKv(p.banco1)}</details>`:''}${p.banco2?`<details class="card"><summary><b>Curadoria criativa</b> (Meu Criativo)</summary>${mcKv(p.banco2)}</details>`:''}
+    <div class="row"><button class="btn sm" data-act="pd-roteirizar1" data-id="${h(p.id)}">Pedir roteiros</button><button class="btn sm ghost" data-act="pd-arq" data-id="${h(p.id)}">${p.arquivado?'Restaurar':'Arquivar'}</button></div></div>`;
+  }
+  if(t==='ideias'){
+    const is=MC.S.ideias.filter(i=>i.produto===p.id).sort(numSort);
+    o+=`<div class="sec"><form class="card" data-form="pd-ideia" data-id="${h(p.id)}"><textarea id="pd-ideia-txt" placeholder="Nova ideia de conteúdo ou narrativa para este produto"></textarea><div class="row"><button type="button" class="btn sm" data-act="mc-mic" data-ta="pd-ideia-txt">🎙 Ditar</button><button class="btn sm pri" type="submit">Salvar ideia</button></div></form>
+    ${is.length?`<div class="list">${is.map(i=>{const d=IST[i.status]||IST.pendente;return`<div class="card"><div class="row between"><span class="mc-id">${h(i.id)}</span><span class="chip ${d[1]}">${d[0]}</span></div><div>${h(i.texto||'')}</div>${arr(i.videos).length?`<div class="chips">${i.videos.map(x=>`<span class="chip mono">${h(x)}</span>`).join('')}</div>`:''}<div class="row"><button class="btn sm" data-act="mc-idea" data-t="desenvolver_ideia" data-id="${h(i.id)}">Desenvolva essa</button><button class="btn sm" data-act="mc-idea" data-t="variacoes_ideia" data-id="${h(i.id)}">5 variações</button></div></div>`}).join('')}</div>`:'<div class="empty">Nenhuma ideia ainda.</div>'}</div>`;
+  }
+  if(t==='videos'){
+    const vs=s.vs.sort(numSort);
+    o+=`<div class="sec"><div class="small muted">${vs.length} roteiro${vs.length===1?'':'s'} · ${s.editados} editado${s.editados===1?'':'s'} · ${s.post} publicado${s.post===1?'':'s'}</div>${vs.length?`<div class="card" style="gap:0">${vs.map(v=>mcItem(v,'mc-ed',(v.gancho&&v.gancho.fala)||'',mpill('roteiro',mst(v,'roteiro'))+(mst(v,'edicao')!=='aguardando'?mpill('edicao',mst(v,'edicao')):'')+(mst(v,'publicacao')!=='nao'?mpill('publicacao',mst(v,'publicacao')):''))).join('')}</div>`:'<div class="empty">Nenhum roteiro deste produto ainda.</div>'}</div>`;
+  }
+  if(t==='result'){
+    const pm=p.metricas||{};
+    o+=`<div class="sec"><div class="kpis"><div class="kpi"><b>${s.post}</b><span>Vídeos publicados</span></div><div class="kpi"><b>${s.ultima?diffDays(s.ultima,TODAY)+' d':'—'}</b><span>Desde a última</span></div>${[['views','Visualizações'],['interacoes','Curtidas + comentários'],['vendas','Vendas'],['gmv','GMV'],['comissao','Comissão gerada']].map(([k,l])=>`<div class="kpi"><b>${pm[k]==null?'—':k==='gmv'||k==='comissao'?brl(pm[k]):Number(pm[k]).toLocaleString('pt-BR')}</b><span>${l}</span></div>`).join('')}</div>
+    <div class="notice info">As métricas de vendas e visualizações chegam pela skill do Chrome (fase de Performance). Sem dado, aparece "—", nunca zero.${pm.atualizadoEm?` Última atualização: ${h(pm.atualizadoEm)}.`:''}</div></div>`;
+  }
+  if(t==='hist'){
+    const hs=[...arr(p.historico)].reverse();
+    o+=`<div class="sec">${hs.length?`<div class="card" style="gap:0">${hs.map(x=>`<div class="small" style="padding:7px 0;border-top:1px solid var(--line)"><span class="muted">${h(String(x.em||'').slice(0,16).replace('T',' '))}</span> · ${h(x.txt||'')}</div>`).join('')}</div>`:'<div class="empty">Sem alterações registradas ainda.</div>'}</div>`;
+  }
+  return o;
+}
+async function pLog(p,txt,patch){const historico=[...arr(p.historico),{em:new Date().toISOString(),txt}].slice(-200);return mcSave('produtos',p.id,{...patch,historico})}
+
+/* ---------- cadastro / edição ---------- */
+function pNextId(){let n=0;MC.S.produtos.forEach(p=>{const m=/^P(\d+)$/.exec(p.id);if(m)n=Math.max(n,+m[1])});return'P'+String(n+1).padStart(2,'0')}
+function pForm(p){
+  p=p||{};const r=p.roteiro||{};
+  const f=(id,l,v,type='text',extra='')=>`<label class="f">${l}<input type="${type}" id="pf-${id}" value="${h(v??'')}" ${extra}></label>`;
+  sheet(p.id?'Editar produto':'Cadastrar produto',`<form data-form="pd-salvar" data-id="${h(p.id||'')}" style="display:flex;flex-direction:column;gap:10px">
+  <div class="row" style="flex-wrap:nowrap">${pFoto(p,'pd-foto lg')}<label class="btn sm">Foto do produto<input type="file" id="pf-fotoin" accept="image/*" hidden></label><input type="hidden" id="pf-foto" value="${h(p.foto||'')}"></div>
+  <h3>Identificação</h3>${f('nome','Nome do produto *',p.nome)}${f('marca','Marca',p.marca)}
+  <label class="f">Categoria<select id="pf-categoria"><option value=""></option>${CATS.concat(p.categoria&&!CATS.includes(p.categoria)?[p.categoria]:[]).map(c=>`<option ${p.categoria===c?'selected':''}>${h(c)}</option>`).join('')}</select></label>
+  ${f('subcategoria','Subcategoria',p.subcategoria)}${f('recebidoEm','Data de recebimento',p.recebidoEm||TODAY,'date')}${f('link','Link no TikTok Shop',p.link,'url')}
+  <h3>Comercial</h3><div class="row" style="flex-wrap:nowrap">${f('preco','Preço de venda (R$)',p.preco,'number','step="0.01" min="0"')}${f('comissaoPct','Comissão (%)',p.comissaoPct,'number','step="0.1" min="0"')}</div>
+  <div class="small muted" id="pf-com">Comissão estimada por venda: ${brl(pComissao(p))}</div>
+  <label class="f" style="flex-direction:row;align-items:center;gap:8px"><input type="checkbox" id="pf-promocao" ${p.promocao?'checked':''} style="width:20px;height:20px"> Em promoção</label>
+  ${f('precoPromo','Preço promocional (R$)',p.precoPromo,'number','step="0.01" min="0"')}
+  <label class="f">Origem<select id="pf-origem">${Object.entries(ORIG).map(([k,l])=>`<option value="${k}" ${(p.origem||'amostra')===k?'selected':''}>${l}</option>`).join('')}</select></label>
+  ${f('prazoOficial','Prazo oficial da amostra (se houver)',p.prazoOficial,'date')}
+  <h3>Para roteirização</h3>${RF.map(([k,l])=>`<label class="f">${l}<textarea id="pf-r-${k}" style="min-height:60px">${h(r[k]||'')}</textarea></label>`).join('')}
+  <h3>Referências de outros criadores</h3><div class="small muted">Uma por linha: link | criador | gancho | observação</div>
+  <textarea id="pf-refs" style="min-height:70px">${h(arr(p.referencias).map(x=>[x.link,x.criador,x.gancho,x.obs].map(y=>y||'').join(' | ')).join('\n'))}</textarea>
+  <button class="btn pri" type="submit">Salvar produto</button></form>`);
+}
+async function pSalvar(id){
+  const g=k=>(document.getElementById('pf-'+k)?.value||'').trim(),n=k=>{const v=g(k).replace(',','.');return v===''?null:Number(v)};
+  const nome=g('nome');if(!nome)return toast('Coloque o nome do produto.');
+  const roteiro={};RF.forEach(([k])=>{const v=g('r-'+k);if(v)roteiro[k]=v});
+  const referencias=g('refs').split('\n').map(l=>l.split('|').map(x=>x.trim())).filter(a=>a.some(Boolean)).map(([link,criador,gancho,obs])=>({link,criador,gancho,obs}));
+  const data={nome,marca:g('marca'),categoria:g('categoria'),subcategoria:g('subcategoria'),recebidoEm:g('recebidoEm'),link:g('link'),preco:n('preco'),comissaoPct:n('comissaoPct'),promocao:!!document.getElementById('pf-promocao')?.checked,precoPromo:n('precoPromo'),origem:g('origem'),prazoOficial:g('prazoOficial'),foto:g('foto'),roteiro,referencias,atualizadoEm:TODAY};
+  const old=id&&mById('produtos',id);
+  if(old){
+    const mud=[];if(old.preco!==data.preco)mud.push(`preço ${brl(old.preco)} → ${brl(data.preco)}`);if(old.comissaoPct!==data.comissaoPct)mud.push(`comissão ${old.comissaoPct??'—'}% → ${data.comissaoPct??'—'}%`);if(!!old.promocao!==data.promocao)mud.push(data.promocao?'entrou em promoção':'saiu da promoção');
+    if(await pLog(old,mud.length?'Cadastro atualizado: '+mud.join(', '):'Cadastro atualizado',data)){closeForm();toast('Produto salvo');render()}
+  }else{
+    const nid=pNextId();const doc={...data,disponibilidade:'disponivel',cadastradoEm:new Date().toISOString(),historico:[{em:new Date().toISOString(),txt:'Produto cadastrado'}]};
+    MC.S.produtos.push({id:nid,...doc});
+    if(await mcSave('produtos',nid,doc)){closeForm();UI.pd.open=nid;UI.pd.tab='geral';toast('Produto cadastrado: '+nid);render()}
+  }
+}
+function pFotoLer(file){
+  const img=new Image(),url=URL.createObjectURL(file);
+  img.onload=()=>{const s=Math.min(1,360/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.round(img.width*s);c.height=Math.round(img.height*s);c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+    const d=c.toDataURL('image/jpeg',.78);document.getElementById('pf-foto').value=d;const pv=document.querySelector('.sheet .pd-foto');if(pv)pv.outerHTML=`<img class="pd-foto lg" src="${d}" alt="">`;URL.revokeObjectURL(url)};
+  img.src=url;
+}
+function pRoteirizar(ids){
+  const ps=ids.map(i=>mById('produtos',i)).filter(Boolean);if(!ps.length)return;
+  sheet('Pedir roteiros',`<div class="small muted">${ps.map(p=>h(p.nome)).join(' · ')}</div>
+  <label class="f">Roteiros por produto<input type="number" id="pr-qtd" value="2" min="1" max="30"></label>
+  <label class="f">Aparição<select id="pr-apar"><option value="">Tanto faz</option><option>Com rosto</option><option>Sem rosto</option><option>Apenas mãos</option></select></label>
+  <label class="f">Estrutura<select id="pr-estr"><option value="">Tanto faz</option><option>Música de fundo</option><option>Headline na tela</option><option>Música de fundo e headline</option></select></label>
+  <label class="f">Cenário<input type="text" id="pr-cen" placeholder="Ex.: banheiro"></label>
+  <label class="f">Complexidade<select id="pr-comp"><option value="">Tanto faz</option><option>Simples</option><option>Intermediária</option><option>Elaborada</option></select></label>
+  <label class="f">Observações<textarea id="pr-obs" placeholder="Ex.: replicar o gancho do vídeo que viralizou"></textarea></label>
+  <button class="btn pri" data-act="pd-roteirizar-ok" data-ids="${h(ids.join(','))}">Enviar pedido ao Claude</button>`);
+}
+
+/* ---------- ações ---------- */
+Object.assign(ACT,{
+  'pd-novo':()=>pForm(null),
+  'pd-open':d=>{UI.pd.open=d.id;UI.pd.tab='geral';render();window.scrollTo(0,0)},
+  'pd-back':()=>{UI.pd.open=null;render()},
+  'pd-tab':d=>{UI.pd.tab=d.k;render()},
+  'pd-edit':d=>pForm(mById('produtos',d.id)),
+  'pd-chip':d=>{UI.pd.f.chip=d.k||'';render()},
+  'pd-arqv':()=>{UI.pd.arq=!UI.pd.arq;render()},
+  'pd-disp':async d=>{const p=mById('produtos',d.id);if(!p||(p.disponibilidade||'disponivel')===d.k)return;if(await pLog(p,`Disponibilidade: ${DISP[p.disponibilidade||'disponivel'][0]} → ${DISP[d.k][0]}`,{disponibilidade:d.k})){toast('Disponibilidade: '+DISP[d.k][0]);render()}},
+  'pd-arq':async d=>{const p=mById('produtos',d.id);const a=!p.arquivado;if(a&&!confirm('Arquivar este produto? Ele sai das filas, mas o histórico fica guardado.'))return;if(await pLog(p,a?'Produto arquivado':'Produto restaurado',{arquivado:a})){toast(a?'Arquivado':'Restaurado');UI.pd.open=null;render()}},
+  'pd-limpasel':()=>{UI.pd.sel={};render()},
+  'pd-roteirizar':()=>pRoteirizar(Object.keys(UI.pd.sel).filter(k=>UI.pd.sel[k])),
+  'pd-roteirizar1':d=>pRoteirizar([d.id]),
+  'pd-roteirizar-ok':async d=>{const g=k=>(document.getElementById(k)?.value||'').trim(),ids=d.ids.split(',');
+    const txt=`Roteirizar ${g('pr-qtd')||1} roteiro(s) para cada produto: ${ids.map(i=>`${i} (${mProd(i)})`).join(', ')}.`+[g('pr-apar')&&'Aparição: '+g('pr-apar'),g('pr-estr')&&'Estrutura: '+g('pr-estr'),g('pr-cen')&&'Cenário: '+g('pr-cen'),g('pr-comp')&&'Complexidade: '+g('pr-comp'),g('pr-obs')&&'Obs.: '+g('pr-obs')].filter(Boolean).map(x=>' '+x).join('');
+    if(await mcPedido('roteirizar',ids.length===1?ids[0]:'lote',txt)){UI.pd.sel={};closeForm();render()}}
+});
+document.addEventListener('input',e=>{const el=e.target;
+  if(el.id==='pd-q'){UI.pd.f.q=el.value;clearTimeout(timers._pdq);timers._pdq=setTimeout(()=>{const pos=el.selectionStart;render();const n=document.getElementById('pd-q');if(n){n.focus();try{n.setSelectionRange(pos,pos)}catch(_){}}},300)}
+  if(el.id==='pf-preco'||el.id==='pf-comissaoPct'){const pr=Number((document.getElementById('pf-preco').value||'').replace(',','.')),pc=Number((document.getElementById('pf-comissaoPct').value||'').replace(',','.'));const s=document.getElementById('pf-com');if(s)s.textContent='Comissão estimada por venda: '+brl(pr&&pc?pr*pc/100:null)+(pc>=REG().comissaoAlta?' · comissão alta':'')}
+});
+document.addEventListener('change',e=>{const el=e.target;
+  if(el.id==='pd-cat'){UI.pd.f.cat=el.value;render()}
+  if(el.id==='pd-disp'){UI.pd.f.disp=el.value;render()}
+  if(el.dataset.pdsel){UI.pd.sel[el.dataset.pdsel]=el.checked;render()}
+  if(el.id==='pf-fotoin'&&el.files[0])pFotoLer(el.files[0]);
+  if(el.dataset.reg){const k=el.dataset.reg,v=el.type==='number'?Number(el.value):el.value;MC.regras={...(MC.regras||{}),[k]:v};if(MC.on)SB.rpc('mc_merge',{p_col:'config',p_id:'regras',p_patch:{[k]:v}}).then(({error})=>toast(error?'Não salvou: '+error.message:'Regra salva'))}
+});
+document.addEventListener('submit',e=>{const f=e.target.dataset.form;
+  if(f==='pd-salvar'){e.preventDefault();pSalvar(e.target.dataset.id||'')}
+  if(f==='pd-ideia'){e.preventDefault();const id=e.target.dataset.id,t=(document.getElementById('pd-ideia-txt')?.value||'').trim();if(!t)return toast('Escreva a ideia.');
+    let n=0;MC.S.ideias.forEach(i=>{const m=/^I(\d+)$/.exec(i.id);if(m)n=Math.max(n,+m[1])});const iid='I'+String(n+1).padStart(3,'0');const doc={produto:id,texto:t,tipo:'executar',status:'pendente',criadoEm:TODAY,origem:'app',videos:[]};
+    MC.S.ideias.push({id:iid,...doc});mcSave('ideias',iid,doc).then(ok=>{if(ok){toast('Ideia salva');render()}})}
+},true);
+
+/* ---------- regras (Ajustes) ---------- */
+function vRegras(){
+  const r=REG(),row=(k,l,type='number')=>`<label class="f">${l}<input type="${type}" data-reg="${k}" value="${h(r[k])}"></label>`;
+  return`<div class="sec"><div class="card" style="gap:10px"><h3>Regras de produção</h3><div class="small muted">Valem para prioridades, prazos, metas e calendário.</div>
+  ${row('prazoDias','Prazo para o 1º vídeo publicado (dias após receber)')}${row('metaPorProduto','Meta de vídeos publicados por produto')}${row('comissaoAlta','Comissão alta a partir de (%)')}${row('viralViews','Vídeo viral a partir de (visualizações)')}${row('replicacoes','Novas versões de um vídeo campeão')}
+  <div class="row" style="flex-wrap:nowrap">${row('vendasDia','Bom desempenho: vendas por dia')}${row('vendasDias','durante (dias seguidos)')}</div>
+  ${row('semPostarDias','Alerta: produto sem postar há (dias)')}${row('maxPorDia','Máximo de vídeos do mesmo produto por dia')}${row('estoqueDias','Estoque de vídeos prontos (dias)')}${row('gravacaoDiasSemana','Dias de gravação por semana (máximo)')}${row('edicaoJanela','Janela de edição','text')}
+  <div class="row" style="flex-wrap:nowrap">${row('metaDiaAte','Meta diária de posts')}${row('metaDiaAteData','até','date')}</div>${row('metaDiaDepois','Meta diária depois disso')}</div></div>`;
+}
+
+/* ---------- Mais ---------- */
+function vMais(){
+  const it=[['roteiros','Roteiros','Lista, revisão e aprovação'],['ideias','Notas','Ideias, referências e etiquetas'],['agenda','Agenda','Compromissos'],['ajustes','Ajustes','TikTok, conta e regras']];
+  return topBar('Mais','Outras áreas')+`<div class="sec"><div class="list">${it.map(([v,l,s])=>`<button class="card tap" data-act="go" data-v="${v}"><b>${l}</b><span class="small muted">${s}</span></button>`).join('')}<div class="card" style="opacity:.6"><b>Performance</b><span class="small muted">Em breve: vendas, GMV e vídeos campeões</span></div></div></div>`;
 }
 
 /* ============ MODO WEB (Fase 2): Supabase + Google Drive ============ */
@@ -2365,7 +2616,7 @@ function saveShare(){
 }
 function vAjustes(){
   const t=UI.ajTab||'tiktok';
-  return topBar('Ajustes','TikTok e conta')+`<div class="tabs">${[['tiktok','TikTok'],['conta','Conta']].map(([k,l])=>`<button class="${t===k?'on':''}" data-act="ajtab" data-k="${k}">${l}</button>`).join('')}</div>`+(t==='conta'?vConta():vTikTok());
+  return topBar('Ajustes','TikTok e conta')+`<div class="tabs">${[['tiktok','TikTok'],['regras','Regras'],['conta','Conta']].map(([k,l])=>`<button class="${t===k?'on':''}" data-act="ajtab" data-k="${k}">${l}</button>`).join('')}</div>`+(t==='conta'?vConta():t==='regras'?vRegras():vTikTok());
 }
 function vConta(){
   if(MODE!=='web')return`<div class="sec"><div class="notice info">Conta, backup e importação ficam disponíveis no app web (Fase 2).</div></div>`;
