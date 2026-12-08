@@ -65,7 +65,7 @@ O que não couber no mês não sai de lugar nenhum: fica no banco (B) ou é guar
 2. Depois, intercale os pilares no feed. A vitrine precisa mostrar os quatro pilares a qualquer momento: evite 3 dias seguidos do mesmo pilar e varie os formatos.
 3. Reels vão como **teste** (`destino: teste`). Fixados, carrosséis, fotos e séries urgentes vão **direto ao feed**.
 4. Deixe de **3 a 5 dias livres** no mês para oportunidades e para testes aprovados entrarem no feed.
-5. **Gravação:** agrupe os falados em blocos em casa (mesmo cenário e mesma produção), cada um com nome (por exemplo, "Bloco 01 — casa, falando com a câmera"), data e tempo estimado. Encaixe as captações externas nas saídas que já existem. Lifestyle sensorial é gravado no dia real.
+5. **Gravação:** agrupe os falados em blocos em casa (mesmo cenário e mesma produção), cada um com nome (por exemplo, "Bloco 01 — casa, falando com a câmera"), data, tempo estimado e **cenário** (onde grava, marcando se é interno ou externo). Encaixe as captações externas nas saídas que já existem. Lifestyle sensorial é gravado no dia real.
 6. **Edição:** pelo menos 1 dia entre terminar a edição e postar. Conteúdos elaborados (cinematográfico, com protótipos de IA, muita inserção) começam a ser editados mais cedo. Monte uma ordem de edição simples (o que editar em qual dia).
 7. **Ordem dos roteiros:** pela data de gravação. O primeiro bloco de gravação define o que roteirizar primeiro.
 
@@ -102,7 +102,7 @@ Ele confere a distribuição por pilar, os dias vazios ou cheios, mais de 3 test
 (e uma linha sobre como os testes completam o feed)
 
 ## 4. Gravações
-| Dia | Bloco / local | Conteúdos | Tempo | Preparar |
+| Dia | Bloco / cenário (interno ou externo) | Conteúdos | Tempo | Preparar |
 |---|---|---|---|---|
 
 ## 5. Edição

@@ -7,7 +7,7 @@ Tabela `ig_docs` do Supabase, projeto `imvdabzogrdhjjgfvvob`, com a ferramenta `
 ```sql
 -- roteiros pendentes, na ordem de gravação (o que grava primeiro vem primeiro)
 select id, data->>'titulo' t, data->>'pilar' p, data->>'tipo' tipo, data->>'formato' f,
-       data->'gravacao'->>'data' grava, data->'gravacao'->>'bloco' bloco,
+       data->'gravacao'->>'data' grava, data->'gravacao'->>'local' cenario,
        data->'publicacao'->>'data' posta, data->'roteiro' roteiro, data->'alertas' alertas, data->>'ideia' ideia
 from ig_docs
 where col='conteudos' and data->'status'->>'roteiro'='pendente' and coalesce((data->>'arquivado')::bool,false)=false

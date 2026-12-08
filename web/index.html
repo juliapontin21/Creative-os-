@@ -2912,7 +2912,7 @@ function vLogin(){return`<div class="boot" style="min-height:80vh"><div style="d
 const IG={S:{conteudos:[],ideias:[],planos:[],pedidos:[]},config:{},on:false,loaded:false,missing:false};
 const IG_COLS=Object.keys(IG.S);
 UI.ws=null;try{UI.ws=sessionStorage.getItem('cos_ws')||null}catch(_){}
-UI.ig={dia:null,prod:'gravar',cal:{base:null,sel:null},banco:{pilar:'',st:'',q:''}};
+UI.ig={dia:null,prod:'gravar',cen:'',cal:{base:null,sel:null},banco:{pilar:'',st:'',q:''}};
 const IG_TIPOS={reel:['Reel','🎬'],carrossel:['Carrossel','🗂'],estatico:['Estático','🖼'],storie:['Stories','◷'],live:['Live','🔴']};
 const IG_PIL={lifestyle:['Lifestyle e bastidores',40,'#C0175A'],estrategia:['Estratégia e opinião',30,'#3949AB'],validacao:['Validação e resultados',15,'#0B7F62'],uti:['Método UTI',15,'#A35F00']};
 const IG_DEST={teste:'Reel de teste',feed:'Feed',stories:'Stories',live:'Live'};
@@ -2926,6 +2926,10 @@ function igSt(c,k){
   if(k==='edicao')return['storie','live'].includes(c.tipo)?'nao':'pendente';
   return'pendente';
 }
+const igCen=c=>((c.gravacao||{}).local||'').trim();
+/* interno/externo: o que foi marcado; sem marcação, casa/estúdio = interno */
+const igAmb=c=>{const g=c.gravacao||{};if(g.ambiente==='interno'||g.ambiente==='externo')return g.ambiente;const l=igCen(c);return!l?'':/^(casa|em casa|home|est[uú]dio|escrit[oó]rio|quarto|sala|cozinha)\b/i.test(l)&&!/,| e /.test(l)?'interno':'externo'};
+const IG_AMB={interno:'🏠 Interno',externo:'🌳 Externo'};
 const igDestino=c=>(c.publicacao&&c.publicacao.destino)||({reel:'teste',storie:'stories',live:'live'}[c.tipo]||'feed');
 /* Próxima etapa de um conteúdo e quem faz. */
 function igProx(c){
@@ -3006,7 +3010,7 @@ function igTop(title,eyebrow,right=''){return`<header class="top"><div class="gr
 const igDot=p=>`<i class="ig-dot" style="background:${(IG_PIL[p]||[])[2]||'var(--line)'}" title="${h((IG_PIL[p]||[p])[0]||'')}"></i>`;
 function igRow(c,opt={}){
   const t=IG_TIPOS[c.tipo]||['Conteúdo','•'],p=igProx(c),late=igLateP(c)||igLateG(c);
-  const meta=[t[0],c.formato,opt.data==='grv'?(igGrv(c)?'gravar '+fmtShort(igGrv(c)):''):(igPub(c)?fmtShort(igPub(c))+((c.publicacao||{}).hora?' '+c.publicacao.hora:''):'sem data')].filter(Boolean).join(' · ');
+  const meta=[t[0],c.formato,opt.data==='grv'?[igGrv(c)?'gravar '+fmtShort(igGrv(c)):'',igCen(c)?(igAmb(c)==='externo'?'🌳 ':'🏠 ')+igCen(c):''].filter(Boolean).join(' · '):(igPub(c)?fmtShort(igPub(c))+((c.publicacao||{}).hora?' '+c.publicacao.hora:''):'sem data')].filter(Boolean).join(' · ');
   return`<div class="ig-row ${late?'late':''}"><button class="ig-main" data-act="ig-open" data-id="${c.id}">${igDot(c.pilar)}<span class="grow"><b>${h(c.titulo||c.id)}</b><span class="small muted">${t[1]} ${h(meta)}${c.fixado?' · 📌 fixado':''}${igRotPend(c)?' · <span style="color:var(--warn)">✎ roteiro pendente</span>':''}</span></span><span class="chip ${p==='revisar'||p==='avaliar'?'warn':p?'':'ok'}">${h(opt.label||igProxL(c))}</span></button>${opt.acts?`<div class="ig-acts">${opt.acts}</div>`:''}</div>`;
 }
 function igActs(c){
@@ -3045,8 +3049,8 @@ function vIgHoje(){
   if(postar.length){const G={};postar.forEach(c=>(G[igDestino(c)]=G[igDestino(c)]||[]).push(c));
     o+=`<div class="sec"><div class="sec-h"><h2>Postar</h2><span class="small muted">${postar.length}${feitos.length?` · ${feitos.length} já postado${feitos.length>1?'s':''}`:''}</span></div>${['feed','teste','stories','live'].filter(k=>G[k]).map(k=>`<div class="eyebrow" style="margin-top:4px">${IG_DEST[k]}</div><div class="list">${G[k].map(c=>igRow(c,{acts:igActs(c)})).join('')}</div>`).join('')}</div>`}
   else if(feitos.length)o+=`<div class="sec"><div class="notice ok">Tudo postado ${hoje?'hoje':'neste dia'} (${feitos.length}).</div></div>`;
-  if(gravar.length){const B={};gravar.forEach(c=>{const k=(c.gravacao||{}).bloco||'Gravação';(B[k]=B[k]||[]).push(c)});
-    o+=`<div class="sec"><div class="sec-h"><h2>Gravar</h2><span class="small muted">${gravar.length}</span></div>${Object.entries(B).map(([b,L])=>`<div class="eyebrow" style="margin-top:4px">${h(b)}</div><div class="list">${L.map(c=>igRow(c,{acts:igActs(c),data:'grv'})).join('')}</div>`).join('')}</div>`}
+  if(gravar.length){const B={};gravar.forEach(c=>{const k=igCen(c)?(igAmb(c)==='externo'?'🌳 ':'🏠 ')+igCen(c):'Cenário a definir';(B[k]=B[k]||[]).push(c)});
+    o+=`<div class="sec"><div class="sec-h"><h2>Gravar</h2><span class="small muted">${gravar.length}</span></div>${Object.entries(B).map(([b,L])=>`<div class="eyebrow" style="margin-top:4px">${h(b)}</div><div class="list">${L.map(c=>igRow(c,{acts:igActs(c)})).join('')}</div>`).join('')}</div>`}
   o+=sec('Revisar edição',revisar)+sec('Testes para avaliar',avaliar,{sub:'feed ou só teste?'});
   if(hoje)o+=sec('Atrasados',[...atrasP,...atrasG.filter(c=>!atrasP.includes(c))]);
   if(!postar.length&&!gravar.length&&!revisar.length&&!avaliar.length&&!feitos.length)o+=`<div class="empty" style="margin-top:14px">Nada programado ${hoje?'para hoje':'neste dia'}.</div>`;
@@ -3062,10 +3066,14 @@ function vIgProd(){
   o+=`<div class="tabs">${[['gravar','Gravar',G.length],['editar','Editar',E.length],['postar','Postar',P.length]].map(([x,l,n])=>`<button class="${k===x?'on':''}" data-act="ig-prod" data-k="${x}">${l}${n?` · ${n}`:''}</button>`).join('')}</div>`;
   if(k==='gravar'){
     if(!G.length)return o+`<div class="empty" style="margin-top:14px">Nada para gravar.</div>`;
-    const B={};G.forEach(c=>{const d=igGrv(c)||'',b=(c.gravacao||{}).bloco||'';const key=d+'|'+b;(B[key]=B[key]||{d,b,L:[]}).L.push(c)});
-    Object.values(B).sort((a,b)=>(a.d||'9').localeCompare(b.d||'9')).forEach(g=>{
-      const loc=[...new Set(g.L.map(c=>(c.gravacao||{}).local).filter(Boolean))].join(', ');
-      o+=`<div class="sec"><div class="sec-h"><h2>${g.d?fmtD(g.d):'Sem data'}${g.b?' · '+h(g.b):''}</h2><span class="small ${g.d&&g.d<TODAY?'':'muted'}" ${g.d&&g.d<TODAY?'style="color:var(--bad)"':''}>${g.d&&g.d<TODAY?'atrasado':rel(g.d)}</span></div>${loc?`<div class="small muted">${h(loc)}</div>`:''}<div class="list">${g.L.map(c=>{const M=arr((c.roteiro||{}).materiais),ok=M.filter(x=>x.ok).length;return igRow(c,{acts:igActs(c),data:'grv',label:M.length?`materiais ${ok}/${M.length}`:'Gravar'})}).join('')}</div></div>`});
+    const F=UI.ig.cen,nA=a=>G.filter(c=>igAmb(c)===a).length,CEN=[...new Set(G.map(igCen).filter(Boolean))].sort();
+    const ch=(v,l,n)=>`<button class="chip btn ${F===v?'on':''}" data-act="ig-cen" data-v="${h(v)}">${l}${n!=null?` · ${n}`:''}</button>`;
+    o+=`<div class="scroll-x" style="margin-top:6px">${ch('','Todos',G.length)}${ch('a:externo','🌳 Externos',nA('externo'))}${ch('a:interno','🏠 Internos',nA('interno'))}${CEN.length>1?CEN.map(x=>ch('c:'+x,h(x))).join(''):''}</div>`;
+    const GF=G.filter(c=>!F||(F.startsWith('a:')?igAmb(c)===F.slice(2):igCen(c)===F.slice(2)));
+    if(!GF.length)return o+`<div class="empty" style="margin-top:14px">Nada para gravar neste filtro.</div>`;
+    const B={};GF.forEach(c=>{const d=igGrv(c)||'',b=igCen(c);const key=d+'|'+b;(B[key]=B[key]||{d,b,a:igAmb(c),L:[]}).L.push(c)});
+    Object.values(B).sort((a,b)=>(a.d||'9').localeCompare(b.d||'9')||a.b.localeCompare(b.b)).forEach(g=>{
+      o+=`<div class="sec"><div class="sec-h"><h2>${g.d?fmtD(g.d):'Sem data'}</h2><span class="small ${g.d&&g.d<TODAY?'':'muted'}" ${g.d&&g.d<TODAY?'style="color:var(--bad)"':''}>${g.d&&g.d<TODAY?'atrasado':rel(g.d)}</span></div><div class="small"><b>${g.b?(g.a==='externo'?'🌳 ':'🏠 ')+h(g.b):'Cenário a definir'}</b>${g.a?` <span class="muted">· ${g.a}</span>`:''}</div><div class="list">${g.L.map(c=>{const M=arr((c.roteiro||{}).materiais),ok=M.filter(x=>x.ok).length;return igRow(c,{acts:igActs(c),label:M.length?`materiais ${ok}/${M.length}`:'Gravar'})}).join('')}</div></div>`});
     return o;
   }
   if(k==='editar'){
@@ -3157,10 +3165,14 @@ function pIg(c){
   const acts=igActs(c);if(acts)o+=`<div class="row" style="margin-top:10px">${acts}</div>`;
   arr(c.alertas).forEach(a=>o+=`<div class="notice" style="margin-top:10px">${h(a)}</div>`);
   /* datas */
-  o+=`<div class="sec"><h2>Datas</h2><div class="card" style="gap:10px">
-  ${igSt(c,'gravacao')!=='nao'?`<div class="row"><label class="f grow">Gravação<input type="date" value="${h(gr.data||'')}" data-igf="gravacao.data" data-id="${c.id}"></label><label class="f grow">Bloco<input type="text" value="${h(gr.bloco||'')}" placeholder="ex.: Bloco 01 — casa" data-igf="gravacao.bloco" data-id="${c.id}"></label></div>`:''}
-  <div class="row"><label class="f grow">${c.tipo==='live'?'Live':'Publicação'}<input type="date" value="${h(pub.data||'')}" data-igf="publicacao.data" data-id="${c.id}"></label><label class="f" style="width:110px">Hora<input type="time" value="${h(pub.hora||'')}" data-igf="publicacao.hora" data-id="${c.id}"></label></div>
-  ${c.tipo==='reel'?`<label class="f">Onde entra<select data-igf="publicacao.destino" data-id="${c.id}">${['teste','feed'].map(k=>`<option value="${k}" ${igDestino(c)===k?'selected':''}>${IG_DEST[k]}</option>`).join('')}</select></label>`:''}</div></div>`;
+  const grv=igSt(c,'gravacao')!=='nao',amb=igAmb(c);
+  o+=`<div class="sec"><h2>Gravação e publicação</h2><div class="card" style="gap:10px">
+  ${grv?`<label class="f">Data da gravação<input type="date" value="${h(gr.data||'')}" data-igf="gravacao.data" data-id="${c.id}"></label>
+  <label class="f">Cenário<input type="text" value="${h(gr.local||'')}" placeholder="ex.: sala de casa, escritório da Calesa, rua" data-igf="gravacao.local" data-id="${c.id}"></label>
+  <div class="row" role="group" aria-label="Interno ou externo">${Object.entries(IG_AMB).map(([k,l])=>`<button class="chip btn ${amb===k?'on':''}" data-act="ig-amb" data-id="${c.id}" data-v="${k}">${l}</button>`).join('')}</div>`:''}
+  <label class="f">Formato${grv?' de gravação':''}<input type="text" value="${h(c.formato||'')}" placeholder="ex.: falando com a câmera, vlog, tela verde" data-igf="formato" data-id="${c.id}"></label>
+  <div class="row"><label class="f grow">${c.tipo==='live'?'Live':'Publicação'}<input type="date" value="${h(pub.data||'')}" data-igf="publicacao.data" data-id="${c.id}"></label><label class="f" style="width:110px">Horário<input type="time" value="${h(pub.hora||'')}" data-igf="publicacao.hora" data-id="${c.id}"></label></div>
+  ${c.tipo==='reel'?`<label class="f">Onde entra<select data-igf="publicacao.destino" data-id="${c.id}">${['teste','feed'].map(k=>`<option value="${k}" ${igDestino(c)===k?'selected':''}>${IG_DEST[k]}</option>`).join('')}</select></label>`:`<div class="small"><span class="muted">Onde entra:</span> <b>${IG_DEST[igDestino(c)]}</b></div>`}</div></div>`;
   /* roteiro */
   const tem=R.gancho||R.texto||arr(R.blocos).length||arr(R.slides).length||arr(R.telas).length;
   o+=`<div class="sec"><div class="sec-h"><h2>${h(IG_RT[R.tipo]||'Roteiro')}</h2>${R.duracao?`<span class="small muted">${h(R.duracao)}</span>`:''}</div>`;
@@ -3230,6 +3242,8 @@ Object.assign(ACT,{
   'ig-open':d=>igOpen(d.id),
   'ig-dia':d=>{UI.ig.dia=addDays(UI.ig.dia||TODAY,+d.n);render()},
   'ig-prod':d=>{UI.ig.prod=d.k;render()},
+  'ig-cen':d=>{UI.ig.cen=UI.ig.cen===d.v?'':d.v;render()},
+  'ig-amb':async d=>{const c=igById(d.id);if(!c)return;await igSave('conteudos',c.id,{gravacao:{...(c.gravacao||{}),ambiente:d.v}});toast('Salvo');render();if(UI.detail)renderDetail()},
   'ig-cal-nav':d=>{const b=UI.ig.cal.base||TODAY,[y,m]=b.split('-').map(Number),n=new Date(y,m-1+(+d.n),1);UI.ig.cal.base=iso(n);render()},
   'ig-cal-dia':d=>{UI.ig.cal.sel=d.d;render()},
   'ig-plano':()=>igPlanoSheet(),
@@ -3252,7 +3266,7 @@ Object.assign(ACT,{
 });
 /* Campos editáveis do detalhe (datas, link) e materiais. */
 document.addEventListener('change',async e=>{const el=e.target;
-  if(el.dataset.igf){const c=igById(el.dataset.id);if(!c)return;const [g,k]=el.dataset.igf.split('.');await igSave('conteudos',c.id,{[g]:{...(c[g]||{}),[k]:el.value}});toast('Salvo');render()}
+  if(el.dataset.igf){const c=igById(el.dataset.id);if(!c)return;const [g,k]=el.dataset.igf.split('.');await igSave('conteudos',c.id,k?{[g]:{...(c[g]||{}),[k]:el.value}}:{[g]:el.value});toast('Salvo');render()}
   if(el.dataset.igmat!=null&&el.dataset.id){const c=igById(el.dataset.id);if(!c)return;const R={...(c.roteiro||{})};R.materiais=arr(R.materiais).map((m,i)=>i===+el.dataset.igmat?{...(typeof m==='string'?{txt:m}:m),ok:el.checked}:m);await igSave('conteudos',c.id,{roteiro:R});render();renderDetail()}
   if(el.id==='ig-import-input'&&el.files[0]){igImport(el.files[0]);el.value=''}
 });

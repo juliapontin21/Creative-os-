@@ -55,7 +55,7 @@ on conflict (user_id,col,id) do update set data = public.ig_docs.data || exclude
   "formato": "Tela verde",
   "serie": "Casa Nova",
   "fixado": false,
-  "gravacao": {"data": "2027-01-11", "bloco": "Bloco 01 — casa, falando com a câmera", "local": "Casa"},
+  "gravacao": {"data": "2027-01-11", "bloco": "Bloco 01 — casa, falando com a câmera", "local": "Sala de casa", "ambiente": "interno"},
   "publicacao": {"data": "2027-01-14", "destino": "teste"},
   "roteiro": {"tipo": "integral", "objetivo": "Mostrar que produto também é mídia"},
   "status": {"roteiro": "pendente"},
@@ -70,7 +70,10 @@ on conflict (user_id,col,id) do update set data = public.ig_docs.data || exclude
 - **`pilar`**: `lifestyle`, `estrategia`, `validacao` ou `uti`. Só um por conteúdo.
 - **`formato`**: da biblioteca de 61, ou o nome próprio que a Júlia usa. `serie` e `fixado` são opcionais.
 - **`publicacao.destino`**: `teste`, `feed`, `stories` ou `live`. Reel sem destino entra como teste. Use `feed` só para fixados, carrosséis, fotos e séries urgentes.
-- **`gravacao.bloco`** agrupa as gravações na tela Hoje: use o mesmo nome para todos os conteúdos do mesmo bloco.
+- **`gravacao.local`** é o **cenário** onde ela grava ("Sala de casa", "Centro de distribuição da Calesa", "Rua, Centro"). O app mostra e agrupa as gravações por data e cenário: escreva igual para os conteúdos que gravam no mesmo lugar. É obrigatório em todo conteúdo que tem gravação.
+- **`gravacao.ambiente`** é `"interno"` ou `"externo"`. Ela filtra por isso na Produção para gravar os externos quando estiver na rua. Sempre preencha. Se um conteúdo mistura lugares e um deles é na rua, é `externo`.
+- **`gravacao.bloco`** continua guardando o nome do bloco do plano ("Bloco 01 — casa, falando com a câmera"), mas o app não mostra mais esse nome.
+- **`formato`** aparece no app como "Formato de gravação": escreva de um jeito que diga como gravar ("Falando com a câmera + tela verde", "Vlog + voice-over").
 - **`status.roteiro`**:
   - `pendente`: o roteiro ainda vai ser escrito na skill de Roteirização. O app mostra "✎ roteiro pendente" e avisa na tela Hoje.
   - `nao`: não precisa de roteiro (seleção de fotos, trend já editada, conteúdo pronto).
