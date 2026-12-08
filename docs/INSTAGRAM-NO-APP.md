@@ -6,10 +6,10 @@ O Instagram é um **espaço separado** do TikTok Shop. Ao abrir o app, a Júlia 
 
 **Planejamento e roteiros acontecem na conversa**, com duas skills (a desenvolver):
 
-1. **Planejamento Instagram**: estratégia (pilares 40/30/15/15, Método UTI, dois calendários), banco de ideias, plano do mês, datas de gravação e de publicação.
+1. **Planejamento Instagram** (`skills/planejamento-instagram/`): estratégia (pilares 40/30/15/15, Método UTI, dois calendários), banco de ideias, plano do mês, datas de gravação e de publicação.
 2. **Roteirização Instagram**: a metodologia de 8 etapas, os 5 tipos de roteiro e a biblioteca de 61 formatos.
 
-Quando a Júlia **aprova o plano do mês**, a skill grava os conteúdos no app. A partir daí o app mostra só **execução**, com 4 abas:
+Quando a Júlia **aprova o plano do mês**, a skill grava os conteúdos no app, mesmo os que ainda não têm roteiro: eles aparecem com **✎ roteiro pendente**, e a tela Hoje lembra quantos faltam. A skill de Roteirização lê esses pendentes no app e, quando o roteiro é aprovado, muda `status.roteiro` para `aprovado`. A partir daí o app mostra só **execução**, com 4 abas:
 
 | Aba | O que tem |
 |---|---|
@@ -55,6 +55,7 @@ Tabela `ig_docs` (`col`, `id`, `data` jsonb), no mesmo padrão do `mc_docs`:
 
 | Campo | Valores | Padrão |
 |---|---|---|
+| `status.roteiro` | `pendente` (escrever na skill de Roteirização), `aprovado`, `nao` (não precisa) | sem o campo: considerado pronto |
 | `status.gravacao` | `pendente`, `gravado`, `nao` (não precisa) | carrossel/estático: `nao`; demais: `pendente` |
 | `status.edicao` | `pendente`, `fila`, `em_edicao`, `em_revisao`, `editado`, `nao` | stories/live: `nao`; demais: `pendente` (em carrossel e estático, "edição" = arte) |
 | `status.publicacao` | `pendente`, `programado`, `publicado` | `pendente` |
