@@ -260,6 +260,7 @@ nav.bottom.ig .in{grid-template-columns:repeat(4,1fr)}
 .ig-dia.th{background-size:cover;background-position:center;color:#fff;justify-content:space-between;padding:3px}
 .ig-dia.th .dn{background:rgba(0,0,0,.5);border-radius:99px;padding:0 6px;align-self:flex-start}
 .ig-dia.th .ig-n{background:rgba(0,0,0,.5);color:#fff;border-radius:99px;padding:0 5px;align-self:flex-end}.ig-dia.th .ig-n.done{background:var(--ok)}
+.ig-dia.vazio{border:1.5px dashed var(--warn);background:transparent}.ig-dia.vazio .ig-n{color:var(--warn)}
 .ig-dia.th.sel{outline:3px solid var(--ink);outline-offset:1px}
 .ig-grade{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;border-radius:12px;overflow:hidden}
 .ig-tile{aspect-ratio:3/4;position:relative;overflow:hidden;border:0;padding:0;background:var(--sunk);display:block;width:100%;color:inherit}
@@ -2966,6 +2967,14 @@ function igThumbImg(file){return new Promise((ok,no)=>{const u=URL.createObjectU
 function igThumbVidEl(v){return igCanvasThumb(v,v.videoWidth,v.videoHeight)}
 function igThumbVid(file){return new Promise((ok,no)=>{const u=URL.createObjectURL(file),v=document.createElement('video');v.muted=true;v.playsInline=true;v.preload='auto';
   v.onloadedmetadata=()=>{v.currentTime=Math.min(1,(v.duration||2)/3)};v.onseeked=()=>{try{ok(igThumbVidEl(v))}catch(e){no(e)}};v.onerror=()=>no(new Error('vídeo'));v.src=u;setTimeout(()=>no(new Error('tempo')),15000)})}
+/* dias sem post (de hoje em diante) num mês que tem plano */
+function igVazios(m){const A=igAtivos();if(!A.some(c=>(igPub(c)||'').startsWith(m)))return[];const [y,mo]=m.split('-').map(Number),n=new Date(y,mo,0).getDate(),V=[];
+  for(let i=1;i<=n;i++){const d=m+'-'+String(i).padStart(2,'0');if(d>=TODAY&&!A.some(c=>igPub(c)===d))V.push(d)}return V}
+/* conteúdo com data comemorativa não pode passar dela (Natal até 24/12, Ano Novo até 31/12) */
+const igLimite=c=>{const t=norm((c.titulo||'')+' '+(c.serie||''));const y=(igPub(c)||TODAY).slice(0,4);if(/natal|natalin|papai noel|amigo secreto/.test(t))return y+'-12-24';if(/ano novo|reveillon|retrospectiva/.test(t))return y+'-12-31';return''};
+function igMoviveis(d){const A=igAtivos(),cnt={};A.forEach(c=>{const p=igPub(c);if(p)cnt[p]=(cnt[p]||0)+1});
+  return A.filter(c=>{const p=igPub(c);return p&&p>=TODAY&&cnt[p]>=2&&igSt(c,'publicacao')==='pendente'&&!c.fixado&&(!igLimite(c)||d<=igLimite(c))&&(!igGrv(c)||igGrv(c)<d)})
+    .sort((a,b)=>Math.abs(+new Date(igPub(a))-+new Date(d))-Math.abs(+new Date(igPub(b))-+new Date(d)))}
 const igDestino=c=>(c.publicacao&&c.publicacao.destino)||({reel:'teste',storie:'stories',live:'live'}[c.tipo]||'feed');
 /* Próxima etapa de um conteúdo e quem faz. */
 function igProx(c){
@@ -3150,11 +3159,13 @@ function vIgCal(){
     else if(sem)o+=`<div class="small muted">${sem} post${sem>1?'s':''} ainda sem capa: aparece${sem>1?'m':''} com a cor do pilar. Suba a capa ou o editado na página do conteúdo.</div>`;
     return o+`</div><div class="sec">${igMedidor(mk)}</div>`;
   }
+  const VZ=igVazios(mk);if(VZ.length)o+=`<div class="notice" style="margin:6px 0"><span class="grow"><b>${VZ.length} dia${VZ.length>1?'s':''} sem post:</b> ${VZ.map(x=>+x.slice(8)).join(', ')}. Toque no dia para trazer um conteúdo de um dia que tem 2.</span></div>`;
   o+=`<div class="cal-wd">${['seg','ter','qua','qui','sex','sáb','dom'].map(x=>`<span>${x}</span>`).join('')}</div><div class="ig-mes">`;
   for(let d=start;d<=end;d=addDays(d,1)){
     const L=A.filter(c=>igPub(c)===d).sort(igSort),g=A.filter(c=>igGrv(c)===d&&igProx(c)==='gravar').length,out=d.slice(5,7)!==String(mo).padStart(2,'0'),late=L.some(igLateP),done=L.length&&L.every(c=>igSt(c,'publicacao')==='publicado');
     const tc=L.find(c=>igThumb(c)&&igDestino(c)==='feed')||L.find(c=>igThumb(c)),th=tc?igThumb(tc):'';
-    o+=`<button class="ig-dia ${th?'th':''} ${out?'out':''} ${d===TODAY?'today':''} ${d===sel?'sel':''} ${late?'late':''}" data-act="ig-cal-dia" data-d="${d}" ${th?`style="background-image:url('${th}')"`:''}><span class="dn">${+d.slice(8)}</span>${th?'':`<span class="ig-dots">${L.slice(0,4).map(c=>igDot(c.pilar)).join('')}</span>`}${L.length?`<span class="ig-n ${done?'done':''}">${L.length}</span>`:''}${g?'<span class="ig-g" title="Gravação">🎥</span>':''}</button>`}
+    const vz=!out&&!L.length&&d>=TODAY&&A.some(c=>(igPub(c)||'').startsWith(mk));
+    o+=`<button class="ig-dia ${th?'th':''} ${vz?'vazio':''} ${out?'out':''} ${d===TODAY?'today':''} ${d===sel?'sel':''} ${late?'late':''}" data-act="ig-cal-dia" data-d="${d}" ${th?`style="background-image:url('${th}')"`:''}><span class="dn">${+d.slice(8)}</span>${th?'':`<span class="ig-dots">${L.slice(0,4).map(c=>igDot(c.pilar)).join('')}</span>`}${L.length?`<span class="ig-n ${done?'done':''}">${L.length}</span>`:vz?'<span class="ig-n">vazio</span>':''}${g?'<span class="ig-g" title="Gravação">🎥</span>':''}</button>`}
   o+=`</div><div class="ig-leg small">${Object.entries(IG_PIL).map(([k,v])=>`<span>${igDot(k)} ${v[0]}</span>`).join('')}<span>🎥 gravação</span></div><div class="small muted">Toque num dia para ver os conteúdos, o status, a capa e assistir o editado.</div></div>`;
   o+=`<div class="sec">${igMedidor(mk)}</div>`;
   const sd=A.filter(c=>!igPub(c)&&igSt(c,'publicacao')!=='publicado');
@@ -3276,7 +3287,10 @@ async function igSlides(id){
 function pIgDia(d){
   const A=igAtivos(),P=A.filter(c=>igPub(c)===d).sort(igSort),G=A.filter(c=>igGrv(c)===d&&igPub(c)!==d&&igProx(c)==='gravar');
   let o=`<header class="top"><button class="icon-btn" data-act="close-detail" aria-label="Voltar">‹</button><div class="grow"><div class="eyebrow">${rel(d)}</div><h1 style="font-size:1.25rem">${fmtD(d)}</h1></div><button class="icon-btn" data-act="ig-dia-pg" data-n="-1" aria-label="Dia anterior">‹</button><button class="icon-btn" data-act="ig-dia-pg" data-n="1" aria-label="Próximo dia">›</button></header>`;
-  if(!P.length&&!G.length)o+=`<div class="empty" style="margin-top:14px">Nada neste dia.</div>`;
+  if(!P.length&&d>=TODAY){const M=igMoviveis(d).slice(0,8);
+    o+=`<div class="notice" style="margin-top:10px"><span class="grow"><b>Dia sem post.</b> ${M.length?'Traga um destes conteúdos, que estão em dias com 2 ou mais:':'Não há conteúdo de dia cheio que possa vir para cá.'}</span></div>`;
+    if(M.length)o+=`<div class="list" style="margin-top:8px">${M.map(c=>igRow(c,{label:'hoje em '+fmtShort(igPub(c)),acts:`<button class="btn sm pri" data-act="ig-mover" data-id="${c.id}" data-d="${d}">Trazer para ${fmtShort(d)}</button>`})).join('')}</div>`}
+  else if(!P.length&&!G.length)o+=`<div class="empty" style="margin-top:14px">Nada neste dia.</div>`;
   if(P.length)o+=`<div class="sec"><div class="sec-h"><h2>Postagens</h2><span class="small muted">${P.length}</span></div>${P.map(c=>{const t=IG_TIPOS[c.tipo]||['Conteúdo','•'],pb=c.publicacao||{},a=igActs(c);
     return`<div class="ig-dcard"><button class="ig-main" style="padding:0" data-act="ig-open" data-id="${c.id}">${igDot(c.pilar)}<span class="grow"><b>${h(c.titulo||c.id)}</b><span class="small muted">${t[1]} ${t[0]} · ${IG_DEST[igDestino(c)]}${pb.hora?' · '+h(pb.hora):''}${c.fixado?' · 📌 fixado':''}</span></span><span class="small muted">›</span></button>${igEtapas(c).replace('margin-top:12px','margin-top:0')}${igMidia(c)}${a?`<div class="row" style="flex-wrap:wrap;gap:6px">${a}</div>`:''}</div>`}).join('')}</div>`;
   if(G.length)o+=`<div class="sec"><div class="sec-h"><h2>Gravações</h2><span class="small muted">${G.length}</span></div><div class="list">${G.map(c=>igRow(c,{acts:igActs(c),data:'grv'})).join('')}</div></div>`;
@@ -3384,6 +3398,7 @@ Object.assign(ACT,{
   'ig-bf':d=>{UI.ig.banco[d.f]=d.v;render()},
   'ig-up':d=>igUpPick(d.id,d.k||'bruto'),
   'ig-play':d=>igPlay(d.id),
+  'ig-mover':async d=>{const c=igById(d.id);if(!c)return;const de=igPub(c);await igSave('conteudos',c.id,{publicacao:{...(c.publicacao||{}),data:d.d}});toast(`${c.id} saiu de ${fmtShort(de)} e foi para ${fmtShort(d.d)}`);render();renderDetail()},
   'ig-sync':()=>{toast('Olhando o Drive…');igDriveSync(true).catch(e=>toast('Drive: '+e.message))},
   'ig-slides':d=>igSlides(d.id),
   'ig-dia-pg':d=>{UI.detail={t:'igdia',d:addDays(UI.detail.d,+d.n)};UI.ig.cal.sel=UI.detail.d;renderDetail()},
