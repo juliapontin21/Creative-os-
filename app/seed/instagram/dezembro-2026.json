@@ -1,0 +1,2187 @@
+{
+ "docs": [
+  {
+   "col": "conteudos",
+   "id": "IG001",
+   "data": {
+    "titulo": "Trend: não dá pra competir com quem tá se divertindo",
+    "tipo": "reel",
+    "pilar": "lifestyle",
+    "formato": "Trend adaptada",
+    "status": {
+     "gravacao": "gravado",
+     "edicao": "editado"
+    },
+    "publicacao": {
+     "data": "2026-12-08",
+     "destino": "feed"
+    },
+    "plano": "2026-12",
+    "origem": "Planejamento Operacional de Dezembro 2026"
+   }
+  },
+  {
+   "col": "conteudos",
+   "id": "IG002",
+   "data": {
+    "titulo": "Vlog do evento no Brás",
+    "tipo": "reel",
+    "pilar": "estrategia",
+    "formato": "Mini vlog",
+    "status": {
+     "gravacao": "gravado",
+     "edicao": "editado"
+    },
+    "publicacao": {
+     "data": "2026-12-08",
+     "destino": "feed"
+    },
+    "plano": "2026-12",
+    "origem": "Planejamento Operacional de Dezembro 2026"
+   }
+  },
+  {
+   "col": "conteudos",
+   "id": "IG003",
+   "data": {
+    "titulo": "Casa Nova EP. 1 — procurando apartamento",
+    "serie": "Casa Nova",
+    "tipo": "reel",
+    "pilar": "lifestyle",
+    "formato": "Série",
+    "status": {
+     "gravacao": "gravado",
+     "edicao": "editado"
+    },
+    "publicacao": {
+     "data": "2026-12-09",
+     "destino": "feed"
+    },
+    "plano": "2026-12",
+    "origem": "Planejamento Operacional de Dezembro 2026"
+   }
+  },
+  {
+   "col": "conteudos",
+   "id": "IG004",
+   "data": {
+    "titulo": "Fotos do evento TikTok Shop",
+    "tipo": "carrossel",
+    "pilar": "validacao",
+    "formato": "Photo dump",
+    "status": {
+     "gravacao": "nao",
+     "edicao": "editado"
+    },
+    "publicacao": {
+     "data": "2026-12-09",
+     "destino": "feed"
+    },
+    "plano": "2026-12",
+    "origem": "Planejamento Operacional de Dezembro 2026"
+   }
+  },
+  {
+   "col": "conteudos",
+   "id": "IG005",
+   "data": {
+    "titulo": "Trend cantando no evento",
+    "tipo": "reel",
+    "pilar": "lifestyle",
+    "formato": "Trend adaptada",
+    "status": {
+     "gravacao": "gravado",
+     "edicao": "editado"
+    },
+    "publicacao": {
+     "data": "2026-12-10",
+     "destino": "teste"
+    },
+    "plano": "2026-12",
+    "origem": "Planejamento Operacional de Dezembro 2026"
+   }
+  },
+  {
+   "col": "conteudos",
+   "id": "IG006",
+   "data": {
+    "titulo": "Vlog do evento TikTok Shop",
+    "tipo": "reel",
+    "pilar": "lifestyle",
+    "formato": "Mini vlog",
+    "status": {
+     "gravacao": "gravado",
+     "edicao": "editado"
+    },
+    "publicacao": {
+     "data": "2026-12-10",
+     "destino": "feed"
+    },
+    "plano": "2026-12",
+    "origem": "Planejamento Operacional de Dezembro 2026"
+   }
+  },
+  {
+   "col": "conteudos",
+   "id": "IG007",
+   "data": {
+    "titulo": "Casa Nova EP. 2 — apartamento escolhido",
+    "serie": "Casa Nova",
+    "tipo": "reel",
+    "pilar": "lifestyle",
+    "formato": "Série",
+    "status": {
+     "gravacao": "gravado",
+     "edicao": "editado"
+    },
+    "publicacao": {
+     "data": "2026-12-11",
+     "destino": "feed"
+    },
+    "plano": "2026-12",
+    "origem": "Planejamento Operacional de Dezembro 2026"
+   }
+  },
+  {
+   "col": "conteudos",
+   "id": "IG008",
+   "data": {
+    "titulo": "TikTok Shop EP. 01 — Zerando o estoque até o Natal",
+    "serie": "TikTok Shop para marcas",
+    "tipo": "reel",
+    "pilar": "uti",
+    "formato": "Escrevendo no vidro",
+    "gravacao": {
+     "data": "2026-12-09",
+     "bloco": "Bloco 01 — casa, falando com a câmera",
+     "local": "Casa"
+    },
+    "publicacao": {
+     "data": "2026-12-11",
+     "destino": "feed"
+    },
+    "roteiro": {
+     "tipo": "integral",
+     "versao": "V04 aprovada",
+     "duracao": "2 a 2min30",
+     "headline": "Ainda dá tempo de vender no Natal pelo TikTok Shop.",
+     "capa": "Ainda dá tempo de vender no Natal?",
+     "cta": "Me segue e comenta TikTok Shop que eu te mando a calculadora de precificação no direct.",
+     "materiais": [
+      {
+       "txt": "Vidro e canetas"
+      },
+      {
+       "txt": "Cálculo de precificação conferido"
+      },
+      {
+       "txt": "Taxas do TikTok Shop reconfirmadas"
+      },
+      {
+       "txt": "Calculadora compartilhável pronta (para o direct)"
+      }
+     ],
+     "texto": "Eu vou te ensinar uma estratégia pra zerar o estoque da sua marca até o Natal em três passos simples que você pode começar a aplicar ainda hoje.\nSe você tem uma marca que vende produtos e ainda não tá no TikTok Shop porque acha muito complexo ou porque acha que não é pra você, assiste essa minissérie de três vídeos até o final.\nPorque eu vou te explicar tudo que você precisa saber de um jeito que ninguém nunca te explicou, sem complicação e com uma estratégia que você pode aplicar sozinha, sem precisar mandar produto pra creator.\nPra ter bons resultados dentro do TikTok Shop, existem três coisas que eu recomendo que a sua marca tenha:\nProfundidade de estoque, disponibilidade de produtos pra enviar de amostra pros creators e margem pra fazer flash sales, que são aquelas ofertas relâmpago que atraem muito a audiência.\nMas, como a gente já tá muito perto do Natal, a nossa estratégia vai ser focada em lives próprias.\nVocê mesma, como dona da marca, vai abrir live pra vender os seus produtos.\nNesse primeiro episódio, eu vou te ensinar como colocar a sua marca dentro do TikTok Shop.\nNo segundo, como cadastrar os seus produtos.\nE no terceiro, como fazer as suas próprias lives venderem muito nesse Natal.\nEntão vamos pra parte prática.\nVocê vai acessar o TikTok Shop Seller Center e fazer o cadastro da sua empresa.\nTenha em mãos o seu CNPJ, os documentos da empresa, os documentos do representante legal, os comprovantes de endereço e os dados da sua conta bancária PJ.\nEnquanto o seu cadastro estiver em análise, você já pode começar a precificar os seus produtos.\nPra produtos abaixo de 50 reais, o TikTok Shop cobra 10% mais 4 reais por unidade vendida.\nPra produtos a partir de 50 reais, são 6% mais 6 reais por unidade.\nAlém disso, considere os 6% do programa de frete, caso você participe.\nAgora vamos fazer um cálculo juntas.\nImagina que você tem um produto que custa 30 reais e que você quer ter 20 reais de lucro por unidade vendida.\nSomando esses dois valores, a gente precisa receber 50 reais depois de pagar as taxas.\nComo nesse exemplo a gente vai vender o produto por mais de 50 reais, vamos acrescentar os 6 reais de taxa fixa. Chegamos a 56 reais.\nAgora a gente tem 6% de comissão do TikTok Shop e mais 6% do programa de frete, totalizando 12%.\nPra incluir essas taxas no nosso preço de venda, a gente divide os 56 reais por 0,88.\nChegamos a aproximadamente 64 reais.\nEsse é o nosso preço mínimo de venda nesse exemplo.\nSó que lembra que a gente precisa ter margem pra fazer ofertas relâmpago durante as nossas lives?\nEu recomendo que você tenha margem pra oferecer até 30% de desconto.\nEntão a gente divide esses 64 reais por 0,7 e chega a aproximadamente 92 reais.\nVocê pode vender esse produto regularmente por 92 reais e, durante as suas lives, oferecer 30% de desconto, preservando o lucro que você planejou.\nE pra facilitar a sua vida, eu desenvolvi uma calculadora que faz toda essa conta automaticamente pra você.\nSe você quiser receber essa calculadora de precificação, onde você informa o custo do seu produto e descobre por quanto precisa vendê-lo, me segue e comenta TikTok Shop aqui embaixo que eu vou te enviar no direct.\nE amanhã eu vou te ensinar, na prática, como cadastrar os seus produtos dentro do TikTok Shop.",
+     "blocos": [
+      {
+       "titulo": "Direção criativa, AIDA e pendências",
+       "texto": "AIDA\nAtenção: promessa de zerar o estoque até o Natal.\nInteresse: identificação com a dor da marca que acha complexo ou depende de creators.\nDesejo: demonstrar a solução acessível e prática.\nAção: seguir e comentar TikTok Shop para receber a calculadora.\nDireção criativa e sequência no vidro\nMomento\nEscrever / mostrar\nGancho\nESTOQUE riscado, ZERO; Vendendo no Natal\nEstrutura ideal\nEstoque + amostras + margem\nQuebra de objeção\nLives próprias\nSérie\nEP. 01 Marca → EP. 02 Produtos → EP. 03 Lives; circular o primeiro Cadastro CNPJ + documentos + conta PJ + endereços; seller.tiktok.com/br Taxas Duas colunas: abaixo de R$ 50: 10% + R$ 4; a partir de R$ 50: 6% + R$ 6; frete 6% Precificação 30 + 20 = 50; + 6 = 56; 56 ÷ 0,88 = 63,64; 64 ÷ 0,70 = 91,43; preço regular 92 CTA Gravação da calculadora; COMENTE TIKTOK SHOP; amanhã EP. 02 Fundo escuro, iluminação direcionada, canetas branca, rosa e amarela. Acelerar escrita sem fala relevante; zoom nos números; print do Seller Center; destacar 30%; finalizar com vidro completo e legível.\nHeadline: Ainda dá tempo de vender no Natal pelo TikTok Shop. Capa: Ainda dá tempo de vender no Natal?\nProva real do cálculo\nDescrição\nValor\nPreço regular\nR$ 92,00\nDesconto 30%\n− R$ 27,60\nPreço flash sale\nR$ 64,40\nComissão 6%\n− R$ 3,86\nFrete 6%\n− R$ 3,86\nTaxa fixa\n− R$ 6,00\nCusto\n− R$ 30,00\nLucro aproximado\nR$ 20,68\nCalculadora: custo total, lucro desejado, desconto, comissão de afiliados, impostos e participação no frete; saídas: preço regular mínimo, preço promocional, lucro, taxas e margem. Exemplo sem afiliados e impostos adicionais. Preço mínimo ÷ (1 − desconto). Incluir todos os custos. Preços promocionais legítimos.\nPesquisa e pendências\nInformações levantadas anteriormente, ainda a reconfirmar: CNPJ ativo, razão social, data de abertura, cartão CNPJ, contrato social ou CCMEI, CPF e documento com foto do representante legal, selfie e selfie com documento, comprovante de residência recente, conta PJ, telefone, e-mail, endereço comercial, coleta e devolução, dados fiscais. Taxas relatadas: frete 6% com teto R$ 50 por produto; comissão de afiliados separada; incentivo temporário para novos vendedores condicionado a missões (60 dias, limite R$ 17 mil). Não depender de incentivos.\nPendências: reconfirmar taxas, criar calculadora compartilhável e configurar envio por direct; aprovação do cadastro e logística antes do Natal. A estratégia não garante zerar estoque."
+      }
+     ]
+    },
+    "alertas": [
+     "Reconfirmar as taxas do TikTok Shop antes de gravar. A estratégia não garante zerar estoque."
+    ],
+    "status": {},
+    "plano": "2026-12",
+    "origem": "Planejamento Operacional de Dezembro 2026"
+   }
+  },
+  {
+   "col": "conteudos",
+   "id": "IG009",
+   "data": {
+    "titulo": "Muse e o futuro do consumo",
+    "tipo": "carrossel",
+    "pilar": "estrategia",
+    "formato": "Carrossel editorial",
+    "status": {
+     "gravacao": "nao"
+    },
+    "publicacao": {
+     "data": "2026-12-11",
+     "destino": "feed"
+    },
+    "roteiro": {
+     "tipo": "slides",
+     "headline": "Você vai precisar convencer duas pessoas a comprar seu produto. E uma delas nem é humana.",
+     "slides": [
+      {
+       "etapa": "Atenção · Capa",
+       "titulo": "Você vai precisar convencer duas pessoas a comprar seu produto.",
+       "texto": "E uma delas nem é humana."
+      },
+      {
+       "etapa": "Interesse",
+       "titulo": "Imagina a seguinte situação:",
+       "texto": "Sua cliente precisa comprar um hidratante. Mas, ao invés de pesquisar no Google ou entrar no Instagram, ela pede à sua inteligência artificial que encontre o melhor produto para o tipo de pele e orçamento dela."
+      },
+      {
+       "etapa": "Contextualização",
+       "titulo": "Isso já começou a acontecer.",
+       "texto": "No dia 3 de dezembro, a Meta lançou no Brasil o Muse, um agente de inteligência artificial capaz de pesquisar produtos, comparar preços e auxiliar nas decisões de compra."
+      },
+      {
+       "etapa": "Validação",
+       "titulo": "E as grandes marcas não perderam tempo.",
+       "texto": "Magalu, Shopee, Renner, Natura, Boticário e Riachuelo já estão entre as empresas integradas à ferramenta. Elas entenderam que existe um novo canal de descoberta de produtos surgindo."
+      },
+      {
+       "etapa": "Reflexão",
+       "titulo": "Durante anos, disputamos a atenção das pessoas.",
+       "texto": "Investimos em tráfego pago, influenciadores, produção de conteúdo e estratégias para fazer com que o consumidor encontrasse a nossa marca. Agora, teremos também que pensar em como fazer a inteligência artificial encontrá-la."
+      },
+      {
+       "etapa": "Quebra De Paradigma",
+       "titulo": "E se o consumidor terceirizar a pesquisa?",
+       "texto": "Ao invés de navegar por dez lojas, comparar vinte produtos e assistir a cinco reviews, ele poderá delegar parte desse trabalho à inteligência artificial e receber uma seleção personalizada."
+      },
+      {
+       "etapa": "Visão Estratégica",
+       "titulo": "Sua marca terá duas missões.",
+       "texto": "01. Despertar desejo nas pessoas.\n02. Tornar seus produtos encontráveis, compreensíveis e relevantes para os agentes de inteligência artificial."
+      },
+      {
+       "etapa": "Aplicação",
+       "titulo": "Como preparar sua marca para ser encontrada pela inteligência artificial?",
+       "texto": "1. Teste sua visibilidade: pergunte a diferentes IAs quais produtos elas recomendam dentro da sua categoria e observe se sua marca aparece.\n2. Estruture seu catálogo: inclua características, benefícios, indicações, ingredientes ou materiais e diferenciais de cada produto.\n3. Facilite a descoberta: mantenha páginas de produtos acessíveis, com dados estruturados, preços e disponibilidade atualizados.\n4. Construa reputação digital: incentive avaliações reais, conteúdos de creators e menções espontâneas à sua marca.\n5. Monitore os resultados: repita as pesquisas periodicamente e identifique quais informações ou diferenciais estão faltando."
+      },
+      {
+       "etapa": "Opinião Autoral",
+       "titulo": "Mas existe uma coisa que nenhuma inteligência artificial pode substituir:",
+       "texto": "O desejo genuíno de pertencer ao universo de uma marca.\nE talvez seja justamente por isso que construir uma marca desejada se torne ainda mais importante."
+      },
+      {
+       "etapa": "Ação",
+       "titulo": "Sua marca está preparada para essa nova forma de consumo?",
+       "texto": "Você acredita que os agentes de inteligência artificial vão transformar a maneira como compramos?\nQuero saber a sua opinião."
+      }
+     ],
+     "blocos": [
+      {
+       "titulo": "Direção criativa e verificação",
+       "texto": "Eu não faria um carrossel exclusivamente tipográfico. Faria uma composição editorial, com colagens, elementos tecnológicos e recortes de notícias reais.\nESBOÇO CONCEITUAL / 1\nCapa: contraste entre humano e inteligência artificial.\nReferência de busca: surreal editorial collage human woman robot shopping dark brown pink retro futuristic advertising\nESBOÇO CONCEITUAL / 2\nSlide 3: apresentação visual do Muse.\nReferência de busca: Meta Muse AI agent Jolly mascot Brazil December 2026 official launch\nESBOÇO CONCEITUAL / 3\nSlide 5: disputa pela atenção.\nReferência de busca: vintage editorial collage advertising billboards smartphones social media consumer attention\nESBOÇO CONCEITUAL / 4\nSlide 7: as duas missões das marcas.\nReferência de busca: luxury editorial collage human hand robot hand reaching for cosmetic product dark brown pastel pink O que a pesquisa confirmou — registro da conversa Consultei o anúncio oficial da Meta, publicado em 3 de dezembro de 2026. O lançamento brasileiro do Muse e a integração com as marcas mencionadas foram confirmados. A Natura, inclusive, já trabalha com GEO — otimização para mecanismos de inteligência artificial generativa — para facilitar a descoberta dos seus produtos.\nA sua tese sobre uma nova disputa pela atenção faz sentido como análise estratégica.\nEntretanto, ainda não podemos afirmar que esse canal reduzirá necessariamente os custos de aquisição ou substituirá o tráfego pago. A decisão final de compra também permanece com o consumidor.\nFonte para inserir no carrossel: comunicado oficial da Meta — 03/12/2026.\nhttps://about.fb.com/br/news/2026/12/muse-chega-ao-brasil-conectado-as-marcas-que-fazem-pa rte-do-dia-a-dia-dos-brasileiros/ Nota de verificação: o trecho acima reproduz a afirmação da conversa anterior. A fonte e os nomes das marcas não foram reconfirmados nesta exportação; verificar antes de publicar. As imagens originais da interface não estão disponíveis como arquivos; os esboços são substitutos ilustrativos, não imagens oficiais."
+      }
+     ]
+    },
+    "alertas": [
+     "Verificar a fonte da Meta (03/12) e os nomes das marcas integradas antes de publicar."
+    ],
+    "plano": "2026-12",
+    "origem": "Planejamento Operacional de Dezembro 2026"
+   }
+  },
+  {
+   "col": "conteudos",
+   "id": "IG010",
+   "data": {
+    "titulo": "Trend comendo no chão",
+    "tipo": "reel",
+    "pilar": "lifestyle",
+    "formato": "Trend adaptada",
+    "status": {
+     "gravacao": "gravado",
+     "edicao": "editado"
+    },
+    "publicacao": {
+     "data": "2026-12-12",
+     "destino": "teste"
+    },
+    "plano": "2026-12",
+    "origem": "Planejamento Operacional de Dezembro 2026"
+   }
+  },
+  {
+   "col": "conteudos",
+   "id": "IG011",
+   "data": {
+    "titulo": "TikTok Shop EP. 02 — Cadastro de produtos",
+    "serie": "TikTok Shop para marcas",
+    "tipo": "reel",
+    "pilar": "uti",
+    "formato": "Tela dividida + tutorial",
+    "gravacao": {
+     "data": "2026-12-09",
+     "bloco": "Bloco 01 — casa, falando com a câmera",
+     "local": "Casa"
+    },
+    "publicacao": {
+     "data": "2026-12-12",
+     "destino": "feed"
+    },
+    "roteiro": {
+     "tipo": "integral",
+     "versao": "V01 aprovada",
+     "duracao": "2 a 2min30",
+     "headline": "Como cadastrar seus produtos no TikTok Shop sem complicação.",
+     "capa": "Cadastre seus produtos.",
+     "materiais": [
+      {
+       "txt": "Seller Center aberto"
+      },
+      {
+       "txt": "Produto de exemplo"
+      },
+      {
+       "txt": "Gravação de tela"
+      },
+      {
+       "txt": "Trecho da calculadora do EP01"
+      }
+     ],
+     "texto": "Esse é o episódio dois de uma minissérie de três vídeos te ensinando a acabar com o estoque da sua marca até o Natal através de lives no TikTok Shop, sem precisar mandar produto pra creator.\nEu sou uma grande defensora de ter um exército de creators vendendo os produtos da sua marca dentro do TikTok Shop.\nMas, como a gente já tá muito perto do Natal, eu vou te ensinar a aproveitar essa oportunidade de vendas fazendo você mesma as lives da sua marca.\nNo episódio anterior, eu te ensinei como cadastrar a sua empresa e precificar os seus produtos.\nHoje, vamos cadastrar esses produtos na prática.\nVocê vai abrir o TikTok Shop Seller Center, clicar em Produtos, Gerenciar Produtos e Adicionar Novo Produto.\nPrimeiro, você vai preencher o nome do produto, selecionar a categoria e informar a marca.\nNa hora de escrever o título, pensa em como o seu cliente pesquisaria por esse produto. Seja específica em relação às características dele.\nDepois, você vai adicionar as fotos.\nVocê pode colocar até nove imagens, e a primeira precisa mostrar o seu produto em um fundo branco.\nNas demais, explore diferentes ângulos, detalhes e características do produto.\nE aqui vai uma dica: você também pode cadastrar um vídeo demonstrando esse produto.\nAproveita essa oportunidade pra mostrar aquilo que uma foto não consegue mostrar.\nDepois, você vai preencher a descrição, colocando as principais características, os diferenciais, as especificações e as informações que o cliente precisa saber antes de comprar.\nSe o seu produto tiver diferentes cores, tamanhos ou modelos, você vai cadastrar essas variações aqui.\nPra cada uma delas, você vai informar o preço e a quantidade disponível em estoque.\nE se você ainda não sabe por quanto vender o seu produto, volta no episódio anterior, porque eu disponibilizei uma calculadora de precificação gratuita pra você.\nAgora você vai informar o peso e as dimensões do seu produto já embalado, porque essas informações vão influenciar no cálculo do frete.\nPreencha também as informações adicionais que a plataforma solicitar de acordo com a categoria do seu produto.\nRevise como o seu anúncio vai aparecer pro consumidor e clique em publicar.\nAssim que o produto for aprovado, ele estará disponível pra venda.\nAntes de começar as suas lives, certifique-se também de que o perfil do TikTok da sua marca esteja vinculado à sua loja.\nAgora me segue, porque amanhã eu vou te mostrar, na prática, como conduzir uma live de vendas, como apresentar os seus produtos e como utilizar as ofertas relâmpago pra potencializar as suas vendas nesse Natal.\nPesquisa — passo a passo\nSeller Center → Produtos → Gerenciar produtos → Adicionar novo produto.\nEtapa\nInformações\nBásicas\nNome, categoria, marca e atributos\nImagens\nAté 9 fotos quadradas, mínimo 600 × 600 px\nVídeo\nUm vídeo opcional\nDescrição\nMínimo de 30 palavras\nVariações\nCores, tamanhos, modelos\nComercial\nPreço, estoque e identificação\nLogística\nPeso e dimensões embalado\nPublicação\nEnvio para análise e aprovação\nAlgumas categorias podem exigir documentos e certificações adicionais. Conferir requisitos e interface na conta real.",
+     "blocos": [
+      {
+       "titulo": "Direção criativa, AIDA e pendências",
+       "texto": "AIDA\nAtenção: acabar com estoque até Natal sem enviar produtos para creators.\nInteresse: empresária acredita que perdeu o timing, mas pode explorar lives próprias.\nDesejo: demonstrar cadastro e página de vendas.\nAção: seguir para aprender a conduzir live no EP03.\nDireção criativa\nTela dividida: Júlia na parte superior, gravação de tela na inferior. Expandir tela nos campos pequenos.\nFala\nInserção\nGancho\nTrechos de lives e vendas\nContextualização\nFalando com a câmera\nSeller Center\nNavegação real\nInformações básicas\nTítulo, marca, categoria\nFotos e vídeo\nUpload das imagens e demonstração\nDescrição\nPreencher campos\nVariações\nTamanhos ou cores\nPreço e estoque\nPreenchimento por variação\nCalculadora\nInserção do EP01\nLogística\nPeso e dimensões\nPublicação\nPrévia e botão publicar\nConta oficial\nVinculação do perfil\nCTA\nTeaser da live na Calesa\nChecklist\n■ Acesso a uma conta de vendedor\n■ Produto escolhido para demonstração\n■ Fotos quadradas do produto\n■ Vídeo demonstrativo\n■ Descrição e especificações\n■ Preço e quantidade em estoque\n■ Peso e dimensões da embalagem\n■ Gravação de tela do Seller Center\n■ Trecho da calculadora do EP01\nHeadline: Como cadastrar seus produtos no TikTok Shop sem complicação. Capa: Cadastre seus produtos. Pendências: testar em conta real, confirmar campos e vinculação; disponibilizar calculadora."
+      }
+     ]
+    },
+    "alertas": [
+     "Testar em conta real e confirmar os campos do cadastro."
+    ],
+    "status": {},
+    "plano": "2026-12",
+    "origem": "Planejamento Operacional de Dezembro 2026"
+   }
+  },
+  {
+   "col": "conteudos",
+   "id": "IG012",
+   "data": {
+    "titulo": "Vlog Campos do Jordão",
+    "tipo": "reel",
+    "pilar": "lifestyle",
+    "formato": "Vlog",
+    "status": {
+     "gravacao": "gravado",
+     "edicao": "editado"
+    },
+    "publicacao": {
+     "data": "2026-12-12",
+     "destino": "teste"
+    },
+    "plano": "2026-12",
+    "origem": "Planejamento Operacional de Dezembro 2026"
+   }
+  },
+  {
+   "col": "conteudos",
+   "id": "IG013",
+   "data": {
+    "titulo": "Casa Nova EP. 3 — a mudança",
+    "serie": "Casa Nova",
+    "tipo": "reel",
+    "pilar": "lifestyle",
+    "formato": "Série",
+    "status": {
+     "gravacao": "gravado",
+     "edicao": "editado"
+    },
+    "publicacao": {
+     "data": "2026-12-13",
+     "destino": "feed"
+    },
+    "plano": "2026-12",
+    "origem": "Planejamento Operacional de Dezembro 2026"
+   }
+  },
+  {
+   "col": "conteudos",
+   "id": "IG014",
+   "data": {
+    "titulo": "TikTok Shop EP. 03 — Como fazer lives",
+    "serie": "TikTok Shop para marcas",
+    "tipo": "reel",
+    "pilar": "uti",
+    "formato": "Tutorial prático na Calesa",
+    "gravacao": {
+     "data": "2026-12-12",
+     "bloco": "Calesa",
+     "local": "Centro de distribuição da Calesa"
+    },
+    "publicacao": {
+     "data": "2026-12-13",
+     "destino": "feed"
+    },
+    "roteiro": {
+     "tipo": "integral",
+     "versao": "V01 aprovada",
+     "duracao": "2 a 2min30",
+     "headline": "O passo a passo das minhas lives de vendas no TikTok Shop.",
+     "capa": "Faça suas lives venderem.",
+     "texto": "Esse é o terceiro e último episódio de uma minissérie te ensinando a acabar com o estoque da sua marca até o Natal através de lives no TikTok Shop, sem precisar mandar produto pra creator.\nE hoje eu tô aqui num centro de distribuição pra te mostrar, na prática, como conduzir uma live de vendas.\nSe você tem uma loja física, aproveita o cenário da sua própria loja. Se você tem um centro de distribuição ou consegue fazer uma live dentro do seu fornecedor, melhor ainda.\nEsse tipo de cenário ajuda a transmitir credibilidade e reforça a percepção de que existe uma operação real por trás daquela venda.\nMas, se essa não for a sua realidade, construa um cenário bonito, organizado e esteticamente agradável.\nA iluminação, o cenário e a qualidade do áudio influenciam muito na experiência de quem tá assistindo.\nPor isso, tenha um microfone ou faça a sua live em um ambiente silencioso.\nAgora vamos abrir a nossa live.\nVocê vai clicar no botão de mais dentro do TikTok, selecionar a opção LIVE e adicionar os produtos que você quer disponibilizar na sua sacolinha.\nDepois, é só iniciar a transmissão.\nMas o grande segredo pra vender durante uma live tá na forma como você conduz a apresentação dos seus produtos.\nVocê vai fixar um produto por vez e seguir um ciclo de cinco etapas.\nPrimeiro, apresente o produto.\nSegundo, demonstre as características e os diferenciais dele.\nTerceiro, quebre as possíveis objeções de compra.\nQuarto, apresente a oferta.\nQuinto, responda às perguntas que estão chegando no chat.\nE, depois disso, você vai reiniciar esse ciclo.\nPorque, diferente de um vídeo, numa live tem gente nova chegando o tempo inteiro. Então você não precisa ficar inventando assunto durante duas horas. Você precisa repetir o seu argumento de venda de diferentes formas.\nE aqui vai uma dica de ouro: sempre peça pras pessoas clicarem no banner do produto que tá fixado na tela pra conferir por quanto aquele produto tá saindo pra elas.\nIsso porque cada pessoa pode ter acesso a cupons de desconto diferentes dentro do TikTok Shop.\nAlém de despertar a curiosidade pelo preço, você estimula uma interação que sinaliza interesse naquele produto.\nE, sempre que possível, responda às perguntas demonstrando o produto, ao invés de simplesmente responder verbalmente.\nSe você tiver alguém pra te ajudar durante a live, essa pessoa pode ficar responsável por moderar os comentários, fixar os produtos e acompanhar as ofertas, enquanto você se concentra em vender.\nAgora você já sabe como cadastrar a sua marca, precificar e cadastrar os seus produtos e conduzir uma live de vendas.\nMe conta aqui nos comentários: o que ainda te impede de colocar a sua marca dentro do TikTok Shop?\nFramework autoral — Ciclo de vendas em live\n01 Apresentar\n05 Responder perguntas\n02 Demonstrar\nUM PRODUTO\nPOR VEZ\n04 Apresentar oferta\n03 Quebrar objeções\nApresentar, demonstrar, convencer, ofertar, interagir e repetir. Novas pessoas chegam continuamente.",
+     "blocos": [
+      {
+       "titulo": "Direção criativa, AIDA e pendências",
+       "texto": "Direção criativa e captação\nTake\nCena\n01 Gancho\nCaminhando pelo centro de distribuição, dimensão do estoque 02 Estrutura Cenário, iluminação, celular, microfone, organização dos produtos 03 Abrindo live Gravação de tela: cliques, seleção de produtos e sacolinha 04 Ciclo Trechos reais de cada uma das cinco etapas 05 Dica de ouro Pedir clique no banner; perspectiva do consumidor 06 Moderador Bastidores da operação e auxílio comercial AIDA Atenção: acabar com estoque até Natal com lives próprias.\nInteresse: mostrar que a empresária pode utilizar estrutura existente.\nDesejo: método replicável demonstrado em operação real.\nAção: comentar principal barreira para implementar TikTok Shop.\nChecklist de captação na Calesa\n■ Entrada do centro de distribuição\n■ Corredores e profundidade de estoque\n■ Montagem do cenário\n■ Posicionamento do celular\n■ Iluminação e microfone\n■ Organização dos produtos\n■ Gravação de tela abrindo a live\n■ Seleção dos produtos na sacolinha\n■ Fixação de um produto\n■ Apresentação do produto\n■ Demonstração das características\n■ Quebra de objeções\n■ Apresentação da oferta\n■ Respondendo perguntas com demonstrações\n■ Pedindo para clicar no banner\n■ Moderador trabalhando\n■ Reinício do ciclo de vendas\n■ Encerramento falando com a câmera\nHeadline: O passo a passo das minhas lives de vendas no TikTok Shop. Capa: Faça suas lives venderem.\nAprendizados para a metodologia\nCiclo de vendas em live: cinco etapas repetidas continuamente. Estratégia de estímulo ao clique:\npossibilidade de cupons personalizados para incentivar consulta de preço. CTA de pesquisa de mercado.\nA sequência de abertura da live deverá ser conferida na captação; o clique não é garantia de maior distribuição pelo algoritmo.\nRegistro de produção\n3 de 18 roteiros aprovados. Restam 15. Referências fotográficas e controles interativos da conversa foram convertidos em descrições, tabelas e checklists estáticos. As fontes e taxas mencionadas anteriormente não foram verificadas novamente nesta consolidação."
+      }
+     ]
+    },
+    "alertas": [
+     "Gravado no sábado e publicado no domingo: edição no mesmo dia da captação."
+    ],
+    "status": {},
+    "plano": "2026-12",
+    "origem": "Planejamento Operacional de Dezembro 2026"
+   }
+  },
+  {
+   "col": "conteudos",
+   "id": "IG015",
+   "data": {
+    "titulo": "Montando a árvore de Natal",
+    "tipo": "reel",
+    "pilar": "lifestyle",
+    "formato": "Cinematográfico",
+    "gravacao": {
+     "data": "2026-12-11",
+     "bloco": "Clientes + captação de Natal",
+     "local": "Dona Preguiça, Vaccaro, pet shop e casa"
+    },
+    "publicacao": {
+     "data": "2026-12-14"
+    },
+    "roteiro": {
+     "tipo": "captacao",
+     "gancho": "O primeiro Natal na nossa nova casa.",
+     "texto": "Cinematográfico, só com música de fundo, sem fala nem narração.\nGancho escrito na tela. Alternativas: Construindo as tradições que sempre sonhei viver. / A magia de construir um lar."
+    },
+    "status": {},
+    "plano": "2026-12",
+    "origem": "Planejamento Operacional de Dezembro 2026"
+   }
+  },
+  {
+   "col": "conteudos",
+   "id": "IG016",
+   "data": {
+    "titulo": "Raio-X dos creators para o Natal",
+    "tipo": "reel",
+    "pilar": "estrategia",
+    "formato": "Tela dividida + Miro",
+    "gravacao": {
+     "data": "2026-12-09",
+     "bloco": "Bloco 01 — casa, falando com a câmera",
+     "local": "Casa"
+    },
+    "publicacao": {
+     "data": "2026-12-14"
+    },
+    "roteiro": {
+     "tipo": "integral",
+     "materiais": [
+      {
+       "txt": "Framework dos seis critérios no Miro"
+      }
+     ]
+    },
+    "alertas": [
+     "O roteiro deste conteúdo (Registro 10) não veio nos PDFs. Confirmar o pilar e trazer o roteiro."
+    ],
+    "status": {},
+    "plano": "2026-12",
+    "origem": "Planejamento Operacional de Dezembro 2026"
+   }
+  },
+  {
+   "col": "conteudos",
+   "id": "IG017",
+   "data": {
+    "titulo": "Como ganhei R$ 1.500 com clipes de 10 segundos",
+    "tipo": "reel",
+    "pilar": "validacao",
+    "formato": "Fala dinâmica",
+    "status": {
+     "gravacao": "gravado",
+     "edicao": "pendente"
+    },
+    "publicacao": {
+     "data": "2026-12-15"
+    },
+    "plano": "2026-12",
+    "origem": "Planejamento Operacional de Dezembro 2026"
+   }
+  },
+  {
+   "col": "conteudos",
+   "id": "IG018",
+   "data": {
+    "titulo": "React ao meu portfólio UGC",
+    "tipo": "reel",
+    "pilar": "validacao",
+    "formato": "React / tela dividida",
+    "gravacao": {
+     "data": "2026-12-09",
+     "bloco": "Bloco 01 — casa, falando com a câmera",
+     "local": "Casa"
+    },
+    "publicacao": {
+     "data": "2026-12-15"
+    },
+    "roteiro": {
+     "tipo": "topicos",
+     "gancho": "Esse é o portfólio que eu fiz pra você, como marca, não conseguir me ignorar.",
+     "texto": "O restante é espontâneo, navegando pelo portfólio.\n- Curiosidade: apresentar o portfólio com entusiasmo\n- Versatilidade: nichos, marcas e estilos\n- Bastidores criativos: decisões de roteiro e estética\n- Validação: resultados e feedbacks\n- Diferenciação: a visão de estrategista no trabalho de creator\n- Interação: perguntar qual trabalho a pessoa mais gostou",
+     "cta": "Qual desses trabalhos foi o seu favorito?",
+     "materiais": [
+      {
+       "txt": "Portfólio aberto"
+      },
+      {
+       "txt": "Gravação de tela"
+      }
+     ]
+    },
+    "status": {},
+    "plano": "2026-12",
+    "origem": "Planejamento Operacional de Dezembro 2026"
+   }
+  },
+  {
+   "col": "conteudos",
+   "id": "IG019",
+   "data": {
+    "titulo": "Receita natalina EP. 01",
+    "serie": "Receitas de Natal",
+    "tipo": "reel",
+    "pilar": "lifestyle",
+    "formato": "Cinematográfico",
+    "gravacao": {
+     "data": "2026-12-11",
+     "bloco": "Clientes + captação de Natal",
+     "local": "Dona Preguiça, Vaccaro, pet shop e casa"
+    },
+    "publicacao": {
+     "data": "2026-12-16"
+    },
+    "roteiro": {
+     "tipo": "captacao",
+     "headline": "Receitas para deixar o Natal ainda mais especial — EP. 01",
+     "texto": "Cinematográfico, só música de fundo. Ingredientes, preparo em detalhes, texturas e apresentação final."
+    },
+    "status": {},
+    "plano": "2026-12",
+    "origem": "Planejamento Operacional de Dezembro 2026"
+   }
+  },
+  {
+   "col": "conteudos",
+   "id": "IG020",
+   "data": {
+    "titulo": "Press kit da Miu Miu",
+    "tipo": "reel",
+    "pilar": "estrategia",
+    "formato": "Tela verde + falando com a câmera",
+    "gravacao": {
+     "data": "2026-12-14",
+     "bloco": "Bloco 02 — casa, conteúdos elaborados",
+     "local": "Casa"
+    },
+    "publicacao": {
+     "data": "2026-12-16"
+    },
+    "roteiro": {
+     "tipo": "integral",
+     "versao": "V01",
+     "duracao": "2min30 a 3min30",
+     "headline": "A primeira estratégia que eu implementaria na gestão dos creators da sua marca.",
+     "capa": "O problema é mesmo o creator?",
+     "texto": "Se eu fosse responsável pela gestão dos creators da sua marca, essa seria a primeira estratégia que eu implementaria.\nE você não precisa ter o orçamento de uma marca de luxo pra aplicar essa estratégia. Na verdade, você pode começar a implementar isso hoje mesmo com os creators que já trabalham com a sua marca.\nDá só uma olhada nesse press kit que a Miu Miu enviou pras influenciadoras.\nAlém dos produtos da marca, elas receberam um microfone personalizado e cartões com perguntas pra responder durante a produção do conteúdo.\nPercebe que, além de enviar os produtos, a Miu Miu já pensou em como essas influenciadoras poderiam produzir conteúdo sobre eles?\nEla entregou uma sugestão de formato, direcionou a narrativa e, ao mesmo tempo, preservou a personalidade e a liberdade criativa de cada uma delas.\nE eu acho que essa é uma estratégia que todas as marcas deveriam começar a aplicar, principalmente nesse contexto de creator economy, em que a gente tem marcas trabalhando simultaneamente com dezenas, centenas e até milhares de creators.\nPrincipalmente em épocas de grandes campanhas comerciais, como Natal, Ano-Novo e verão, em que você vai receber um volume muito grande de conteúdos.\nImagina receber cem vídeos de cem creators diferentes e nenhum deles explorar o principal argumento de venda do seu produto pra aquela campanha.\nEntão, antes de reclamar que os creators da sua marca não entregam resultado, eu acho que vale a pena você analisar a qualidade do direcionamento que você tá oferecendo pra eles.\nPorque, muitas vezes, o problema não tá na capacidade criativa do creator, mas no desalinhamento entre aquilo que a marca espera receber e aquilo que ela comunicou que precisava.\nE você não precisa enviar um microfone personalizado pra cada creator pra resolver esse problema.\nVocê pode começar desenvolvendo um briefing específico pra cada campanha comercial da sua marca.\nSe você tá fazendo uma campanha de Natal, por exemplo, explique por que o seu produto é uma boa opção de presente, quais são os principais argumentos de venda, quais objeções precisam ser quebradas e quais narrativas poderiam ser exploradas.\nEnvie sugestões de ganchos, referências de vídeos, formatos criativos e, principalmente, orientações sobre o que fazer e o que não fazer.\nMas isso não significa que você precisa entregar o mesmo roteiro pra todos os seus creators.\nMuito pelo contrário.\nO papel de um briefing não é ensinar o creator a ser criativo. É direcionar a criatividade dele pro objetivo comercial da sua marca.\nVocê precisa padronizar a estratégia, não a criatividade.\nE é por isso que eu defendo tanto a importância de ter alguém responsável pela gestão estratégica dos creators de uma marca.\nPorque essa pessoa não deveria ser responsável simplesmente por selecionar creators, enviar amostras e cobrar entregas.\nEla deveria direcionar, treinar, analisar os conteúdos recebidos e identificar oportunidades de otimização.\nE agora eu quero abrir um espaço de desabafo aqui nos comentários.\nMe conta qual foi o pior vídeo que algum creator já entregou pra sua marca e eu vou te ajudar a identificar se foi um erro de briefing ou um erro do creator.",
+     "blocos": [
+      {
+       "titulo": "AIDA, direção criativa e conhecimento autoral",
+       "texto": "2. Estrutura AIDA aplicada\nAtenção\nSe eu fosse responsável pela gestão dos creators da sua marca, essa seria a primeira estratégia que eu implementaria.\nInterromper o scroll através de uma afirmação de autoridade.\nInteresse\nVocê não precisa ter o orçamento de uma marca de luxo pra aplicar essa estratégia.\nEliminar a objeção de que estratégias de grandes marcas são inacessíveis para pequenas e médias empresas.\nDesejo\nApresentar o case da Miu Miu, contextualizar a creator economy, explorar os problemas de campanhas em escala e ensinar como desenvolver um briefing estratégico.\nFazer a empresária perceber a necessidade de melhorar a gestão dos seus creators.\nAção\nMe conta qual foi o pior vídeo que algum creator já entregou pra sua marca.\nEstimular desabafos, gerar conversas, identificar dores reais e demonstrar autoridade através das respostas.\n3. Framework autoral — Padronize a\nestratégia, não a criatividade\nBRIEFING ESTRATÉGICO\nCAMPANHA COMERCIAL | Natal · Ano-Novo · Verão ↓\nDIRECIONAMENTO DA MARCA\nObjetivo comercial e argumentos de venda\nDiferenciais e quebra de objeções | Ganchos, formatos e referências | O que fazer e o que evitar ↓\nCREATOR 01\nCREATOR 02\nCREATOR 03\nStorytelling\nDemonstração\nTestimonial\nEstilo próprio\nEstilo próprio\nEstilo próprio\n↓\nMESMO OBJETIVO COMERCIAL — Diferentes abordagens criativas Uma estratégia. Múltiplas narrativas.\nEsse diagrama pode ser utilizado como inserção animada durante a edição, mas também merece integrar nossa metodologia de gestão de creators.\n4. Direção criativa e inserções visuais\nA proposta é dividir o vídeo em dois momentos: primeiro, uma análise visual do case da Miu Miu; depois, uma conversa direta com a empresária, assumindo uma postura mais consultiva.\nMomento 01 — Tela verde\nApresentação do press kit, dos detalhes da ação e da dinâmica proposta às influenciadoras.\nReferência visual: microfone personalizado Miu Miu, cartões e unboxing.\nMomento 02 — Câmera direta\nDesenvolvimento da sua opinião, orientações práticas e CTA. Referência visual: estrategista falando à câmera em estúdio marrom com iluminação quente.\nTrecho do roteiro\nInserção visual\nGancho\nCortes rápidos do press kit da Miu Miu.\nMarcas comuns\nAproximação da câmera para reforçar a acessibilidade da estratégia.\nApresentação do case\nImagens do microfone e dos cartões.\nLiberdade criativa\nDiferentes influenciadoras produzindo conteúdos.\nCreator economy\nMosaico de creators e vídeos simultâneos.\nCampanhas comerciais\nElementos visuais de Natal, Ano-Novo e verão.\nCem vídeos desalinhados\nMosaico de vídeos com destaque para a ausência do argumento comercial.\nAntes de reclamar\nCâmera direta, sem distrações.\nBriefing estratégico\nDocumento com os principais direcionamentos destacados.\nPadronize a estratégia\nFramework animado.\nGestão de creators\nPalavras surgindo: direcionar, treinar, analisar e otimizar.\nCTA\nCaixa de comentários e expressão de curiosidade.\n5. O que um briefing estratégico precisa\nconter\nPodemos aproveitar esse trecho para apresentar rapidamente um checklist visual na edição.\nCHECKLIST DO BRIEFING — Campanhas UGC e TikTok Shop\n[ ] Objetivo comercial da campanha\n[ ] Persona que queremos atingir\n[ ] Diferenciais do produto\n[ ] Principais argumentos de venda\n[ ] Objeções que precisam ser quebradas\n[ ] Sugestões de ganchos\n[ ] Contextos e narrativas de utilização\n[ ] Referências de vídeos e formatos\n[ ] O que fazer\n[ ] O que não fazer\n[ ] Informações comerciais atualizadas\n[ ] Liberdade para adaptação criativa\nO briefing orienta a produção. Não substitui a criatividade do creator.\nEsse checklist também pode futuramente se tornar um material gratuito, uma funcionalidade do Creative OS ou uma etapa obrigatória da metodologia UTI para campanhas com creators.\n6. Headline e capa\nMÉTODO UTI\nO problema é mesmo o creator?\nReferência visual da capa: microfone personalizado e press kit Miu Miu.\nO QUE A MIU MIU ENSINA SOBRE GESTÃO DE CREATORS Headline: A primeira estratégia que eu implementaria na gestão dos creators da sua marca.\nCapa: O problema é mesmo o creator?\nDuração estimada: 2min30 a 3min30.\n7. Conhecimento autoral a preservar\nTESE 01 — Padronize a estratégia, não a criatividade.\nTESE 02 — Antes de questionar a competência de um creator, questione a qualidade do direcionamento que você ofereceu a ele.\nTESE 03 — O papel de um briefing não é ensinar o creator a ser criativo. É direcionar a criatividade dele para o objetivo comercial da marca.\nTESE 04 — Gerenciar creators não é simplesmente distribuir produtos e cobrar entregas. É direcionar, treinar, analisar e otimizar.\n8. Inteligência estratégica por trás da CTA\nEssa chamada para ação tem uma função muito interessante dentro dos nossos primeiros três meses de posicionamento, em que não queremos vender diretamente, mas construir autoridade e conhecer as dores das marcas.\nA empresária relata uma experiência ruim — Comentário espontâneo.\nVocê analisa o problema — Demonstração pública de conhecimento.\nVocê identifica possíveis falhas — Briefing, execução ou desalinhamento de expectativas.\nOutras marcas acompanham a conversa — Construção de autoridade.\nVocê identifica dores recorrentes — Insumos para futuros conteúdos, treinamentos e serviços.\nInclusive, se surgirem comentários interessantes, eles podem originar uma série de vídeos respondendo às empresárias, com uma headline recorrente:\nErro de briefing ou erro do creator?\nEssa seria uma oportunidade de quadro fixo, sem necessidade de criarmos mais pautas agora.\nObservação metodológica: preservei seu gancho, sua tese e a proposta de CTA. Alterei apenas a promessa final para “vou te ajudar a identificar”, porque uma descrição nos comentários nem sempre será suficiente para determinar a responsabilidade pelo resultado. Os detalhes do press kit ainda precisam ser confirmados com as referências originais antes da gravação.\nRoteiro pronto para sua aprovação.\nNota de exportação: referências fotográficas descritas; imagens originais do chat não incorporadas. Diagramas reconstruídos em formato estático."
+      }
+     ],
+     "materiais": [
+      {
+       "txt": "Referências do press kit"
+      }
+     ]
+    },
+    "status": {},
+    "plano": "2026-12",
+    "origem": "Planejamento Operacional de Dezembro 2026"
+   }
+  },
+  {
+   "col": "conteudos",
+   "id": "IG021",
+   "data": {
+    "titulo": "FIXADO — Método UTI",
+    "fixado": true,
+    "tipo": "reel",
+    "pilar": "uti",
+    "formato": "Aula dinâmica + diagramas",
+    "gravacao": {
+     "data": "2026-12-09",
+     "bloco": "Bloco 01 — casa, falando com a câmera",
+     "local": "Casa"
+    },
+    "publicacao": {
+     "data": "2026-12-17",
+     "destino": "feed"
+    },
+    "roteiro": {
+     "tipo": "integral",
+     "versao": "V03 aprovada",
+     "duracao": "2min40 a 3min10",
+     "gancho": "Se você estivesse internado numa UTI e precisasse abrir mão de uma dessas três coisas, qual você escolheria?",
+     "cta": "Se eu fosse diagnosticar a sua marca hoje, qual seria o principal sintoma? Falta de reconhecimento, estoque parado ou uma equipe sobrecarregada?",
+     "texto": "Se você estivesse internado numa UTI e precisasse abrir mão de uma dessas três coisas, qual você escolheria?\nDa equipe médica, dos medicamentos ou dos equipamentos hospitalares?\nDifícil escolher, né? Porque cada um tem uma função diferente, mas é justamente quando eles trabalham juntos que você tem uma estrutura completa de tratamento.\nE foi exatamente pensando nessa lógica que eu desenvolvi o Método UTI pra marcas que querem crescer em vendas, fortalecer o seu branding e aumentar a sua produtividade sem necessariamente contratar mais funcionários.\nImagina que você tem uma marca de cosméticos que precisa se tornar mais conhecida e desejada, vender o estoque que tem parado, mas não tem braço suficiente pra aumentar a sua operação.\nÉ nesse cenário que entra o meu Método UTI: UGC, TikTok Shop e Inteligência Artificial.\nCom o UGC, a gente coloca pessoas reais, com dores diferentes, mas que conversam diretamente com a sua persona, mostrando suas experiências e recomendando os seus produtos.\nE quanto mais pessoas você vê falando bem de um produto, mais você começa a sentir que tá perdendo alguma coisa por ainda não ter experimentado ele.\nÉ o que a gente chama de FOMO, Fear of Missing Out.\nE esse desejo que a gente tá construindo pode ser potencializado comercialmente através do TikTok Shop.\nAo invés de necessariamente pagar pela produção de cada vídeo, você disponibiliza amostras pra um exército de creators comissionados pelas vendas, que vão testar diferentes ganchos, formatos e argumentos de venda.\nAlém de potencializar o caixa da empresa, você ainda consegue identificar criativos que podem alimentar a sua estratégia de tráfego pago.\nSó que agora você tem campanhas, creators, amostras e resultados pra gerenciar.\nE é justamente aí que muitas marcas encontram um gargalo: pra faturar mais, precisam contratar mais gente.\nÉ nesse ponto que a inteligência artificial potencializa as outras duas estratégias.\nE eu não tô falando de usar o ChatGPT pra escrever legenda.\nEu tô falando de desenvolver agentes, skills e ferramentas personalizadas pra realidade da sua empresa, que automatizem processos e aumentem a produtividade sem necessariamente aumentar a folha de pagamento na mesma proporção.\nPercebe como essas três estratégias se retroalimentam?\nPorque vender sem construir comunidade pode fazer com que você precise reconquistar o mesmo cliente toda vez que quiser vender pra ele.\nConstruir uma marca desejada sem uma estratégia de vendas pode comprometer o seu caixa.\nE automatizar uma operação que não vende também não resolve o seu problema.\nO que me permite construir essa estratégia é justamente o fato de que eu não conheço a Creator Economy apenas pela perspectiva de quem gerencia marcas. Eu vivo essa economia como creator.\nMas isso significa que toda marca precisa das três estratégias? Não.\nTalvez você já tenha uma comunidade consolidada e só precise entrar no TikTok Shop, treinar o seu time de creators ou potencializar a sua operação com inteligência artificial.\nAssim como na medicina, cada marca tem um diagnóstico diferente e, consequentemente, precisa de um protocolo diferente.\nAgora me conta: se eu fosse diagnosticar a sua marca hoje, qual seria o principal sintoma?\nFalta de reconhecimento, estoque parado ou uma equipe sobrecarregada?",
+     "blocos": [
+      {
+       "titulo": "Direção criativa e universo do Método UTI",
+       "texto": "Direção criativa — Gancho\nTake\nOrientação\n01 — Quebra de padrão\nVocê falando diretamente para a câmera, com um som de monitor cardíaco ao fundo. “Se você estivesse internado numa UTI...”\n02 — Primeira opção\nInserção de uma equipe médica. Texto na tela: EQUIPE MÉDICA.\n03 — Segunda opção\nInserção de medicamentos. Texto na tela: MEDICAMENTOS.\n04 — Terceira opção\nInserção de equipamentos hospitalares. Texto na tela:\nEQUIPAMENTOS.\n05 — Revelação\nTransição da estética hospitalar para sua identidade visual. A sigla UTI deixa de representar o ambiente hospitalar e passa a representar sua metodologia.\nDireção criativa — vídeo completo\nDiferentemente do primeiro fixado, que será cinematográfico e emocional, eu faria esse segundo vídeo com uma estética mais estratégica, demonstrando sua capacidade de ensinar e explicar conceitos complexos.\nFormato principal: aula dinâmica. Formatos complementares: framework visual, storytelling, slides e inserções gráficas.\nTrecho\nOrientação audiovisual\nGancho\nFala direta para a câmera, com as palavras VENDAS, BRANDING e EQUIPE aparecendo na tela (substituído pela abertura médica acima).\nApresentação do método\nRevelação gráfica da sigla UTI.\nExemplo da marca de\ncosméticos\nImagens de produtos, estoque e operação de uma empresa.\nExplicação do UGC\nInserções dos seus trabalhos com diferentes marcas e exemplos de conteúdos.\nFOMO\nMontagem de várias pessoas recomendando um mesmo produto.\nTikTok Shop\nPrints de campanhas, vendas, creators, lives e resultados reais.\nValidação de criativos\nDiferentes formatos de vídeo aparecendo simultaneamente.\nInteligência artificial\nGravações de tela dos seus próprios agentes, skills e aplicativos.\nSinergia\nAnimação do diagrama completo do Método UTI.\nDiagnóstico\nCards representando diferentes necessidades das marcas.\nDiferencial\nVocê falando diretamente para a câmera, intercalando com registros da sua atuação.\nCTA\nAs três opções aparecendo na tela para estimular comentários.\nRepresentação visual da sinergia\nUGC\nCredibilidade\nUTI\nECOSSISTEMA DE CRESCIMENTO\nTikTok Shop\nIA\nVendas\nPotencialização\nEspecialidade\nFunção\nUGC\nDesejo e confiança; Branding e awareness\nTikTok Shop\nVendas e caixa; Validação de criativos\nIA\nAutomação e gestão; Produtividade\nAs três estratégias se retroalimentam.\nUniverso narrativo proprietário do Método UTI A partir desse roteiro, podemos estabelecer um vocabulário próprio para os conteúdos relacionados ao método.\nExpressão médica\nAplicação no marketing\nSintomas\nProblemas apresentados pela marca\nDiagnóstico\nAnálise estratégica\nExames\nAnálise de métricas e indicadores\nProtocolo\nPlano de ação personalizado\nTratamento\nImplementação das estratégias\nMonitoramento\nAcompanhamento de performance\nSinais vitais\nIndicadores de saúde do negócio\nPrevenção\nAntecipação de problemas e oportunidades\nIsso pode se tornar um elemento de reconhecimento da sua marca pessoal, sem precisar transformar toda a sua comunicação em uma temática médica.\nDiagnóstico das marcas\nSintoma da marca\nEspecialidade indicada\nPouca credibilidade e\nreconhecimento\nUGC\nFalta de identificação com\na persona\nUGC\nEstoque parado e\nnecessidade de vendas\nTikTok Shop\nDificuldade de validar\ncriativos em volume\nTikTok Shop\nSintoma da marca\nEspecialidade indicada\nCreators com baixa\nperformance\nTreinamento de creators\nProcessos manuais e\nequipe sobrecarregada\nIA personalizada\nNecessidade de escalar\nsem aumentar\nproporcionalmente os\ncustos\nIA personalizada\nGargalos simultâneos de\nbranding, vendas e\noperação\nMétodo UTI integrado\nIsso estabelece uma lógica de diagnóstico, em vez de simplesmente oferecer o mesmo serviço para todas as empresas."
+      }
+     ],
+     "materiais": [
+      {
+       "txt": "Som de monitor cardíaco"
+      },
+      {
+       "txt": "Imagens de equipe médica, medicamentos e equipamentos"
+      },
+      {
+       "txt": "Gravações de tela dos seus agentes e apps"
+      },
+      {
+       "txt": "Prints de campanhas e lives"
+      },
+      {
+       "txt": "Diagrama animado do Método UTI"
+      }
+     ]
+    },
+    "status": {},
+    "plano": "2026-12",
+    "origem": "Planejamento Operacional de Dezembro 2026"
+   }
+  },
+  {
+   "col": "conteudos",
+   "id": "IG022",
+   "data": {
+    "titulo": "Creator Army",
+    "tipo": "reel",
+    "pilar": "estrategia",
+    "formato": "Fala dinâmica",
+    "status": {
+     "gravacao": "gravado",
+     "edicao": "pendente"
+    },
+    "publicacao": {
+     "data": "2026-12-17"
+    },
+    "alertas": [
+     "Pilar a confirmar: aparece como Estratégia e como Método UTI nos registros."
+    ],
+    "plano": "2026-12",
+    "origem": "Planejamento Operacional de Dezembro 2026"
+   }
+  },
+  {
+   "col": "conteudos",
+   "id": "IG023",
+   "data": {
+    "titulo": "Copos colecionáveis Starbucks e Cacau Show",
+    "tipo": "reel",
+    "pilar": "estrategia",
+    "formato": "Tela verde",
+    "gravacao": {
+     "data": "2026-12-14",
+     "bloco": "Bloco 02 — casa, conteúdos elaborados",
+     "local": "Casa"
+    },
+    "publicacao": {
+     "data": "2026-12-18"
+    },
+    "roteiro": {
+     "tipo": "integral",
+     "versao": "Versão final",
+     "duracao": "2min30 a 3min",
+     "headline": "Enquanto você paga pra ser divulgada, essas marcas fazem os clientes pagarem pra divulgá-las.",
+     "capa": "Eles pagam pra divulgar essas marcas.",
+     "cta": "Comenta aqui qual produto você vende que eu vou te dar uma ideia de edição exclusiva pra sua marca.",
+     "texto": "Enquanto você tá pagando pras pessoas divulgarem a sua marca, a Starbucks tá fazendo as pessoas pagarem pra divulgar a dela.\nE existe uma estratégia por trás disso que você pode aplicar na sua marca, independentemente do produto que você vende, pra diminuir o seu custo de aquisição de clientes e aumentar a percepção de valor dos seus produtos.\nDá só uma olhada na movimentação que esses copos colecionáveis da Starbucks geraram nos Estados Unidos.\nE aqui no Brasil a gente tá vendo a Cacau Show explorar uma estratégia semelhante com os seus copos natalinos.\nMas, na minha opinião, o maior acerto de marketing dessas marcas não foi fazer as pessoas quererem comprar esses copos. Foi fazer as pessoas quererem mostrar que compraram.\nPorque, a partir do momento em que você desenvolve um produto que desperta nas pessoas a vontade genuína de compartilhar, você transforma os seus próprios clientes em um canal de aquisição da sua marca.\nE essas pessoas não tão recebendo comissão, não tão sendo contratadas pra produzir conteúdo e muito menos tão recebendo o produto de graça.\nElas tão pagando pra ter aquele produto e divulgando a sua marca espontaneamente.\nE eu acho que muitas marcas estão tão preocupadas em desenvolver estratégias de marketing pra vender os seus produtos que se esquecem de desenvolver produtos que, por si só, já são uma estratégia de marketing.\nEntão, ao invés de pensar exclusivamente em desenvolver um produto que seja funcional, começa a pensar também em como tornar esse produto diferente, exclusivo, colecionável, instagramável ou até mesmo personalizado.\nVocê pode fazer isso através de edições limitadas, coleções sazonais, embalagens especiais em datas comemorativas ou até mesmo desenvolver uma embalagem personalizada pras clientes que estão comprando no mês do aniversário delas.\nE o mais interessante é que, além de potencialmente diminuir o seu custo de aquisição de clientes, esses detalhes aumentam a percepção de valor do seu produto.\nPorque quando você entrega algo único, exclusivo ou personalizado, você deixa de competir exclusivamente por preço.\nE, num mercado em que a gente tá cada vez mais acostumado com produtos padronizados e produzidos em massa, eu acredito que esses pequenos detalhes humanos vão se tornar cada vez mais valiosos.\nEntão, da próxima vez que você for desenvolver um produto pra sua marca, não pensa só no que faria uma pessoa querer comprar esse produto.\nPensa também no que faria essa pessoa querer mostrar pra todo mundo que comprou.\nAgora vamos fazer um exercício de criatividade? Comenta aqui qual produto você vende que eu vou te dar uma ideia de edição exclusiva que você poderia lançar na sua marca pra despertar esse mesmo desejo de compra e compartilhamento.",
+     "blocos": [
+      {
+       "titulo": "AIDA, inserções, framework e capa",
+       "texto": "2. Estrutura AIDA aplicada\nA — Atenção\nEnquanto você tá pagando pras pessoas divulgarem a sua marca, a Starbucks tá fazendo as pessoas pagarem pra divulgar a dela.\nInterromper o scroll através de um contraste provocativo.\nI — Interesse\nExiste uma estratégia que você pode aplicar na sua marca, independentemente do produto que vende.\nConectar o assunto à realidade da empresária: custo de aquisição e percepção de valor.\nD — Desejo\nApresentação dos cases, desenvolvimento da tese, explicação da estratégia e exemplos de aplicação.\nFazer a empresária visualizar como poderia replicar essa estratégia no próprio negócio.\nA — Ação\nAgora vamos fazer um exercício de criatividade? Comenta aqui qual produto você vende que eu vou te dar uma ideia de edição exclusiva que você poderia lançar na sua marca pra despertar esse mesmo desejo de compra e compartilhamento.\nIniciar uma conversa, estimular comentários e oferecer uma ideia personalizada.\nA CTA oferece uma contrapartida personalizada, estimula os comentários e permite conhecer os segmentos das marcas que acompanham o conteúdo. As respostas demonstram, na prática, a capacidade criativa da Júlia. A formulação permite sugerir produtos, embalagens, coleções limitadas e personalizações.\n3. Direção criativa e inserções visuais\nFormato tela verde. Você aparece em primeiro plano, comentando as imagens e os vídeos dos consumidores. O conteúdo deve ter uma estética de análise de movimentação de mercado, alternando referências reais, palavras de impacto e exemplos de aplicação.\nTrecho do roteiro\nInserção visual\nGancho\nCopos da Starbucks e consumidores mostrando suas compras.\nConexão com a empresária\nPalavras na tela: CAC e percepção de valor.\nStarbucks\nVídeos da repercussão dos copos nos Estados Unidos.\nCacau Show\nImagens da coleção natalina.\nDesejo de compartilhamento\nUnboxings e publicações espontâneas.\nClientes como canal de aquisição\nFluxograma animado.\nPagando para divulgar\nDestacar a palavra PAGANDO.\nProduto como estratégia de\nmarketing\nAproximação da câmera e destaque da frase.\nAplicações práticas\nColagem de produtos, embalagens e coleções.\nPercepção de valor\nComparação visual entre produto comum e produto exclusivo.\nReflexão final\nVoltar para a câmera, sem elementos competindo com a fala.\nCTA\nPergunta escrita na tela: qual produto você vende?\nReferências para as inserções\nDesejo e colecionabilidade\nStarbucks Bearista: copo de vidro em formato de urso, consumidores e unboxing.\nSazonalidade\nCacau Show: copos colecionáveis e produtos natalinos.\nExclusividade\nCosméticos de edição limitada, embalagens numeradas e colecionáveis.\nPersonalização e humanização\nEmbalagem de aniversário, nome escrito à mão, presente e unboxing.\nReferências fotográficas descritas para busca e seleção na edição; as imagens originais do chat não estão incorporadas.\n4. Framework autoral — O produto como\nmídia\nEsse é o raciocínio que podemos transformar em uma animação durante a edição.\nProduto diferenciado\nExclusividade, estética, personalização e colecionabilidade.\n↓\nDesejo de compra\nEu quero ter esse produto.\n↓\nDesejo de compartilhamento\nEu quero mostrar que tenho esse produto.\n↓\nDivulgação espontânea\nO consumidor se torna um canal de mídia.\n↓\nDescoberta da marca\nNovos consumidores são impactados.\n↓\nOportunidades de venda\nMais pessoas desejam comprar e compartilhar.\nO ciclo pode se repetir.\nPotencial redução do CAC\nMaior percepção de valor\n5. Headline e capa\nHeadline: Enquanto você paga pra ser divulgada, essas marcas fazem os clientes pagarem pra divulgá-las.\nCapa: Eles pagam pra divulgar essas marcas.\nDuração estimada: 2min30 a 3min.\nESTRATÉGIA DE MARKETING\nEles pagam pra\ndivulgar essas\nmarcas.\nFoto do copo\nStarbucks Bearista\n6. Conhecimento autoral a preservar\nNão desenvolva produtos pensando apenas no desejo de compra. Pense também no desejo de compartilhamento.\nAo invés de desenvolver apenas estratégias de marketing para vender produtos, desenvolva produtos que sejam estratégias de marketing.\nQuando você entrega algo único, exclusivo ou personalizado, você deixa de competir exclusivamente por preço.\nEssas três frases também podem originar futuros carrosséis, conteúdos de opinião e vídeos curtos com headlines e legendas aprofundadas.\nObservação metodológica: aplicada a definição autoral de AIDA, especialmente a etapa de interesse, conectando imediatamente o assunto à realidade comercial da empresária. Mantida a reflexão sobre humanização e utilizado CAC no lugar de CPL. Não foram atribuídos números de vendas ou redução de custos às marcas, pois os resultados comerciais e os detalhes das campanhas ainda precisam ser verificados antes da publicação."
+      }
+     ],
+     "materiais": [
+      {
+       "txt": "Imagens dos copos Starbucks (Bearista)"
+      },
+      {
+       "txt": "Vídeos das campanhas e unboxings"
+      },
+      {
+       "txt": "Imagens da coleção natalina da Cacau Show"
+      }
+     ]
+    },
+    "alertas": [
+     "Não atribuir números de vendas às marcas sem verificar."
+    ],
+    "status": {},
+    "plano": "2026-12",
+    "origem": "Planejamento Operacional de Dezembro 2026"
+   }
+  },
+  {
+   "col": "conteudos",
+   "id": "IG024",
+   "data": {
+    "titulo": "A marca que não vendia por falta de vídeos",
+    "tipo": "reel",
+    "pilar": "estrategia",
+    "formato": "Fala dinâmica",
+    "status": {
+     "gravacao": "gravado",
+     "edicao": "pendente"
+    },
+    "publicacao": {
+     "data": "2026-12-18"
+    },
+    "plano": "2026-12",
+    "origem": "Planejamento Operacional de Dezembro 2026"
+   }
+  },
+  {
+   "col": "conteudos",
+   "id": "IG025",
+   "data": {
+    "titulo": "Case Calesa: o que uma marca precisa ter para vender no TikTok Shop",
+    "tipo": "reel",
+    "pilar": "estrategia",
+    "formato": "Lo-fi, caminhando e falando",
+    "gravacao": {
+     "data": "2026-12-12",
+     "bloco": "Calesa",
+     "local": "Centro de distribuição da Calesa"
+    },
+    "publicacao": {
+     "data": "2026-12-19"
+    },
+    "roteiro": {
+     "tipo": "topicos",
+     "gancho": "Hoje eu tô dentro do centro de distribuição de um dos grandes vendedores da Shopee e vou te mostrar algumas das estratégias que essa empresa utiliza pra vender dentro do TikTok Shop.",
+     "texto": "- Profundidade de estoque\n- Margem para descontos e flash sales\n- Comunidade de creators e lives dentro do centro de distribuição\n- Condições diferenciadas para quem faz live\n- Lives autorais no perfil da marca\n- Volume de vídeos: muitos creators produzindo e vídeos na página da marca\n## Reflexão central\nUma operação de TikTok Shop não depende só de bons creators, mas de uma estrutura comercial que dá condições para eles venderem.",
+     "cta": "Me conta aqui nos comentários: quantas dessas estratégias você já aplica na sua marca?"
+    },
+    "alertas": [
+     "Confirmar números e posição da Calesa nos rankings antes de afirmar \"maior vendedor\"."
+    ],
+    "status": {},
+    "plano": "2026-12",
+    "origem": "Planejamento Operacional de Dezembro 2026"
+   }
+  },
+  {
+   "col": "conteudos",
+   "id": "IG026",
+   "data": {
+    "titulo": "O que analiso em vídeos campeões de vendas",
+    "tipo": "reel",
+    "pilar": "estrategia",
+    "formato": "Aula dinâmica",
+    "status": {
+     "gravacao": "gravado",
+     "edicao": "pendente"
+    },
+    "publicacao": {
+     "data": "2026-12-19"
+    },
+    "plano": "2026-12",
+    "origem": "Planejamento Operacional de Dezembro 2026"
+   }
+  },
+  {
+   "col": "conteudos",
+   "id": "IG027",
+   "data": {
+    "titulo": "FIXADO — Quem sou eu",
+    "fixado": true,
+    "tipo": "reel",
+    "pilar": "lifestyle",
+    "formato": "Storytelling cinematográfico",
+    "gravacao": {
+     "data": "2026-12-14",
+     "bloco": "Bloco 02 — casa, conteúdos elaborados",
+     "local": "Casa"
+    },
+    "publicacao": {
+     "data": "2026-12-20",
+     "destino": "feed"
+    },
+    "roteiro": {
+     "tipo": "integral",
+     "versao": "V02 aprovada",
+     "gancho": "Eu larguei uma faculdade pública de medicina, depois de cinco anos de cursinho, pra trabalhar fazendo videozinho pra internet.",
+     "texto": "Eu larguei uma faculdade pública de medicina, depois de cinco anos de cursinho, pra trabalhar fazendo videozinho pra internet.\nE foi assim que eu desenvolvi um método pra zerar o estoque das marcas e, em homenagem à minha trajetória, batizei ele de UTI.\nMas deixa eu te contar como eu vim parar aqui.\nEnquanto eu estudava pra medicina, comecei a ajudar minha mãe com os vídeos e o marketing da loja de pijamas dela.\nSó que eu comecei a me interessar tanto pela criação de conteúdo e pelo audiovisual, que percebi que já não era mais a mesma pessoa que, cinco anos atrás, tinha escolhido fazer medicina.\nComecei a me profissionalizar, trabalhar com UGC e, conforme meu relacionamento com as marcas foi se estreitando, comecei a entender que eu queria fazer muito mais do que simplesmente criar conteúdo pra elas.\nFoi trabalhando com gestão de redes sociais e gestão de creators que eu tive a oportunidade de conhecer os dois lados dessa relação: tanto o lado de quem precisa vender um produto quanto o lado de quem precisa despertar o desejo por ele.\nE quanto mais eu entendia sobre as necessidades dessas marcas, mais eu enxergava oportunidades de ampliar a minha atuação.\nA inteligência artificial, que inicialmente me ajudava a dar conta da minha própria operação, se tornou também uma forma de potencializar a operação de outras empreendedoras.\nE o TikTok Shop me permitiu unir toda essa capacidade de criação de conteúdo e estratégia de marketing a um canal de vendas.\nHoje, essas três frentes trabalham juntas dentro da minha empresa.\nO UGC constrói desejo e credibilidade, o TikTok Shop transforma esse desejo em vendas e a inteligência artificial potencializa toda essa operação.\nMas foi justamente por conhecer tantos lados do marketing que eu comecei a perceber um problema: a gente tá criando cada vez mais conteúdo e, ao mesmo tempo, sendo cada vez menos original.\nTodo mundo fazendo a mesma coisa, falando da mesma forma, criando conteúdo pra bater ponto, sem se incomodar em buscar diferenciação.\nE eu acredito que toda marca precisa ter um ponto de diferenciação. Se ela não tiver, não é nenhum creator que vai salvá-la.\nAssim como o creator precisa ter a sensibilidade de entender o que torna aquela marca diferente e conseguir traduzir isso em conteúdo.\nÉ por isso que hoje eu quero construir uma empresa que desenvolva posicionamentos diferenciados e escale negócios através da Creator Economy.\nPorque, nesse mundo de inteligência artificial indiscriminada, eu acredito que o que a gente tem de mais valioso ao nosso favor é justamente a nossa humanidade e a nossa criatividade.\nForam milhares de anos de evolução pra gente desenvolver a capacidade criativa que tem hoje, pra agora achar que uma inteligência artificial é melhor do que a gente?\nEu não acredito nisso.\nEu acredito na tecnologia potencializando aquilo que nós, enquanto indivíduos, temos de único.\nE, se tem uma coisa que você precisa saber sobre mim, é que eu não me encaixo muito bem numa vida convencional.\nEu tô sempre em busca de novas experiências, de novas ideias e de descobrir até onde eu consigo chegar.\nMinha vida é um laboratório de ideias.\nE eu quero que você seja meu cúmplice.",
+     "blocos": [
+      {
+       "titulo": "Direção criativa e checklist de imagens",
+       "texto": "Direção criativa — Abertura de impacto\nEu faria os primeiros segundos do vídeo quase como um trailer da sua própria história, explorando o contraste entre as duas profissões.\nTempo / fala\nDireção\n00–03 segundos — “Eu\nlarguei uma faculdade\npública de medicina...”\nImagens reais da sua aprovação, dos estudos ou da época do vestibular. Som de impacto na abertura.\n03–06 segundos —\n“Depois de cinco anos de\ncursinho...”\nSequência acelerada de fotos, apostilas, registros e datas dessa época.\n06–09 segundos — “Pra\ntrabalhar fazendo\nvideozinho pra internet.”\nMudança brusca na trilha. Montagem dinâmica dos seus trabalhos mais profissionais e visualmente impressionantes, criando uma ironia com a palavra “videozinho”.\n09–15 segundos — “E foi\nassim que eu desenvolvi\num método pra zerar o\nestoque das marcas...”\nPrints reais de resultados, vendas, GMV, campanhas e lives.\nTempo / fala\nDireção\n15–19 segundos — “E, em\nhomenagem à minha\ntrajetória, batizei ele de\nUTI.”\nRevelação do nome do método. Corte para você falando diretamente com a câmera.\nDireção audiovisual do vídeo completo\nMomento\nDireção audiovisual\nGancho\nVocê falando diretamente para a câmera. Inserção gráfica da palavra UTI.\nMedicina\nFotos antigas, materiais de estudo, livros e registros da época do vestibular.\nLoja da sua mãe\nPrimeiros vídeos, pijamas e registros das produções antigas.\nEvolução profissional\nMontagem dinâmica com certificados, cursos e trabalhos realizados.\nUGC e gestão\nBastidores de gravações, reuniões, campanhas e planejamento.\nInteligência artificial\nVocê trabalhando no computador, utilizando suas ferramentas e sistemas.\nTikTok Shop\nTrechos de lives, produtos, eventos e gravações.\nMétodo UTI\nAs três palavras aparecendo na tela com sua identidade visual.\nManifesto\nFala direta para a câmera, enquadramento mais fechado e menos interferências visuais.\nAmbição\nImagens suas trabalhando, viajando, criando e vivendo novas experiências.\nEncerramento\nVocê olhando diretamente para a câmera.\nComo representar a simbiose do Método UTI\nNesse momento do vídeo, eu não faria três blocos isolados de imagens. Faria uma composição animada mostrando como as três frentes se retroalimentam.\nUGC\nCredibilidade\nUTI\nECOSSISTEMA DE CRESCIMENTO\nTikTok Shop\nIA\nVendas\nPotencialização\nA IA potencializa a produção e a gestão de UGC, o UGC gera desejo e valida criativos, o TikTok Shop transforma conteúdo em vendas e gera dados que alimentam novas decisões estratégicas, que também podem ser potencializadas pela IA.\nNão existe uma hierarquia. Existe uma integração.\nChecklist de imagens para o vídeo completo\nMedicina\n[ ] Fotos da época do cursinho\n[ ] Print ou registro da aprovação na faculdade pública\n[ ] Vídeos estudando\n[ ] Apostilas e materiais antigos\nInício profissional\n[ ] Primeiros conteúdos da loja de pijamas\n[ ] Fotos e vídeos da época\n[ ] Primeiros trabalhos de UGC\nConstrução de autoridade\n[ ] Certificados e cursos\n[ ] Bastidores de gestão de redes sociais\n[ ] Reuniões com marcas\n[ ] Gestão de creators\n[ ] Trabalhos de audiovisual\nOperação atual\n[ ] Gravações de UGC\n[ ] Bastidores de lives\n[ ] Resultados e prints de GMV\n[ ] Eventos do TikTok Shop\n[ ] Ferramentas e aplicativos de IA\n[ ] Bastidores dos treinamentos\nPersonalidade e futuro\n[ ] Viagens e experiências\n[ ] Momentos de criatividade\n[ ] Rotina empreendedora\n[ ] Conquistas pessoais e profissionais"
+      }
+     ],
+     "materiais": [
+      {
+       "txt": "Fotos da época do cursinho e da aprovação"
+      },
+      {
+       "txt": "Primeiros conteúdos da loja de pijamas"
+      },
+      {
+       "txt": "Primeiros trabalhos de UGC"
+      },
+      {
+       "txt": "Bastidores de gestão, reuniões e gravações"
+      },
+      {
+       "txt": "Prints de GMV e lives"
+      },
+      {
+       "txt": "Ferramentas e apps de IA"
+      },
+      {
+       "txt": "Viagens e momentos de criatividade"
+      }
+     ]
+    },
+    "status": {},
+    "plano": "2026-12",
+    "origem": "Planejamento Operacional de Dezembro 2026"
+   }
+  },
+  {
+   "col": "conteudos",
+   "id": "IG028",
+   "data": {
+    "titulo": "Depois desse vídeo vou ser contratada pela LEGO",
+    "tipo": "reel",
+    "pilar": "estrategia",
+    "formato": "Cinematográfico + falando com a câmera",
+    "gravacao": {
+     "data": "2026-12-14",
+     "bloco": "Bloco 02 — casa, conteúdos elaborados",
+     "local": "Casa"
+    },
+    "publicacao": {
+     "data": "2026-12-20"
+    },
+    "roteiro": {
+     "tipo": "integral",
+     "versao": "V02",
+     "headline": "Depois desse vídeo, eu vou ser contratada pela LEGO.",
+     "texto": "Depois desse vídeo, eu vou ser contratada pela LEGO.\nE vocês têm uma missão: fazer esse vídeo chegar até o diretor de produto da LEGO, porque eu tenho três ideias que poderiam fazer essa empresa vender ainda mais brinquedos.\nE tudo começou quando eu assisti a essa propaganda aqui.\n[Inserção da propaganda]\nEssa propaganda me fez lembrar muito da minha infância, porque era exatamente assim que eu brincava. Eu pegava um brinquedo e conseguia criar personagens, diálogos e universos inteiros que só existiam na minha cabeça.\nSó que, convivendo com as minhas irmãs e primas pequenas, eu comecei a perceber que, muitas vezes, elas têm um monte de brinquedos à disposição, mas não sabem muito bem o que fazer com eles.\nE aí eu comecei a me questionar: será que os brinquedos ficaram chatos ou será que as crianças estão perdendo a capacidade de brincar?\nQuando eu era criança, o tédio me obrigava a ser criativa.\nHoje, no primeiro sinal de tédio, existe uma tela disponível pra entreter essas crianças. Elas recebem personagens prontos, histórias prontas e universos inteiros que alguém já imaginou por elas.\nE em que momento elas têm a oportunidade de exercitar a própria imaginação?\nÉ como se a gente estivesse privando essas crianças do ócio criativo.\nE, se eu fosse responsável pelo desenvolvimento de produtos de uma marca de brinquedos, eu estaria olhando com muita atenção pra essa mudança de comportamento.\nPorque talvez a gente esteja entregando brinquedos que exigem uma habilidade que algumas dessas crianças ainda precisam desenvolver: a capacidade de imaginar.\nEntão, ao invés de simplesmente entregar um brinquedo, por que não entregar também um ponto de partida pra imaginação?\nA minha primeira ideia seria um kit de LEGO que acompanhasse um walkie-talkie.\nImagina uma criança montando uma cidade e, de repente, recebendo uma mensagem:\n“Atenção, agente! Uma nave misteriosa acaba de pousar na sua cidade. Precisamos descobrir quem está dentro dela.”\nA partir daí, é a criança que precisa construir essa nave e desenvolver toda essa aventura.\nA segunda ideia seria incluir nos kits pequenos livros com histórias incompletas, com lacunas que os pais e os filhos pudessem preencher juntos, inventando personagens, acontecimentos e desfechos.\nOlha que oportunidade de transformar um brinquedo em um momento de conexão familiar.\nE a terceira ideia seria desenvolver personagens que tivessem pequenas falas capazes de iniciar uma narrativa.\n“Eu preciso da sua ajuda pra construir uma máquina capaz de viajar no tempo.”\nMas como construir essa máquina, pra onde eles vão viajar e o que vai acontecer fica por conta da imaginação da criança.\nPercebe que nenhuma dessas três ideias entrega uma história pronta? Elas entregam estímulos pra que a própria criança consiga criar uma história.\nE, do ponto de vista de marketing, você consegue gerar desejo em dois públicos completamente diferentes.\nPra criança, você tá vendendo uma aventura.\nPros pais, você tá oferecendo uma alternativa às telas, uma oportunidade de exercitar a criatividade dos filhos e de passar mais tempo de qualidade com eles.\nVocê deixa de vender exclusivamente um brinquedo e passa a vender uma experiência com valor emocional e educacional.\nImagina o potencial de diferenciação de um produto como esse, principalmente numa época como o Natal.\nE essa é uma reflexão que vale pra qualquer marca: quando o comportamento do seu consumidor muda, talvez não seja só a sua estratégia de marketing que precise mudar. Talvez seja o próprio produto.\nPorque, muitas vezes, as maiores oportunidades de inovação estão nas mudanças de comportamento que a gente observa todos os dias, mas ainda não parou pra questionar.\nAgora me conta: vocês também têm percebido essa dificuldade nas crianças? Qual dessas três ideias vocês comprariam pros seus filhos?\nE não esqueçam da nossa missão: fazer esse vídeo chegar até o diretor de produto da LEGO, porque eu adoraria desenvolver essas ideias com eles.",
+     "blocos": [
+      {
+       "titulo": "AIDA, direção cinematográfica, conceitos e inserções",
+       "texto": "02 / Estrutura AIDA e retenção\nATENÇÃO — Depois desse vídeo, eu vou ser contratada pela LEGO. Afirmação ousada e missão coletiva.\n↓\nINTERESSE — Três ideias para vender mais brinquedos. Oportunidade comercial e mudança de comportamento.\n↓\nDESEJO — Propaganda, nostalgia, observação pessoal, ócio criativo, três inovações e argumentos comerciais.\n↓\nAÇÃO — Perguntar se percebem a mudança, qual ideia comprariam e retomar a missão.\nArquitetura de retenção\n01. Curiosidade — contratação pela LEGO.\n02. Identificação — nostalgia da infância.\n03. Provocação — brinquedos chatos ou dificuldade de brincar?\n04. Reflexão — ausência do ócio criativo.\n05. Revelação — três ideias de produto.\n06. Inteligência estratégica — valor para dois públicos.\n07. Conclusão e participação — inovação e missão.\nSequência conceitual de estímulos narrativos, não uma previsão de retenção real.\n03 / Direção criativa cinematográfica\nATO 01 — A missão. Câmera direta, peças de LEGO na mesa, cortes rápidos de desenhos, protótipos e brinquedos.\nATO 02 — A nostalgia. Propaganda original, imagens pessoais da infância, brinquedos antigos, textura VHS e trilha nostálgica.\nATO 03 — O conflito. Mudança de trilha, cores frias, notificações e contraste entre imaginação e entretenimento pronto.\nATO 04 — A inovação. Desenhar ideias, manipular peças, construir cenários e apresentar protótipos; recuperar ritmo, cor e energia.\nATO 05 — A transformação. Conexão familiar, imaginação, Natal e construção de valor.\n04 / Conceitos de produto\nLEGO Mission — Walkie-talkie de aventuras. Mensagem: “Atenção, agente! Uma nave misteriosa acaba de pousar na sua cidade.” Voz de rádio, interferência e início de aventura.\nLEGO Storybuilders — Histórias que você constrói. Livro ilustrado com lacunas: “Era uma vez um explorador chamado ______, que encontrou uma passagem secreta para ______. Mas, para conseguir entrar, ele precisava construir ______.” Mostrar lacunas preenchidas e peças ganhando vida.\nLEGO Adventure Starter — Personagens que iniciam histórias. “Eu preciso da sua ajuda pra construir uma máquina capaz de viajar no tempo.” Mostrar diferentes máquinas imaginadas a partir do mesmo desafio.\nNomes conceituais sugeridos, não oficiais. Referências para mockups: rádio colorido com peças de cidade, livro ilustrado de aventuras, personagem cientista e máquina do tempo. Protótipos ainda não produzidos.\n05 / Inserções para edição\nTRECHO\nDIREÇÃO VISUAL\nGancho\nMontagem rápida dos três protótipos\nMissão\nTexto: MISSÃO — CHEGAR À LEGO\nPropaganda\nInserção da propaganda original\nInfância\nFotos pessoais e imagens nostálgicas\nUniverso imaginário\nBrinquedos ganhando vida com animação e IA\nIrmãs e primas\nBrinquedos disponíveis e pouco utilizados\nBrinquedos chatos?\nCorte seco, câmera próxima, pausa dramática\nTédio\nBrincadeiras inventadas na infância\nEstímulos prontos\nColagem de telas, vídeos e notificações\nÓcio criativo\nExpressão em destaque\nMudança de comportamento\nTransição para ambiente de desenvolvimento de produto Ponto de partida Peças formando uma ideia Ideia 01 Walkie-talkie e simulação da missão Ideia 02 Livro e preenchimento das lacunas Ideia 03 Personagem iniciando aventura Histórias não prontas Três protótipos lado a lado Dois públicos Tela dividida: criança e pais Natal Presentes, árvore e conexão familiar Talvez seja o produto Câmera direta, sem inserções CTA Retomada dos conceitos e missão 06 / Framework autoral\nINOVAÇÃO ORIENTADA PELO COMPORTAMENTO\n01. OBSERVAR — O que está mudando no comportamento do consumidor?\n↓\n02. QUESTIONAR — Qual problema essa mudança pode estar gerando?\n↓\n03. IDENTIFICAR — Qual necessidade ainda não está sendo atendida?\n↓\n04. DESENVOLVER — Como o próprio produto poderia solucionar esse problema?\n↓\n05. COMUNICAR — Qual novo argumento de venda essa solução proporciona?\n↓\n06. DIFERENCIAR — Por que o consumidor escolheria esse produto em vez dos concorrentes?\nAplicação no case LEGO\nMaior exposição a estímulos prontos (hipótese)\n↓\nOportunidade: oferecer estímulos para a imaginação ↓ Walkie-talkie / missões • Livros / histórias • Personagens / desafios ↓ CRIANÇAS: diversão, aventura, descoberta e imaginação | PAIS: alternativa às telas, criatividade e conexão Um produto. Dois públicos. Diferentes motivações de compra.\n07 / Headline, capa e teses\nHeadline e capa: Depois desse vídeo, eu vou ser contratada pela LEGO. Estética cinematográfica, nostálgica, criativa e conceitual. Capa marrom escuro, título rosa, peças coloridas voando, subtítulo amarelo: 3 IDEIAS DE INOVAÇÃO — JÚLIA PONTIN.\nTESE 01 — Quando eu era criança, o tédio me obrigava a ser criativa.\nTESE 02 — Talvez os brinquedos não tenham ficado chatos. Talvez as crianças estejam perdendo a capacidade de brincar.\nTESE 03 — Não entregue a história pronta. Entregue um ponto de partida para a imaginação.\nTESE 04 — Quando o comportamento do seu consumidor muda, talvez não seja só a sua estratégia de marketing que precise mudar. Talvez seja o próprio produto.\nTESE 05 — As maiores oportunidades de inovação podem estar nas mudanças de comportamento que observamos todos os dias, mas ainda não paramos para questionar.\n08 / Metodologia replicável\nReferência criativa → Experiência pessoal → Observação comportamental ↓ Questionamento provocativo → Identificação de uma necessidade ↓ Proposta de solução → Análise do potencial comercial ↓ Reflexão aplicável a outras marcas → Participação da audiência 09 / Revisão e observações Versão 01: 4min30 a 5min30. Versão 02: 3min30 a 4min30. Estimativas sujeitas ao ritmo de fala e às pausas cinematográficas.\n• Gancho provocativo e missão da audiência\n• Propaganda da LEGO e nostalgia da infância\n• Experiência pessoal com irmãs e primas\n• Questionamento sobre a capacidade de brincar\n• Telas, estímulos prontos e ócio criativo\n• Três propostas de inovação com exemplos concretos\n• Conexão entre pais e filhos\n• Argumentos de venda para dois públicos distintos\n• Oportunidade comercial do Natal\n• Reflexão estratégica aplicável a qualquer marca\n• CTA participativa e retomada da missão inicial Enxugadas as explicações repetidas e encurtados os exemplos, sem eliminar as etapas do raciocínio. A direção cinematográfica, os frameworks, os protótipos e as inserções da versão anterior permanecem válidos.\nPendências: identificar a propaganda original, verificar produtos semelhantes já existentes e fundamentar cientificamente a hipótese sobre telas e criatividade. A observação pessoal não comprova causalidade. Os nomes, exemplos de falas e transições são contribuições criativas.\nReferências fotográficas foram registradas por descrição, não reproduzidas. A metodologia demonstra como Júlia pensa e integra os 30% de estratégia de marketing e opinião."
+      }
+     ],
+     "materiais": [
+      {
+       "txt": "Propaganda da LEGO"
+      },
+      {
+       "txt": "Peças de LEGO"
+      },
+      {
+       "txt": "Protótipos feitos com IA"
+      }
+     ]
+    },
+    "alertas": [
+     "Edição mais longa (protótipos com IA): começar cedo."
+    ],
+    "status": {},
+    "plano": "2026-12",
+    "origem": "Planejamento Operacional de Dezembro 2026"
+   }
+  },
+  {
+   "col": "conteudos",
+   "id": "IG029",
+   "data": {
+    "titulo": "Receita natalina EP. 02",
+    "serie": "Receitas de Natal",
+    "tipo": "reel",
+    "pilar": "lifestyle",
+    "formato": "Cinematográfico",
+    "gravacao": {
+     "data": "2026-12-18",
+     "bloco": "Receita natalina EP. 02",
+     "local": "Casa"
+    },
+    "publicacao": {
+     "data": "2026-12-22"
+    },
+    "roteiro": {
+     "tipo": "captacao",
+     "headline": "Receitas para deixar o Natal ainda mais especial — EP. 02",
+     "texto": "Gravação: 18/12 • Publicação: 22/12 • Pilar: Lifestyle, rotina e bastidores.\nFormato aprovado: cinematográfico, música de fundo, sem falas ou narração.\nCaptação sugerida: ingredientes organizados, preparo em detalhes, texturas, transformação durante o preparo, finalização e apresentação do prato. Registrar interação familiar apenas se acontecer naturalmente.\nEdição: manter a unidade estética da primeira receita; cortes sincronizados com a música, iluminação quente, enquadramentos próximos e plano final do prato. A receita específica ainda não foi definida neste registro.\nHeadline opcional: Receitas para deixar o Natal ainda mais especial — EP. 02."
+    },
+    "status": {},
+    "plano": "2026-12",
+    "origem": "Planejamento Operacional de Dezembro 2026"
+   }
+  },
+  {
+   "col": "conteudos",
+   "id": "IG030",
+   "data": {
+    "titulo": "Meus critérios para aprovar amostras",
+    "tipo": "reel",
+    "pilar": "estrategia",
+    "formato": "Fala dinâmica",
+    "status": {
+     "gravacao": "gravado",
+     "edicao": "pendente"
+    },
+    "publicacao": {
+     "data": "2026-12-22"
+    },
+    "plano": "2026-12",
+    "origem": "Planejamento Operacional de Dezembro 2026"
+   }
+  },
+  {
+   "col": "conteudos",
+   "id": "IG031",
+   "data": {
+    "titulo": "FIXADO — Bonito é ver resultado",
+    "fixado": true,
+    "tipo": "carrossel",
+    "pilar": "validacao",
+    "formato": "Carrossel de comprovação",
+    "status": {
+     "gravacao": "nao"
+    },
+    "publicacao": {
+     "data": "2026-12-23",
+     "destino": "feed"
+    },
+    "roteiro": {
+     "tipo": "slides",
+     "headline": "Bonito é ver resultado.",
+     "slides": [
+      {
+       "etapa": "Capa",
+       "titulo": "Bonito é ver resultado."
+      },
+      {
+       "titulo": "GMV em vídeos",
+       "texto": "TikTok Shop"
+      },
+      {
+       "titulo": "GMV em lives",
+       "texto": "TikTok Shop"
+      },
+      {
+       "titulo": "Resultados em UGC",
+       "texto": "Conversão e performance"
+      },
+      {
+       "titulo": "O que dizem sobre meu trabalho",
+       "texto": "Feedbacks de clientes"
+      },
+      {
+       "titulo": "Resultados que geram confiança",
+       "texto": "Feedbacks de clientes"
+      }
+     ],
+     "texto": "Os números são os protagonistas: textos mínimos e prints que comprovem.",
+     "materiais": [
+      {
+       "txt": "Prints de GMV em vídeos"
+      },
+      {
+       "txt": "Prints de GMV em lives"
+      },
+      {
+       "txt": "Resultados atribuídos ao UGC"
+      },
+      {
+       "txt": "Feedbacks de clientes de TikTok Shop"
+      },
+      {
+       "txt": "Feedbacks de clientes de UGC"
+      },
+      {
+       "txt": "Feedbacks de clientes de IA"
+      }
+     ]
+    },
+    "plano": "2026-12",
+    "origem": "Planejamento Operacional de Dezembro 2026"
+   }
+  },
+  {
+   "col": "conteudos",
+   "id": "IG032",
+   "data": {
+    "titulo": "Natal antecipado com Michelangelo",
+    "tipo": "reel",
+    "pilar": "lifestyle",
+    "formato": "Cinematográfico",
+    "gravacao": {
+     "data": "2026-12-17",
+     "bloco": "Natal antecipado",
+     "local": "Casa"
+    },
+    "publicacao": {
+     "data": "2026-12-24"
+    },
+    "roteiro": {
+     "tipo": "captacao",
+     "headline": "Nosso Natal chegou mais cedo.",
+     "texto": "Gravação: 17/12 • Publicação: 24/12 • Pilar: Lifestyle, rotina e bastidores.\nFormato aprovado: cinematográfico, apenas música de fundo. Sem roteiro falado ou voice-over.\nDireção sugerida\nRegistrar a preparação do Natal antecipado, os presentes, os detalhes da decoração e os momentos espontâneos do casal. Construir uma memória afetiva, sem transformar o vídeo em aula de marketing.\nCaptação sugerida: planos abertos do ambiente; detalhes das luzes e mãos preparando presentes; chegada e troca de presentes, se acontecerem; reações naturais; encerramento com um plano tranquilo do casal ou da decoração.\nEdição: luz quente, textura suave, cortes guiados pela música, alternância de planos gerais e detalhes.\nPriorizar autenticidade e continuidade. Trilha licenciada ou disponível para o uso pretendido.\nHeadline opcional: Nosso Natal chegou mais cedo."
+    },
+    "status": {},
+    "plano": "2026-12",
+    "origem": "Planejamento Operacional de Dezembro 2026"
+   }
+  },
+  {
+   "col": "conteudos",
+   "id": "IG033",
+   "data": {
+    "titulo": "Casa nova: recebendo e montando os móveis",
+    "serie": "Casa Nova",
+    "tipo": "reel",
+    "pilar": "lifestyle",
+    "formato": "Série",
+    "gravacao": {
+     "data": "2026-12-14",
+     "bloco": "Bloco 02 — casa, conteúdos elaborados",
+     "local": "Casa"
+    },
+    "publicacao": {
+     "data": "2026-12-25"
+    },
+    "roteiro": {
+     "tipo": "captacao",
+     "texto": "Gancho já gravado com os móveis embalados.\nFalta: móveis montados, organização dos ambientes, detalhes e resultado final.\nPreservar a história real de como os móveis chegaram, sem inventar narrativa comercial."
+    },
+    "alertas": [
+     "Gravação parcial: falta complementar."
+    ],
+    "status": {},
+    "plano": "2026-12",
+    "origem": "Planejamento Operacional de Dezembro 2026"
+   }
+  },
+  {
+   "col": "conteudos",
+   "id": "IG034",
+   "data": {
+    "titulo": "Vlog — Meu dia na Calesa",
+    "tipo": "reel",
+    "pilar": "lifestyle",
+    "formato": "Vlog + voice-over",
+    "gravacao": {
+     "data": "2026-12-12",
+     "bloco": "Calesa",
+     "local": "Centro de distribuição da Calesa"
+    },
+    "publicacao": {
+     "data": "2026-12-27"
+    },
+    "roteiro": {
+     "tipo": "voiceover",
+     "texto": "Captar primeiro; a narração é roteirizada depois, em cima dos takes.\nPreparação, deslocamento, chegada ao centro de distribuição, estrutura, preparação da live, bastidores, execução e resultados."
+    },
+    "alertas": [
+     "Voice-over a roteirizar depois da captação."
+    ],
+    "status": {},
+    "plano": "2026-12",
+    "origem": "Planejamento Operacional de Dezembro 2026"
+   }
+  },
+  {
+   "col": "conteudos",
+   "id": "IG035",
+   "data": {
+    "titulo": "Vlog — Um dia gravando para três clientes",
+    "tipo": "reel",
+    "pilar": "lifestyle",
+    "formato": "Vlog + voice-over",
+    "gravacao": {
+     "data": "2026-12-11",
+     "bloco": "Clientes + captação de Natal",
+     "local": "Dona Preguiça, Vaccaro, pet shop e casa"
+    },
+    "publicacao": {
+     "data": "2026-12-29"
+    },
+    "roteiro": {
+     "tipo": "voiceover",
+     "texto": "Dona Preguiça (TikTok Shop), Vaccaro Odontologia (UGC) e pet shop (UGC).\nCaptar primeiro; a narração é roteirizada depois, em cima dos takes."
+    },
+    "alertas": [
+     "Voice-over a roteirizar depois da captação."
+    ],
+    "status": {},
+    "plano": "2026-12",
+    "origem": "Planejamento Operacional de Dezembro 2026"
+   }
+  },
+  {
+   "col": "ideias",
+   "id": "B001",
+   "data": {
+    "titulo": "Fotos do evento TikTok Shop",
+    "status": "D",
+    "pilar": "validacao",
+    "grupo": "Estoque de produção e fixados"
+   }
+  },
+  {
+   "col": "ideias",
+   "id": "B002",
+   "data": {
+    "titulo": "Casa nova EP. 1 — procurando apartamento",
+    "status": "D",
+    "pilar": "lifestyle",
+    "grupo": "Estoque de produção e fixados"
+   }
+  },
+  {
+   "col": "ideias",
+   "id": "B003",
+   "data": {
+    "titulo": "Casa nova EP. 2 — apartamento escolhido",
+    "status": "D",
+    "pilar": "lifestyle",
+    "grupo": "Estoque de produção e fixados"
+   }
+  },
+  {
+   "col": "ideias",
+   "id": "B004",
+   "data": {
+    "titulo": "Trend: não dá pra competir com quem tá se divertindo",
+    "status": "D",
+    "pilar": "lifestyle",
+    "grupo": "Estoque de produção e fixados"
+   }
+  },
+  {
+   "col": "ideias",
+   "id": "B005",
+   "data": {
+    "titulo": "Trend comendo no chão com Michelangelo",
+    "status": "D",
+    "pilar": "lifestyle",
+    "grupo": "Estoque de produção e fixados"
+   }
+  },
+  {
+   "col": "ideias",
+   "id": "B006",
+   "data": {
+    "titulo": "Trend cantando no evento",
+    "status": "D",
+    "pilar": "lifestyle",
+    "grupo": "Estoque de produção e fixados"
+   }
+  },
+  {
+   "col": "ideias",
+   "id": "B007",
+   "data": {
+    "titulo": "Casa nova EP. 3 — mudança",
+    "status": "D",
+    "pilar": "lifestyle",
+    "grupo": "Estoque de produção e fixados"
+   }
+  },
+  {
+   "col": "ideias",
+   "id": "B008",
+   "data": {
+    "titulo": "Vlog evento TikTok Shop",
+    "status": "D",
+    "pilar": "lifestyle",
+    "grupo": "Estoque de produção e fixados"
+   }
+  },
+  {
+   "col": "ideias",
+   "id": "B009",
+   "data": {
+    "titulo": "Vlog Campos do Jordão",
+    "status": "D",
+    "pilar": "lifestyle",
+    "grupo": "Estoque de produção e fixados"
+   }
+  },
+  {
+   "col": "ideias",
+   "id": "B010",
+   "data": {
+    "titulo": "Vlog evento Brás",
+    "status": "D",
+    "pilar": "lifestyle",
+    "grupo": "Estoque de produção e fixados"
+   }
+  },
+  {
+   "col": "ideias",
+   "id": "B011",
+   "data": {
+    "titulo": "Móveis recebidos, montagem e organização da casa",
+    "status": "D",
+    "pilar": "lifestyle",
+    "grupo": "Estoque de produção e fixados"
+   }
+  },
+  {
+   "col": "ideias",
+   "id": "B012",
+   "data": {
+    "titulo": "R$ 1.500 com clipes de 10 segundos",
+    "status": "D",
+    "pilar": "validacao",
+    "grupo": "Estoque de produção e fixados"
+   }
+  },
+  {
+   "col": "ideias",
+   "id": "B013",
+   "data": {
+    "titulo": "Creator Army — validar criativos e identificar vendedores",
+    "status": "D",
+    "pilar": "uti",
+    "grupo": "Estoque de produção e fixados"
+   }
+  },
+  {
+   "col": "ideias",
+   "id": "B014",
+   "data": {
+    "titulo": "Marca que não vendia por falta de vídeos",
+    "status": "D",
+    "pilar": "estrategia",
+    "grupo": "Estoque de produção e fixados"
+   }
+  },
+  {
+   "col": "ideias",
+   "id": "B015",
+   "data": {
+    "titulo": "Como analiso vídeos campeões de vendas",
+    "status": "D",
+    "pilar": "estrategia",
+    "grupo": "Estoque de produção e fixados"
+   }
+  },
+  {
+   "col": "ideias",
+   "id": "B016",
+   "data": {
+    "titulo": "Critérios de aprovação de amostras",
+    "status": "D",
+    "pilar": "estrategia",
+    "grupo": "Estoque de produção e fixados"
+   }
+  },
+  {
+   "col": "ideias",
+   "id": "B017",
+   "data": {
+    "titulo": "Fixado: quem sou e minha trajetória",
+    "status": "D",
+    "pilar": "lifestyle",
+    "grupo": "Estoque de produção e fixados"
+   }
+  },
+  {
+   "col": "ideias",
+   "id": "B018",
+   "data": {
+    "titulo": "Fixado: Método UTI",
+    "status": "D",
+    "pilar": "uti",
+    "grupo": "Estoque de produção e fixados"
+   }
+  },
+  {
+   "col": "ideias",
+   "id": "B019",
+   "data": {
+    "titulo": "Fixado: Bonito é ver resultado",
+    "status": "D",
+    "pilar": "validacao",
+    "grupo": "Estoque de produção e fixados"
+   }
+  },
+  {
+   "col": "ideias",
+   "id": "B020",
+   "data": {
+    "titulo": "Montagem da árvore de Natal",
+    "status": "D",
+    "pilar": "lifestyle",
+    "grupo": "Lifestyle e bastidores"
+   }
+  },
+  {
+   "col": "ideias",
+   "id": "B021",
+   "data": {
+    "titulo": "Receita natalina EP. 01",
+    "status": "D",
+    "pilar": "lifestyle",
+    "grupo": "Lifestyle e bastidores"
+   }
+  },
+  {
+   "col": "ideias",
+   "id": "B022",
+   "data": {
+    "titulo": "Receita natalina EP. 02",
+    "status": "D",
+    "pilar": "lifestyle",
+    "grupo": "Lifestyle e bastidores"
+   }
+  },
+  {
+   "col": "ideias",
+   "id": "B023",
+   "data": {
+    "titulo": "Receita natalina EP. 03 — reavaliar sazonalidade",
+    "status": "B",
+    "pilar": "lifestyle",
+    "grupo": "Lifestyle e bastidores"
+   }
+  },
+  {
+   "col": "ideias",
+   "id": "B024",
+   "data": {
+    "titulo": "Noite de cookies com as irmãs — reavaliar sazonalidade",
+    "status": "B",
+    "pilar": "lifestyle",
+    "grupo": "Lifestyle e bastidores"
+   }
+  },
+  {
+   "col": "ideias",
+   "id": "B025",
+   "data": {
+    "titulo": "Natal antecipado com Michelangelo",
+    "status": "D",
+    "pilar": "lifestyle",
+    "grupo": "Lifestyle e bastidores"
+   }
+  },
+  {
+   "col": "ideias",
+   "id": "B026",
+   "data": {
+    "titulo": "Vlog de gravação em três clientes: Dona Preguiça, Vaccaro e pet shop",
+    "status": "D",
+    "pilar": "lifestyle",
+    "grupo": "Lifestyle e bastidores"
+   }
+  },
+  {
+   "col": "ideias",
+   "id": "B027",
+   "data": {
+    "titulo": "Um dia comigo — live na Calesa",
+    "status": "D",
+    "pilar": "lifestyle",
+    "grupo": "Lifestyle e bastidores"
+   }
+  },
+  {
+   "col": "ideias",
+   "id": "B028",
+   "data": {
+    "titulo": "React ao portfólio UGC",
+    "status": "D",
+    "pilar": "lifestyle",
+    "grupo": "Lifestyle e bastidores"
+   }
+  },
+  {
+   "col": "ideias",
+   "id": "B029",
+   "data": {
+    "titulo": "Bastidores do processo criativo de um UGC",
+    "status": "B",
+    "pilar": "lifestyle",
+    "grupo": "Lifestyle e bastidores"
+   }
+  },
+  {
+   "col": "ideias",
+   "id": "B030",
+   "data": {
+    "titulo": "Rotina de preparação de uma live",
+    "status": "B",
+    "pilar": "lifestyle",
+    "grupo": "Lifestyle e bastidores"
+   }
+  },
+  {
+   "col": "ideias",
+   "id": "B031",
+   "data": {
+    "titulo": "Bastidores de uma gravação profissional",
+    "status": "B",
+    "pilar": "lifestyle",
+    "grupo": "Lifestyle e bastidores"
+   }
+  },
+  {
+   "col": "ideias",
+   "id": "B032",
+   "data": {
+    "titulo": "Como deixei de correr atrás de marcas e passei a ser procurada pela metodologia",
+    "status": "B",
+    "pilar": "uti",
+    "grupo": "Método UTI, gestão e vendas"
+   }
+  },
+  {
+   "col": "ideias",
+   "id": "B033",
+   "data": {
+    "titulo": "O que é o Método UTI — desdobramento do fixado",
+    "status": "B",
+    "pilar": "uti",
+    "grupo": "Método UTI, gestão e vendas"
+   }
+  },
+  {
+   "col": "ideias",
+   "id": "B034",
+   "data": {
+    "titulo": "Como funciona o Método UTI",
+    "status": "B",
+    "pilar": "uti",
+    "grupo": "Método UTI, gestão e vendas"
+   }
+  },
+  {
+   "col": "ideias",
+   "id": "B035",
+   "data": {
+    "titulo": "Para que serve o Método UTI",
+    "status": "B",
+    "pilar": "uti",
+    "grupo": "Método UTI, gestão e vendas"
+   }
+  },
+  {
+   "col": "ideias",
+   "id": "B036",
+   "data": {
+    "titulo": "Qual o momento certo de contratar UGC?",
+    "status": "B",
+    "pilar": "uti",
+    "grupo": "Método UTI, gestão e vendas"
+   }
+  },
+  {
+   "col": "ideias",
+   "id": "B037",
+   "data": {
+    "titulo": "Marcas para as quais digo não e por quê",
+    "status": "B",
+    "pilar": "uti",
+    "grupo": "Método UTI, gestão e vendas"
+   }
+  },
+  {
+   "col": "ideias",
+   "id": "B038",
+   "data": {
+    "titulo": "UGC não salva um comercial ruim",
+    "status": "B",
+    "pilar": "uti",
+    "grupo": "Método UTI, gestão e vendas"
+   }
+  },
+  {
+   "col": "ideias",
+   "id": "B039",
+   "data": {
+    "titulo": "UGC não salva um criativo ruim",
+    "status": "B",
+    "pilar": "uti",
+    "grupo": "Método UTI, gestão e vendas"
+   }
+  },
+  {
+   "col": "ideias",
+   "id": "B040",
+   "data": {
+    "titulo": "UGC não salva um gestor de tráfego ruim",
+    "status": "B",
+    "pilar": "uti",
+    "grupo": "Método UTI, gestão e vendas"
+   }
+  },
+  {
+   "col": "ideias",
+   "id": "B041",
+   "data": {
+    "titulo": "TikTok Shop EP. 1 — implementação na marca",
+    "status": "D",
+    "pilar": "uti",
+    "grupo": "Método UTI, gestão e vendas"
+   }
+  },
+  {
+   "col": "ideias",
+   "id": "B042",
+   "data": {
+    "titulo": "TikTok Shop EP. 2 — cadastro de produtos",
+    "status": "D",
+    "pilar": "uti",
+    "grupo": "Método UTI, gestão e vendas"
+   }
+  },
+  {
+   "col": "ideias",
+   "id": "B043",
+   "data": {
+    "titulo": "TikTok Shop EP. 3 — como fazer lives (inclui tutorial Calesa)",
+    "status": "D",
+    "pilar": "uti",
+    "grupo": "Método UTI, gestão e vendas"
+   }
+  },
+  {
+   "col": "ideias",
+   "id": "B044",
+   "data": {
+    "titulo": "Como subir uma campanha no TikTok Shop",
+    "status": "B",
+    "pilar": "estrategia",
+    "grupo": "Método UTI, gestão e vendas"
+   }
+  },
+  {
+   "col": "ideias",
+   "id": "B045",
+   "data": {
+    "titulo": "Como cadastrar uma Flash Sale",
+    "status": "B",
+    "pilar": "estrategia",
+    "grupo": "Método UTI, gestão e vendas"
+   }
+  },
+  {
+   "col": "ideias",
+   "id": "B046",
+   "data": {
+    "titulo": "Como fazer a gestão de creators UGC",
+    "status": "B",
+    "pilar": "estrategia",
+    "grupo": "Método UTI, gestão e vendas"
+   }
+  },
+  {
+   "col": "ideias",
+   "id": "B047",
+   "data": {
+    "titulo": "O que analisar no trabalho de um UGC",
+    "status": "B",
+    "pilar": "estrategia",
+    "grupo": "Método UTI, gestão e vendas"
+   }
+  },
+  {
+   "col": "ideias",
+   "id": "B048",
+   "data": {
+    "titulo": "Como selecionar creators estrategicamente",
+    "status": "B",
+    "pilar": "estrategia",
+    "grupo": "Método UTI, gestão e vendas"
+   }
+  },
+  {
+   "col": "ideias",
+   "id": "B049",
+   "data": {
+    "titulo": "Como analisar se um vídeo é bom",
+    "status": "B",
+    "pilar": "estrategia",
+    "grupo": "Método UTI, gestão e vendas"
+   }
+  },
+  {
+   "col": "ideias",
+   "id": "B050",
+   "data": {
+    "titulo": "O dia em que atendi determinada marca e isso aconteceu comigo",
+    "status": "B",
+    "pilar": "estrategia",
+    "grupo": "Método UTI, gestão e vendas"
+   }
+  },
+  {
+   "col": "ideias",
+   "id": "B051",
+   "data": {
+    "titulo": "Coisas que não suporto que as marcas façam",
+    "status": "B",
+    "pilar": "estrategia",
+    "grupo": "Método UTI, gestão e vendas"
+   }
+  },
+  {
+   "col": "ideias",
+   "id": "B052",
+   "data": {
+    "titulo": "IA para marcas com equipes reduzidas",
+    "status": "B",
+    "pilar": "estrategia",
+    "grupo": "Método UTI, gestão e vendas"
+   }
+  },
+  {
+   "col": "ideias",
+   "id": "B053",
+   "data": {
+    "titulo": "Como não se afogar no universo da IA",
+    "status": "B",
+    "pilar": "estrategia",
+    "grupo": "Método UTI, gestão e vendas"
+   }
+  },
+  {
+   "col": "ideias",
+   "id": "B054",
+   "data": {
+    "titulo": "Como desenvolver aplicativos internos com IA",
+    "status": "B",
+    "pilar": "estrategia",
+    "grupo": "Método UTI, gestão e vendas"
+   }
+  },
+  {
+   "col": "ideias",
+   "id": "B055",
+   "data": {
+    "titulo": "Seus creators estão preparados para vender no Natal? — seis critérios",
+    "status": "D",
+    "pilar": "estrategia",
+    "grupo": "Método UTI, gestão e vendas"
+   }
+  },
+  {
+   "col": "ideias",
+   "id": "B056",
+   "data": {
+    "titulo": "Case Calesa — estoque, margem, comunidade, lives e vídeos",
+    "status": "D",
+    "pilar": "estrategia",
+    "grupo": "Método UTI, gestão e vendas"
+   }
+  },
+  {
+   "col": "ideias",
+   "id": "B057",
+   "data": {
+    "titulo": "Diagnóstico UTI: reconhecimento, estoque ou equipe sobrecarregada",
+    "status": "B",
+    "pilar": "uti",
+    "grupo": "Método UTI, gestão e vendas"
+   }
+  },
+  {
+   "col": "ideias",
+   "id": "B058",
+   "data": {
+    "titulo": "Muse e o futuro do consumo — humanos e agentes de IA",
+    "status": "D",
+    "pilar": "estrategia",
+    "grupo": "Estratégia, opinião e referências"
+   }
+  },
+  {
+   "col": "ideias",
+   "id": "B059",
+   "data": {
+    "titulo": "Starbucks e Cacau Show — o produto como mídia",
+    "status": "D",
+    "pilar": "estrategia",
+    "grupo": "Estratégia, opinião e referências"
+   }
+  },
+  {
+   "col": "ideias",
+   "id": "B060",
+   "data": {
+    "titulo": "IA e exploração: produtividade, adaptação e qualidade de vida",
+    "status": "B",
+    "pilar": "estrategia",
+    "grupo": "Estratégia, opinião e referências"
+   }
+  },
+  {
+   "col": "ideias",
+   "id": "B061",
+   "data": {
+    "titulo": "Miu Miu — padronize a estratégia, não a criatividade",
+    "status": "D",
+    "pilar": "estrategia",
+    "grupo": "Estratégia, opinião e referências"
+   }
+  },
+  {
+   "col": "ideias",
+   "id": "B062",
+   "data": {
+    "titulo": "LEGO — ócio criativo e três propostas de inovação",
+    "status": "D",
+    "pilar": "estrategia",
+    "grupo": "Estratégia, opinião e referências"
+   }
+  },
+  {
+   "col": "ideias",
+   "id": "B063",
+   "data": {
+    "titulo": "Brás — duração ideal de uma live",
+    "status": "B",
+    "pilar": "estrategia",
+    "grupo": "Estratégia, opinião e referências"
+   }
+  },
+  {
+   "col": "ideias",
+   "id": "B064",
+   "data": {
+    "titulo": "Brás — roteiro de uma live",
+    "status": "B",
+    "pilar": "estrategia",
+    "grupo": "Estratégia, opinião e referências"
+   }
+  },
+  {
+   "col": "ideias",
+   "id": "B065",
+   "data": {
+    "titulo": "Brás — expectativas do público e o que falar",
+    "status": "B",
+    "pilar": "estrategia",
+    "grupo": "Estratégia, opinião e referências"
+   }
+  },
+  {
+   "col": "ideias",
+   "id": "B066",
+   "data": {
+    "titulo": "Caixas congeladas — guerrilha, concorrentes e awareness",
+    "status": "J",
+    "pilar": "estrategia",
+    "grupo": "Estratégia, opinião e referências"
+   }
+  },
+  {
+   "col": "ideias",
+   "id": "B067",
+   "data": {
+    "titulo": "Red Bull e eclipse — transformar processo em narrativa",
+    "status": "B",
+    "pilar": "estrategia",
+    "grupo": "Estratégia, opinião e referências"
+   }
+  },
+  {
+   "col": "ideias",
+   "id": "B068",
+   "data": {
+    "titulo": "Mensagem ao espaço — emoção e demonstração do produto",
+    "status": "B",
+    "pilar": "estrategia",
+    "grupo": "Estratégia, opinião e referências"
+   }
+  },
+  {
+   "col": "ideias",
+   "id": "B069",
+   "data": {
+    "titulo": "Coisas que me fazem passar o cartão na hora — prova social",
+    "status": "B",
+    "pilar": "estrategia",
+    "grupo": "Estratégia, opinião e referências"
+   }
+  },
+  {
+   "col": "ideias",
+   "id": "B070",
+   "data": {
+    "titulo": "Lavando a roupa suja do marketing — volume sem qualidade",
+    "status": "B",
+    "pilar": "estrategia",
+    "grupo": "Estratégia, opinião e referências"
+   }
+  },
+  {
+   "col": "ideias",
+   "id": "B071",
+   "data": {
+    "titulo": "Desafio de dois minutos — estratégia para Colgate",
+    "status": "B",
+    "pilar": "estrategia",
+    "grupo": "Estratégia, opinião e referências"
+   }
+  },
+  {
+   "col": "ideias",
+   "id": "B072",
+   "data": {
+    "titulo": "Mercado Livre — live shop e estúdio gratuito",
+    "status": "B",
+    "pilar": "estrategia",
+    "grupo": "Estratégia, opinião e referências"
+   }
+  },
+  {
+   "col": "ideias",
+   "id": "B073",
+   "data": {
+    "titulo": "React à criadora de edição — UGC e TikTok Shop",
+    "status": "B",
+    "pilar": "estrategia",
+    "grupo": "Estratégia, opinião e referências"
+   }
+  },
+  {
+   "col": "ideias",
+   "id": "B074",
+   "data": {
+    "titulo": "Esmalte em caneta — inovação de apresentação e aplicação",
+    "status": "B",
+    "pilar": "estrategia",
+    "grupo": "Estratégia, opinião e referências"
+   }
+  },
+  {
+   "col": "ideias",
+   "id": "B075",
+   "data": {
+    "titulo": "Segredos TikTok Shop — testar demanda antes de ampliar estoque",
+    "status": "B",
+    "pilar": "estrategia",
+    "grupo": "Estratégia, opinião e referências"
+   }
+  },
+  {
+   "col": "ideias",
+   "id": "B076",
+   "data": {
+    "titulo": "Segredos TikTok Shop — live de um único produto",
+    "status": "B",
+    "pilar": "estrategia",
+    "grupo": "Estratégia, opinião e referências"
+   }
+  },
+  {
+   "col": "ideias",
+   "id": "B077",
+   "data": {
+    "titulo": "Segredos TikTok Shop — compras em grupo",
+    "status": "B",
+    "pilar": "estrategia",
+    "grupo": "Estratégia, opinião e referências"
+   }
+  },
+  {
+   "col": "ideias",
+   "id": "B078",
+   "data": {
+    "titulo": "Unilever — creator por CEP",
+    "status": "B",
+    "pilar": "estrategia",
+    "grupo": "Estratégia, opinião e referências"
+   }
+  },
+  {
+   "col": "ideias",
+   "id": "B079",
+   "data": {
+    "titulo": "SMED / João a Dib — consumidores como creators",
+    "status": "B",
+    "pilar": "estrategia",
+    "grupo": "Estratégia, opinião e referências"
+   }
+  },
+  {
+   "col": "ideias",
+   "id": "B080",
+   "data": {
+    "titulo": "Celebridades versus pessoas comuns — objetivos diferentes",
+    "status": "B",
+    "pilar": "estrategia",
+    "grupo": "Estratégia, opinião e referências"
+   }
+  },
+  {
+   "col": "ideias",
+   "id": "B081",
+   "data": {
+    "titulo": "Humanização como contraponto à IA",
+    "status": "B",
+    "pilar": "estrategia",
+    "grupo": "Estratégia, opinião e referências"
+   }
+  },
+  {
+   "col": "ideias",
+   "id": "B082",
+   "data": {
+    "titulo": "Por que sou contrária a vídeos de IA no TikTok Shop",
+    "status": "B",
+    "pilar": "estrategia",
+    "grupo": "Estratégia, opinião e referências"
+   }
+  },
+  {
+   "col": "ideias",
+   "id": "B083",
+   "data": {
+    "titulo": "React ao ciclo de lives — minha metodologia",
+    "status": "B",
+    "pilar": "estrategia",
+    "grupo": "Estratégia, opinião e referências"
+   }
+  },
+  {
+   "col": "ideias",
+   "id": "B084",
+   "data": {
+    "titulo": "Minidramas — narrativas seriadas em vez de anúncios isolados",
+    "status": "B",
+    "pilar": "estrategia",
+    "grupo": "Estratégia, opinião e referências"
+   }
+  },
+  {
+   "col": "ideias",
+   "id": "B085",
+   "data": {
+    "titulo": "Comfort — teorias perfumadas e narrativa",
+    "status": "B",
+    "pilar": "estrategia",
+    "grupo": "Estratégia, opinião e referências"
+   }
+  },
+  {
+   "col": "ideias",
+   "id": "B086",
+   "data": {
+    "titulo": "Crocs — produto como símbolo da história",
+    "status": "B",
+    "pilar": "estrategia",
+    "grupo": "Estratégia, opinião e referências"
+   }
+  },
+  {
+   "col": "ideias",
+   "id": "B087",
+   "data": {
+    "titulo": "Crescimento do TikTok Shop e três dicas para marcas",
+    "status": "B",
+    "pilar": "estrategia",
+    "grupo": "Estratégia, opinião e referências"
+   }
+  },
+  {
+   "col": "ideias",
+   "id": "B088",
+   "data": {
+    "titulo": "CNN Money — obsessão pelo cliente na era da IA",
+    "status": "B",
+    "pilar": "estrategia",
+    "grupo": "Estratégia, opinião e referências"
+   }
+  },
+  {
+   "col": "ideias",
+   "id": "B089",
+   "data": {
+    "titulo": "Chantal Goldco — pessoas se conectam com pessoas",
+    "status": "B",
+    "pilar": "estrategia",
+    "grupo": "Estratégia, opinião e referências"
+   }
+  },
+  {
+   "col": "ideias",
+   "id": "B090",
+   "data": {
+    "titulo": "Chilli Beans — espaço de live shop na loja",
+    "status": "B",
+    "pilar": "estrategia",
+    "grupo": "Estratégia, opinião e referências"
+   }
+  },
+  {
+   "col": "ideias",
+   "id": "B091",
+   "data": {
+    "titulo": "Coisas que não faço mesmo que a marca peça",
+    "status": "B",
+    "pilar": "estrategia",
+    "grupo": "Estratégia, opinião e referências"
+   }
+  },
+  {
+   "col": "ideias",
+   "id": "B092",
+   "data": {
+    "titulo": "Quanto mais a IA evolui, mais caro pode custar ser humano",
+    "status": "B",
+    "pilar": "estrategia",
+    "grupo": "Estratégia, opinião e referências"
+   }
+  },
+  {
+   "col": "ideias",
+   "id": "B093",
+   "data": {
+    "titulo": "Aura Beauty — afiliados, lives, creators e gamificação; integrar Jade Picon",
+    "status": "J",
+    "pilar": "estrategia",
+    "grupo": "Playbooks de marcas"
+   }
+  },
+  {
+   "col": "ideias",
+   "id": "B094",
+   "data": {
+    "titulo": "Saint Germain — playbook",
+    "status": "B",
+    "pilar": "estrategia",
+    "grupo": "Playbooks de marcas"
+   }
+  },
+  {
+   "col": "ideias",
+   "id": "B095",
+   "data": {
+    "titulo": "Bold — playbook",
+    "status": "B",
+    "pilar": "estrategia",
+    "grupo": "Playbooks de marcas"
+   }
+  },
+  {
+   "col": "ideias",
+   "id": "B096",
+   "data": {
+    "titulo": "Milky Moo — playbook",
+    "status": "B",
+    "pilar": "estrategia",
+    "grupo": "Playbooks de marcas"
+   }
+  },
+  {
+   "col": "ideias",
+   "id": "B097",
+   "data": {
+    "titulo": "Cafeína Army — playbook",
+    "status": "B",
+    "pilar": "estrategia",
+    "grupo": "Playbooks de marcas"
+   }
+  },
+  {
+   "col": "ideias",
+   "id": "B098",
+   "data": {
+    "titulo": "SuperCoffee — consistência da promessa",
+    "status": "B",
+    "pilar": "estrategia",
+    "grupo": "Playbooks de marcas"
+   }
+  },
+  {
+   "col": "ideias",
+   "id": "B099",
+   "data": {
+    "titulo": "Insider — canais de atenção e podcasts",
+    "status": "B",
+    "pilar": "estrategia",
+    "grupo": "Playbooks de marcas"
+   }
+  },
+  {
+   "col": "ideias",
+   "id": "B100",
+   "data": {
+    "titulo": "Nude Project — comunidade, UGC e TikTok Shop",
+    "status": "B",
+    "pilar": "estrategia",
+    "grupo": "Playbooks de marcas"
+   }
+  },
+  {
+   "col": "ideias",
+   "id": "B101",
+   "data": {
+    "titulo": "Creamy — playbook",
+    "status": "B",
+    "pilar": "estrategia",
+    "grupo": "Playbooks de marcas"
+   }
+  },
+  {
+   "col": "ideias",
+   "id": "B102",
+   "data": {
+    "titulo": "Principia — playbook",
+    "status": "B",
+    "pilar": "estrategia",
+    "grupo": "Playbooks de marcas"
+   }
+  },
+  {
+   "col": "planos",
+   "id": "2026-12",
+   "data": {
+    "titulo": "Dezembro 2026",
+    "status": "aprovado",
+    "aprovadoEm": "2026-12-08",
+    "resumo": "Vitrine estratégica para marcas, intercalando os quatro pilares no feed (40/30/15/15).\nTodos os reels passam antes como Reel de teste; fixados, série TikTok Shop para marcas e carrosséis entram direto no feed.\nOrdem: publicar o estoque editado, editar os 5 gravados, produzir os fixados, captar o Natal nas datas reais e completar os pilares com inéditos.",
+    "metas": {
+     "feedDia": 1,
+     "testesDia": 3,
+     "gravacaoHorasSemana": "4 a 5"
+    },
+    "notas": [
+     "Raio-X dos creators: roteiro (Registro 10) não veio nos PDFs.",
+     "Creator Army: confirmar pilar (Estratégia ou Método UTI).",
+     "Receita EP. 03 e noite de cookies ficaram no banco (reavaliar).",
+     "Caixas congeladas e Aura Beauty foram para janeiro."
+    ]
+   }
+  }
+ ]
+}

@@ -119,3 +119,36 @@ grant execute on function public.mc_merge(text, text, jsonb) to authenticated, s
 do $$ begin
   alter publication supabase_realtime add table public.mc_docs;
 exception when others then null; end $$;
+
+-- ============ Instagram (marca pessoal) — separado do Meu Criativo/TikTok Shop ============
+-- Mesmo formato do mc_docs: col = coleção, id = código.
+-- Coleções: conteudos (IG001…), ideias (banco de pautas, B001…), planos (AAAA-MM), pedidos, config.
+-- O planejamento e os roteiros são feitos na conversa (skills de Planejamento e Roteirização Instagram);
+-- o app mostra o plano aprovado como pendências de gravação, edição e postagem.
+create table if not exists public.ig_docs (
+  user_id uuid not null references auth.users on delete cascade,
+  col text not null,
+  id text not null,
+  data jsonb not null default '{}'::jsonb,
+  updated_at timestamptz not null default now(),
+  primary key (user_id, col, id)
+);
+alter table public.ig_docs enable row level security;
+drop policy if exists "ig_docs: só a dona" on public.ig_docs;
+create policy "ig_docs: só a dona" on public.ig_docs
+  for all using (auth.uid() = user_id) with check (auth.uid() = user_id);
+
+create or replace function public.ig_merge(p_col text, p_id text, p_patch jsonb) returns jsonb
+language sql security definer set search_path = public as $$
+  insert into public.ig_docs (user_id, col, id, data)
+  values (public.mc_owner(), p_col, p_id, p_patch)
+  on conflict (user_id, col, id) do update
+    set data = public.ig_docs.data || excluded.data, updated_at = now()
+  returning data;
+$$;
+revoke all on function public.ig_merge(text, text, jsonb) from public, anon;
+grant execute on function public.ig_merge(text, text, jsonb) to authenticated, service_role;
+
+do $$ begin
+  alter publication supabase_realtime add table public.ig_docs;
+exception when others then null; end $$;
