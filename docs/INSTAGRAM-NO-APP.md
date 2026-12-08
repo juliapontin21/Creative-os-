@@ -15,10 +15,10 @@ Quando a Júlia **aprova o plano do mês**, a skill grava os conteúdos no app, 
 |---|---|
 | **Hoje** | O que postar (feed, Reels de teste, stories, live), o que gravar no dia (por cenário), edições para revisar, testes para avaliar, atrasados e o medidor do feed do mês |
 | **Produção** | Gravar (por dia e cenário, com filtro Externos / Internos / cada cenário, materiais e botão Subir para o Drive) · Editar (mandar para a fila do Claude, revisar, aprovar) · Postar (prontos e testes para avaliar) |
-| **Calendário** | Mês com bolinhas por pilar, 🎥 nos dias de gravação, lista do dia e medidor do feed |
+| **Calendário** | Mês com a capa de cada dia (ou bolinhas por pilar, se ainda não tem capa) e 🎥 nos dias de gravação. Tocar no dia abre a página do dia: cada post com status, capa e o editado tocando ali. A visão **Como o feed fica** mostra a grade do perfil com as capas (fixados primeiro). Medidor do feed |
 | **Mais** | Plano do mês, banco de ideias (só leitura), compromissos, ajustes, trocar para o TikTok Shop |
 
-Cada conteúdo abre uma página com as etapas, gravação e publicação (data da gravação, cenário interno ou externo, formato de gravação, data e horário da publicação e onde entra, tudo editável), o roteiro (falas, gancho, slides, stories e blocos de direção criativa), os materiais (checklist), headline, capa, CTA e legenda (com botão copiar), os arquivos e o botão **Pedir ajuste ao Claude**.
+Cada conteúdo abre uma página com as etapas, a capa e o editado (play), gravação e publicação (data da gravação, cenário interno ou externo, formato de gravação, data e horário da publicação e onde entra, tudo editável), o roteiro (falas, gancho, slides, stories e blocos de direção criativa), os materiais (checklist), headline, capa, CTA e legenda (com botão copiar), os arquivos e o botão **Pedir ajuste ao Claude**.
 
 ## Configuração (uma vez)
 
@@ -46,7 +46,9 @@ Tabela `ig_docs` (`col`, `id`, `data` jsonb), no mesmo padrão do `mc_docs`:
 | `feed` | Depois de postado como teste: `sim` (vai pro feed) ou `nao` (fica só no teste) |
 | `roteiro` | `{tipo, versao, duracao, objetivo, gancho, texto, slides:[{etapa,titulo,texto}], telas:[{tipo,texto}], blocos:[{titulo,texto}], materiais:[{txt,ok}], headline, capa, cta, legenda}` |
 | `alertas` | Lista de avisos ("a confirmar", "verificar dados") que aparecem em destaque |
-| `arquivos` / `editado` | `[{nome, driveId, link, data}]`: brutos (o app sobe para `Creative OS / Instagram / IG008 … / Brutos`) e a versão final |
+| `arquivos` / `editado` | `[{nome, driveId, link, data, tipo}]`: brutos (o app sobe para `Creative OS / Instagram / IG008 … / Brutos`) e a versão final (pasta `Editado`). `tipo` é o mime (`video/mp4`, `image/jpeg`): vídeo toca no app, imagens viram carrossel. Subir o editado pelo app marca a edição como pronta |
+| `capa` | `{nome, driveId, link, data, tipo}`: a capa (pasta `Capa`) |
+| `thumb` / `thumbDe` | miniatura JPEG de 360 px em data URL, feita pelo app a partir da capa (`thumbDe: capa`) ou de um quadro do vídeo editado (`video`). É o que aparece no calendário e na grade do feed, sem baixar nada do Drive. Quem grava o editado por fora (skill de edição) pode deixar sem: o app gera ao tocar o vídeo pela primeira vez |
 | `arquivado` | `true` tira das filas (e a pauta volta ao banco) |
 
 **`roteiro.tipo`**: `integral`, `topicos`, `captacao`, `voiceover`, `edicao`, `slides` (carrossel e estático) e `stories`. No `texto` e nos `blocos`, uma linha que começa com `## ` vira título e uma que começa com `- ` vira item de lista.
