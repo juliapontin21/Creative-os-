@@ -2987,6 +2987,7 @@ async function igLoad(){
     all.push(...arr(data));if(arr(data).length<1000)break;
   }
   IG_COLS.forEach(c=>IG.S[c]=[]);all.forEach(igApply);IG.on=!IG.missing;IG.loaded=true;
+  setTimeout(()=>igDriveSync().catch(e=>console.warn('drive sync',e)),1500);
   if(IG.on){try{SB.channel('ig_docs_live').on('postgres_changes',{event:'*',schema:'public',table:'ig_docs'},p=>{
     if(p.eventType==='DELETE'){const o=p.old||{};if(IG.S[o.col])IG.S[o.col]=IG.S[o.col].filter(x=>x.id!==o.id)}else igApply(p.new);
     mcSoftRender()}).subscribe()}catch(e){console.warn('realtime',e)}}
@@ -3114,7 +3115,8 @@ function vIgProd(){
 /* ---------- CALENDÁRIO ---------- */
 function vIgCal(){
   const C=UI.ig.cal,base=C.base||TODAY,sel=C.sel||TODAY,vis=C.vis||'mes';
-  let o=igTop('Calendário','Postagens e gravações');const off=igOff();if(off)return o+off;
+  let o=igTop('Calendário','Postagens e gravações',`<button class="icon-btn" data-act="ig-sync" aria-label="Atualizar do Drive" title="Atualizar do Drive">↻</button>`);const off=igOff();if(off)return o+off;
+  setTimeout(()=>igDriveSync().catch(()=>{}),0);
   const [y,mo]=base.split('-').map(Number),first=new Date(y,mo-1,1),start=addDays(iso(first),-((first.getDay()+6)%7)),last=new Date(y,mo,0),end=addDays(iso(last),(7-((last.getDay()+6)%7)-1));
   const A=igAtivos(),mk=base.slice(0,7);
   o+=`<div class="tabs">${[['mes','Calendário'],['feed','Como o feed fica']].map(([k,l])=>`<button class="${vis===k?'on':''}" data-act="ig-cal-vis" data-v="${k}">${l}</button>`).join('')}</div>`;
@@ -3220,8 +3222,10 @@ function pIg(c){
   if(M.length)o+=`<div class="sec"><div class="sec-h"><h2>Materiais</h2><span class="small muted">${M.filter(x=>x.ok).length}/${M.length}</span></div><div class="card" style="gap:6px">${M.map((m,i)=>`<label class="row ig-chk"><input type="checkbox" ${m.ok?'checked':''} data-igmat="${i}" data-id="${c.id}"><span class="${m.ok?'muted':''}">${h(m.txt||m)}</span></label>`).join('')}</div></div>`;
   const pubF=[['Headline',R.headline],['Capa',R.capa],['CTA',R.cta],['Legenda',R.legenda]].filter(x=>x[1]);
   if(pubF.length)o+=`<div class="sec"><h2>Publicação</h2><div class="list">${pubF.map(([l,v])=>`<div class="card" style="gap:4px"><div class="row between"><span class="eyebrow">${l}</span><button class="btn sm ghost" data-act="ig-copy" data-t="${h(v)}">Copiar</button></div><div class="ig-txt small">${igTxt(v)}</div></div>`).join('')}</div></div>`;
-  const ARQ=[...arr(c.arquivos).map(a=>['Material',a]),...arr(c.editado).map(a=>['Editado',a]),...(c.capa&&c.capa.driveId?[['Capa',c.capa]]:[])];
-  o+=`<div class="sec"><div class="sec-h"><h2>Arquivos</h2><span class="row" style="gap:6px;flex-wrap:wrap;justify-content:flex-end">${igSt(c,'gravacao')!=='nao'?`<button class="btn sm" data-act="ig-up" data-k="bruto" data-id="${c.id}">⬆ Brutos</button>`:''}<button class="btn sm" data-act="ig-up" data-k="editado" data-id="${c.id}">⬆ Editado</button><button class="btn sm" data-act="ig-up" data-k="capa" data-id="${c.id}">⬆ Capa</button></span></div>${ARQ.length?`<div class="list">${ARQ.map(([l,a])=>`<a class="card tap" href="${h(a.link||'#')}" target="_blank" rel="noopener" style="gap:2px;text-decoration:none;color:inherit"><span class="eyebrow">${l}</span><span class="small">${h(a.nome||a.link||'arquivo')}</span></a>`).join('')}</div>`:'<div class="small muted">Nenhum arquivo ainda. Tudo vai para Creative OS / Instagram no Drive (pastas Brutos, Editado e Capa).</div>'}</div>`;
+  const th=igThumb(c);
+  o+=`<div class="sec"><h2>Capa</h2><div class="card row" style="gap:12px;align-items:center;flex-direction:row">${th?`<img src="${th}" alt="Capa" style="width:84px;aspect-ratio:3/4;object-fit:cover;border-radius:10px;flex:none">`:`<div style="width:84px;aspect-ratio:3/4;border-radius:10px;background:var(--sunk);display:grid;place-items:center;flex:none" class="small muted">sem capa</div>`}<div class="grow" style="display:flex;flex-direction:column;gap:6px"><span class="small muted">${c.capa&&c.capa.driveId?'Na pasta Capa do Drive. Aparece no calendário e na grade do feed.':th?'Capa tirada do vídeo aprovado. Suba a sua para trocar.':'Vai para a pasta Capa deste conteúdo no Drive e aparece no calendário e no feed.'}</span><button class="btn sm ${c.capa&&c.capa.driveId?'':'pri'}" style="align-self:flex-start" data-act="ig-up" data-k="capa" data-id="${c.id}">⬆ ${c.capa&&c.capa.driveId?'Trocar capa':'Subir capa'}</button></div></div></div>`;
+  const PS=[['bruto','Brutos',c.arquivos,'O que você gravou'],['insercao','Inserções',c.insercoes,'Prints, imagens e telas que entram no vídeo'],['broll','B-rolls',c.brolls,'Imagens de apoio'],['editado','Aprovado',c.editado,'A versão final, depois que você aprova a edição']];
+  o+=`<div class="sec"><div class="sec-h"><h2>Pasta no Drive</h2>${c.drive&&c.drive.link?`<a class="btn sm ghost" href="${h(c.drive.link)}" target="_blank" rel="noopener">Abrir pasta ↗</a>`:''}</div><div class="list">${PS.map(([k,l,A,d])=>{A=arr(A);return`<div class="card" style="gap:4px"><div class="row between"><b>${l}${A.length?` · ${A.length}`:''}</b><button class="btn sm" data-act="ig-up" data-k="${k}" data-id="${c.id}">⬆ Subir</button></div><span class="small muted">${d}</span>${A.map(a=>`<a class="small" href="${h(a.link||'#')}" target="_blank" rel="noopener" style="color:var(--accent);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${h(a.nome||'arquivo')} ↗</a>`).join('')}</div>`}).join('')}</div><div class="small muted">${c.drive?'O que você ou o Claude colocar direto nessas pastas do Drive aparece aqui sozinho.':'A pasta é criada no Drive no primeiro envio: Creative OS / Instagram / '+h(c.id)+' …, com Brutos, Inserções, B-rolls, Capa e Aprovado.'}</div></div>`;
   if(igSt(c,'publicacao')==='publicado')o+=`<div class="sec"><div class="card" style="gap:8px"><b>Postado${pub.em?' em '+fmtShort(pub.em.slice(0,10)):''}</b><label class="f">Link do post<input type="url" value="${h(pub.link||'')}" placeholder="https://www.instagram.com/…" data-igf="publicacao.link" data-id="${c.id}"></label><button class="btn sm ghost" data-act="ig-despostar" data-id="${c.id}" style="align-self:flex-start">Desfazer “postei”</button></div></div>`;
   o+=`<div class="sec"><button class="btn wide" data-act="ig-ajuste" data-id="${c.id}" data-k="roteiro">Pedir ajuste ao Claude</button>${c.obs?`<div class="small muted">${h(c.obs)}</div>`:''}</div>`;
   return o;
@@ -3264,7 +3268,42 @@ function pIgDia(d){
 }
 
 /* ---------- envio para o Drive ---------- */
-const IG_UPK={bruto:['Brutos','image/*,video/*,audio/*',true],editado:['Editado','video/*,image/*',true],capa:['Capa','image/*',false]};
+/* pasta de cada conteúdo no Drive: Creative OS / Instagram / IG036 Título / {Brutos, Inserções, B-rolls, Capa, Aprovado}.
+   Os ids ficam em c.drive; a skill de edição lê e grava nessas pastas, e o app espelha o que estiver lá. */
+const IG_SUB={brutos:'Brutos',insercoes:'Inserções',brolls:'B-rolls',capa:'Capa',aprovado:'Aprovado'};
+const IG_UPK={bruto:['brutos','image/*,video/*,audio/*',true,'arquivos','Brutos'],insercao:['insercoes','image/*,video/*,audio/*',true,'insercoes','Inserções'],broll:['brolls','video/*,image/*',true,'brolls','B-rolls'],editado:['aprovado','video/*,image/*',true,'editado','Aprovado'],capa:['capa','image/*',false,'capa','Capa']};
+async function igPasta(c){
+  const D=c.drive||{};if(D.pasta&&D.sub&&Object.keys(IG_SUB).every(k=>D.sub[k]))return D;
+  const base=['Creative OS','Instagram',`${c.id} ${c.titulo||''}`.trim()],pasta=D.pasta||await driveFolder(base),sub={...(D.sub||{})};
+  for(const [k,n] of Object.entries(IG_SUB))if(!sub[k])sub[k]=await driveFolder([...base,n]);
+  const nd={pasta,link:'https://drive.google.com/drive/folders/'+pasta,sub};await igSave('conteudos',c.id,{drive:nd});return nd;
+}
+/* espelha as pastas do Drive no app (o que a skill de edição ou ela mesma colocou direto no Drive) */
+async function igDriveSync(force){
+  if(MODE!=='web'||!IG.on||IG._sync)return;if(!force&&IG.syncAt&&Date.now()-IG.syncAt<120e3)return;
+  IG._sync=true;IG.syncAt=Date.now();let n=0;
+  try{
+    const L=igAtivos().filter(c=>c.drive&&c.drive.sub);
+    const one=async c=>{
+      const sub=c.drive.sub,inv={};Object.entries(sub).forEach(([k,id])=>inv[id]=k);
+      const q=`(${Object.values(sub).map(id=>`'${id}' in parents`).join(' or ')}) and trashed=false and mimeType!='application/vnd.google-apps.folder'`;
+      const j=await gdrive(`files?q=${encodeURIComponent(q)}&pageSize=1000&orderBy=createdTime&fields=${encodeURIComponent('files(id,name,mimeType,parents,webViewLink,createdTime)')}`);
+      const G={brutos:[],insercoes:[],brolls:[],capa:[],aprovado:[]};
+      arr(j.files).forEach(f=>{const k=inv[arr(f.parents).find(p=>inv[p])];if(k)G[k].push({nome:f.name,driveId:f.id,link:f.webViewLink||`https://drive.google.com/file/d/${f.id}/view`,data:(f.createdTime||'').slice(0,10),tipo:f.mimeType||''})});
+      const ids=a=>arr(a).map(x=>x.driveId).join(','),pt={};
+      if(ids(G.brutos)!==ids(c.arquivos))pt.arquivos=G.brutos;
+      if(ids(G.insercoes)!==ids(c.insercoes))pt.insercoes=G.insercoes;
+      if(ids(G.brolls)!==ids(c.brolls))pt.brolls=G.brolls;
+      if(ids(G.aprovado)!==ids(c.editado)){pt.editado=G.aprovado;if(G.aprovado.length){const st={...(c.status||{})};if(st.edicao!=='nao')st.edicao='editado';if(st.gravacao&&st.gravacao!=='nao')st.gravacao='gravado';if(st.roteiro==='pendente')st.roteiro='aprovado';pt.status=st}}
+      const cp=G.capa[G.capa.length-1];
+      if(cp&&(!c.capa||c.capa.driveId!==cp.driveId)){pt.capa=cp;try{const u=await igMediaURL(cp),b=await(await fetch(u)).blob();pt.thumb=await igThumbImg(new File([b],cp.nome,{type:b.type||'image/jpeg'}));pt.thumbDe='capa'}catch(_){}}
+      if(!cp&&c.capa&&c.capa.driveId){pt.capa=null;if(c.thumbDe==='capa'){pt.thumb='';pt.thumbDe=''}}
+      if(Object.keys(pt).length&&await igSave('conteudos',c.id,pt))n++;
+    };
+    for(let i=0;i<L.length;i+=4)await Promise.all(L.slice(i,i+4).map(c=>one(c).catch(e=>console.warn('drive',c.id,e.message))));
+  }finally{IG._sync=false}
+  if(n){mcSoftRender();if(force)toast(n+' conteúdo(s) atualizado(s) do Drive')}else if(force)toast('Tudo em dia com o Drive');
+}
 function igUpPick(id,kind='bruto'){
   if(MODE!=='web')return toast('O envio para o Drive funciona no app web.');
   const K=IG_UPK[kind]||IG_UPK.bruto,inp=document.createElement('input');inp.type='file';inp.multiple=K[2];inp.accept=K[1];
@@ -3273,28 +3312,30 @@ function igUpPick(id,kind='bruto'){
 async function igUpload(id,files,kind='bruto'){
   const K=IG_UPK[kind]||IG_UPK.bruto;let thumb='';
   const c=igById(id)||{id};
-  sheet(kind==='bruto'?'Enviando para o Drive':'Enviando '+(kind==='capa'?'a capa':'o editado'),`<div class="small muted">${h(id)} · ${h(c.titulo||'')}</div><div id="up-box" class="list"></div><div class="notice info">Não feche o app até aparecer "Concluído".</div>`);
+  sheet('Enviando para '+K[4],`<div class="small muted">${h(id)} · ${h(c.titulo||'')}</div><div id="up-box" class="list"></div><div class="notice info">Não feche o app até aparecer "Concluído".</div>`);
   const box=()=>document.getElementById('up-box');const got=[];
   for(const file of files){
     const row=document.createElement('div');row.className='card';row.innerHTML=`<b class="small">${h(file.name)}</b><div class="bar acc"><i style="width:0%"></i></div><span class="small muted">Preparando pastas…</span>`;box()?.appendChild(row);
     const bar=row.querySelector('i'),lab=row.querySelector('span');
     try{
-      const parent=await driveFolder(['Creative OS','Instagram',`${id} ${c.titulo||''}`.trim(),K[0]]);
+      const parent=(await igPasta(igById(id)||c)).sub[K[0]];
       if(!thumb&&(kind==='capa'||(kind==='editado'&&(!igThumb(c)||c.thumbDe==='video'))))thumb=await(/^video\//.test(file.type)?igThumbVid(file):igThumbImg(file)).catch(()=>'');
       const f2=new File([file],`Instagram ${id} - ${file.name}`,{type:file.type||'application/octet-stream'});
       const up=await driveUpload(f2,parent,p=>{bar.style.width=Math.round(p*100)+'%';lab.textContent='Enviando… '+Math.round(p*100)+'%'});
-      got.push({nome:f2.name,driveId:up.id,link:up.webViewLink||`https://drive.google.com/file/d/${up.id}/view`,data:TODAY,tipo:file.type||''});if(kind!=='bruto')IG_MEDIA.set(up.id,URL.createObjectURL(file));
-      row.innerHTML=`<b class="small">✓ ${h(file.name)}</b><div class="small" style="color:var(--ok)">Concluído no Drive.${kind==='bruto'?' Pode apagar do celular.':''}</div>`;
+      got.push({nome:f2.name,driveId:up.id,link:up.webViewLink||`https://drive.google.com/file/d/${up.id}/view`,data:TODAY,tipo:file.type||''});if(kind==='editado'||kind==='capa')IG_MEDIA.set(up.id,URL.createObjectURL(file));
+      row.innerHTML=`<b class="small">✓ ${h(file.name)}</b><div class="small" style="color:var(--ok)">Concluído no Drive, na pasta ${K[4]}.${kind!=='editado'&&kind!=='capa'?' Pode apagar do celular.':''}</div>`;
     }catch(e){row.innerHTML=`<b class="small">${h(file.name)}</b><div class="small" style="color:var(--bad)">Não enviado: ${h(e.message)}</div><div class="small muted">O arquivo continua no celular. Não apague.</div>`}
   }
-  if(got.length&&kind!=='bruto'){
-    const pt=kind==='capa'?{capa:got[got.length-1]}:{editado:[...arr(c.editado),...got]};
+  const c2=igById(id)||c;
+  if(got.length&&(kind==='insercao'||kind==='broll')){await igSave('conteudos',id,{[K[3]]:[...arr(c2[K[3]]),...got]});toast(got.length+' arquivo(s) em '+K[4]);box()?.insertAdjacentHTML('afterend','<button class="btn pri" data-act="close-form">Fechar</button>')}
+  if(got.length&&(kind==='editado'||kind==='capa')){
+    const pt=kind==='capa'?{capa:got[got.length-1]}:{editado:[...arr(c2.editado),...got]};
     if(thumb){pt.thumb=thumb;pt.thumbDe=kind==='capa'?'capa':'video'}
     if(kind==='editado'){const st={...(c.status||{})};if(st.edicao!=='nao')st.edicao='editado';if(st.gravacao&&st.gravacao!=='nao')st.gravacao='gravado';if(st.roteiro==='pendente')st.roteiro='aprovado';pt.status=st}
     await igSave('conteudos',id,pt);toast(kind==='capa'?'Capa salva':'Editado salvo: a edição ficou como pronta');
     box()?.insertAdjacentHTML('afterend','<button class="btn pri" data-act="close-form">Fechar</button>');
   }
-  if(got.length&&kind==='bruto'){await igSave('conteudos',id,{arquivos:[...arr(c.arquivos),...got]});toast(got.length+' arquivo(s) no Drive');
+  if(got.length&&kind==='bruto'){await igSave('conteudos',id,{arquivos:[...arr(c2.arquivos),...got]});toast(got.length+' arquivo(s) no Drive');
     box()?.insertAdjacentHTML('afterend',igProx(igById(id)||{})==='gravar'?`<button class="btn pri" data-act="ig-gravado" data-id="${id}">✓ Terminei de gravar este</button><button class="btn ghost" data-act="close-form">Ainda falta gravar</button>`:'<button class="btn pri" data-act="close-form">Fechar</button>')}
   render();if(UI.detail)renderDetail();
 }
@@ -3327,6 +3368,7 @@ Object.assign(ACT,{
   'ig-bf':d=>{UI.ig.banco[d.f]=d.v;render()},
   'ig-up':d=>igUpPick(d.id,d.k||'bruto'),
   'ig-play':d=>igPlay(d.id),
+  'ig-sync':()=>{toast('Olhando o Drive…');igDriveSync(true).catch(e=>toast('Drive: '+e.message))},
   'ig-slides':d=>igSlides(d.id),
   'ig-dia-pg':d=>{UI.detail={t:'igdia',d:addDays(UI.detail.d,+d.n)};UI.ig.cal.sel=UI.detail.d;renderDetail()},
   'ig-cal-vis':d=>{UI.ig.cal.vis=d.v;render()},

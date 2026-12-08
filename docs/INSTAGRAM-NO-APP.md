@@ -46,8 +46,9 @@ Tabela `ig_docs` (`col`, `id`, `data` jsonb), no mesmo padrão do `mc_docs`:
 | `feed` | Depois de postado como teste: `sim` (vai pro feed) ou `nao` (fica só no teste) |
 | `roteiro` | `{tipo, versao, duracao, objetivo, gancho, texto, slides:[{etapa,titulo,texto}], telas:[{tipo,texto}], blocos:[{titulo,texto}], materiais:[{txt,ok}], headline, capa, cta, legenda}` |
 | `alertas` | Lista de avisos ("a confirmar", "verificar dados") que aparecem em destaque |
-| `arquivos` / `editado` | `[{nome, driveId, link, data, tipo}]`: brutos (o app sobe para `Creative OS / Instagram / IG008 … / Brutos`) e a versão final (pasta `Editado`). `tipo` é o mime (`video/mp4`, `image/jpeg`): vídeo toca no app, imagens viram carrossel. Subir o editado pelo app marca a edição como pronta |
-| `capa` | `{nome, driveId, link, data, tipo}`: a capa (pasta `Capa`) |
+| `drive` | `{pasta, link, sub:{brutos, insercoes, brolls, capa, aprovado}}`: ids das pastas no Drive (ver "Pasta de cada conteúdo") |
+| `arquivos` / `insercoes` / `brolls` / `editado` | `[{nome, driveId, link, data, tipo}]`: o conteúdo das subpastas Brutos, Inserções, B-rolls e Aprovado. `tipo` é o mime (`video/mp4`, `image/jpeg`): vídeo toca no app, imagens viram carrossel. Ter arquivo em Aprovado marca a edição como pronta |
+| `capa` | `{nome, driveId, link, data, tipo}`: a capa (subpasta `Capa`; vale a mais recente) |
 | `thumb` / `thumbDe` | miniatura JPEG de 360 px em data URL, feita pelo app a partir da capa (`thumbDe: capa`) ou de um quadro do vídeo editado (`video`). É o que aparece no calendário e na grade do feed, sem baixar nada do Drive. Quem grava o editado por fora (skill de edição) pode deixar sem: o app gera ao tocar o vídeo pela primeira vez |
 | `arquivado` | `true` tira das filas (e a pauta volta ao banco) |
 
@@ -63,6 +64,22 @@ Tabela `ig_docs` (`col`, `id`, `data` jsonb), no mesmo padrão do `mc_docs`:
 | `status.publicacao` | `pendente`, `programado`, `publicado` | `pendente` |
 
 Fila de edição: a Júlia toca em **Mandar pra edição** (`edicao = fila`). A skill de edição do Instagram (nova, separada da de TikTok Shop) pega os conteúdos com `edicao = fila`, muda para `em_edicao` e, com a prévia pronta, para `em_revisao`. A Júlia aprova no app (`editado`) ou pede ajuste: nasce um pedido e o conteúdo volta para `fila`.
+
+### Pasta de cada conteúdo no Drive
+
+```
+Creative OS / Instagram / IG036 Título /
+  Brutos      ← o que ela grava (botão ⬆ Subir no card)
+  Inserções   ← prints, telas e imagens que entram no vídeo
+  B-rolls     ← imagens de apoio
+  Capa        ← a foto de capa (card Capa no app)
+  Aprovado    ← a versão final aprovada (a skill de edição sobe aqui)
+```
+
+- O app cria a pasta e as 5 subpastas no **primeiro envio** de qualquer arquivo do conteúdo e guarda os ids em `drive`.
+- O app **espelha** essas pastas: ao abrir o Instagram, ao abrir o Calendário (no máximo a cada 2 min) e no botão ↻ do Calendário. O que ela ou a skill de edição colocar direto no Drive aparece no app sozinho; o que for apagado no Drive sai do app.
+- **Skill de edição do Instagram:** lê os arquivos de `drive.sub.brutos`, `insercoes` e `brolls`, manda a prévia no chat e, depois da aprovação, sobe o vídeo final em `drive.sub.aprovado`. Não precisa gravar nada no banco: o app vê o arquivo, mostra no calendário e marca a edição como pronta. Se o conteúdo ainda não tem `drive`, a skill cria a mesma estrutura e grava `drive` com `ig_merge`.
+- Capa nova na pasta `Capa` vira a miniatura do calendário e da grade do feed.
 
 ### Outras coleções
 
@@ -82,6 +99,6 @@ Fila de edição: a Júlia toca em **Mandar pra edição** (`edicao = fila`). A 
 1. Conta do Instagram **profissional** (criador ou empresa).
 2. Um **app na Meta for Developers** com o produto "Instagram API with Instagram Login". Em modo de desenvolvimento ele funciona para a própria conta da Júlia, sem passar pela revisão da Meta.
 3. Variáveis na Vercel (`IG_APP_ID`, `IG_APP_SECRET`) e um endpoint `web/api/instagram*.js` para login, token, criação do container e publicação.
-4. O vídeo precisa estar num **link público** na hora de publicar. O app gera esse link temporário a partir do arquivo da pasta Editado.
+4. O vídeo precisa estar num **link público** na hora de publicar. O app gera esse link temporário a partir do arquivo da subpasta Aprovado.
 
 Com isso, o botão **Postei** vira **Publicar agora / Programar**, e os Reels de teste passam a sair como teste de verdade.
