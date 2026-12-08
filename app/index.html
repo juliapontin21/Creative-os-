@@ -2923,6 +2923,7 @@ function igProx(c){
 }
 const IG_PROX={gravar:c=>c.tipo==='live'?'Fazer a live':'Gravar',editar:c=>['carrossel','estatico'].includes(c.tipo)?'Arte com o Claude':'Edição com o Claude',revisar:()=>'Revisar edição',postar:()=>'Postar',avaliar:()=>'Avaliar teste'};
 const igProxL=c=>{const p=igProx(c);return p?IG_PROX[p](c):'Concluído'};
+const igRotPend=c=>!c.arquivado&&(c.status||{}).roteiro==='pendente';
 const igLateG=c=>igProx(c)==='gravar'&&igGrv(c)&&igGrv(c)<TODAY;
 const igLateP=c=>igSt(c,'publicacao')!=='publicado'&&!c.arquivado&&igPub(c)&&igPub(c)<TODAY;
 const igSort=(a,b)=>(igPub(a)||'9').localeCompare(igPub(b)||'9')||String((a.publicacao||{}).hora||'').localeCompare(String((b.publicacao||{}).hora||''))||numSort(a,b);
@@ -2990,7 +2991,7 @@ const igDot=p=>`<i class="ig-dot" style="background:${(IG_PIL[p]||[])[2]||'var(-
 function igRow(c,opt={}){
   const t=IG_TIPOS[c.tipo]||['Conteúdo','•'],p=igProx(c),late=igLateP(c)||igLateG(c);
   const meta=[t[0],c.formato,opt.data==='grv'?(igGrv(c)?'gravar '+fmtShort(igGrv(c)):''):(igPub(c)?fmtShort(igPub(c))+((c.publicacao||{}).hora?' '+c.publicacao.hora:''):'sem data')].filter(Boolean).join(' · ');
-  return`<div class="ig-row ${late?'late':''}"><button class="ig-main" data-act="ig-open" data-id="${c.id}">${igDot(c.pilar)}<span class="grow"><b>${h(c.titulo||c.id)}</b><span class="small muted">${t[1]} ${h(meta)}${c.fixado?' · 📌 fixado':''}</span></span><span class="chip ${p==='revisar'||p==='avaliar'?'warn':p?'':'ok'}">${h(opt.label||igProxL(c))}</span></button>${opt.acts?`<div class="ig-acts">${opt.acts}</div>`:''}</div>`;
+  return`<div class="ig-row ${late?'late':''}"><button class="ig-main" data-act="ig-open" data-id="${c.id}">${igDot(c.pilar)}<span class="grow"><b>${h(c.titulo||c.id)}</b><span class="small muted">${t[1]} ${h(meta)}${c.fixado?' · 📌 fixado':''}${igRotPend(c)?' · <span style="color:var(--warn)">✎ roteiro pendente</span>':''}</span></span><span class="chip ${p==='revisar'||p==='avaliar'?'warn':p?'':'ok'}">${h(opt.label||igProxL(c))}</span></button>${opt.acts?`<div class="ig-acts">${opt.acts}</div>`:''}</div>`;
 }
 function igActs(c){
   const p=igProx(c),id=c.id;
@@ -3022,6 +3023,8 @@ function vIgHoje(){
   const atrasG=hoje?A.filter(igLateG):[],atrasP=hoje?A.filter(c=>igLateP(c)&&!postar.includes(c)):[];
   const feitos=A.filter(c=>igPub(c)===dia&&igSt(c,'publicacao')==='publicado');
   if(hoje&&(atrasG.length||atrasP.length))o+=`<div class="notice" style="margin-top:4px"><span class="grow"><b>Atrasados:</b> ${[atrasP.length?`${atrasP.length} postage${atrasP.length>1?'ns':'m'}`:'',atrasG.length?`${atrasG.length} gravaç${atrasG.length>1?'ões':'ão'}`:''].filter(Boolean).join(' e ')}. Remarque ou faça hoje.</span></div>`;
+  const RP=hoje?A.filter(igRotPend).sort((a,b)=>(igGrv(a)||igPub(a)||'9').localeCompare(igGrv(b)||igPub(b)||'9')):[];
+  if(RP.length){const nx=RP[0],d=igGrv(nx)||igPub(nx),pd='roteiriza os pendentes do Instagram';o+=`<div class="notice" style="margin-top:4px"><span class="grow"><b>${RP.length} roteiro${RP.length>1?'s':''} pendente${RP.length>1?'s':''}</b>${d?` · o primeiro é para ${fmtShort(d)}`:''}. Peça na conversa com o Claude: “${pd}”.</span><button class="btn sm ghost" data-act="ig-copy" data-t="${pd}">Copiar</button></div>`}
   const sec=(t,L,opt={})=>L.length?`<div class="sec"><div class="sec-h"><h2>${t}</h2><span class="small muted">${opt.sub||L.length}</span></div><div class="list">${L.map(c=>igRow(c,{acts:igActs(c),...opt})).join('')}</div></div>`:'';
   if(postar.length){const G={};postar.forEach(c=>(G[igDestino(c)]=G[igDestino(c)]||[]).push(c));
     o+=`<div class="sec"><div class="sec-h"><h2>Postar</h2><span class="small muted">${postar.length}${feitos.length?` · ${feitos.length} já postado${feitos.length>1?'s':''}`:''}</span></div>${['feed','teste','stories','live'].filter(k=>G[k]).map(k=>`<div class="eyebrow" style="margin-top:4px">${IG_DEST[k]}</div><div class="list">${G[k].map(c=>igRow(c,{acts:igActs(c)})).join('')}</div>`).join('')}</div>`}
@@ -3121,7 +3124,7 @@ function vIgBanco(){
 function igTxt(s){return String(s||'').split('\n').map(l=>{const t=l.trimEnd();if(/^##\s/.test(t))return`<h4>${h(t.slice(3))}</h4>`;if(/^[-•]\s/.test(t))return`<div class="ig-li">• ${h(t.slice(2))}</div>`;return t?`<p>${h(t)}</p>`:''}).join('')}
 function igEtapas(c){
   const E=[];const g=igSt(c,'gravacao'),e=igSt(c,'edicao'),p=igSt(c,'publicacao');
-  E.push(['Roteiro',true]);
+  E.push(['Roteiro',!igRotPend(c)]);
   if(g!=='nao')E.push([c.tipo==='live'?'Live':'Gravar',g==='gravado']);
   if(e!=='nao')E.push([['carrossel','estatico'].includes(c.tipo)?'Arte':'Edição',e==='editado']);
   if(c.tipo!=='live')E.push(['Postar',p==='publicado']);
@@ -3145,7 +3148,8 @@ function pIg(c){
   /* roteiro */
   const tem=R.gancho||R.texto||arr(R.blocos).length||arr(R.slides).length||arr(R.telas).length;
   o+=`<div class="sec"><div class="sec-h"><h2>${h(IG_RT[R.tipo]||'Roteiro')}</h2>${R.duracao?`<span class="small muted">${h(R.duracao)}</span>`:''}</div>`;
-  if(!tem)o+=`<div class="empty">Sem roteiro no app. ${c.tipo==='reel'?'Este conteúdo é captado livremente ou o roteiro está sendo feito na conversa.':''}</div>`;
+  if(igRotPend(c))o+=`<div class="notice"><span class="grow"><b>Roteiro pendente.</b> Peça na conversa com o Claude: “roteiriza o ${h(c.id)}”. Quando você aprovar, ele aparece aqui.</span><button class="btn sm ghost" data-act="ig-copy" data-t="roteiriza o ${h(c.id)}">Copiar</button></div>`;
+  else if(!tem)o+=`<div class="empty">Sem roteiro no app. ${c.tipo==='reel'?'Este conteúdo é captado livremente ou o roteiro está sendo feito na conversa.':''}</div>`;
   if(R.objetivo)o+=`<div class="small muted"><b>Objetivo:</b> ${h(R.objetivo)}</div>`;
   if(R.gancho)o+=`<div class="card ig-gancho"><div class="eyebrow">Gancho</div><div>${h(R.gancho)}</div></div>`;
   if(R.texto)o+=`<div class="card ig-txt">${igTxt(R.texto)}</div>`;

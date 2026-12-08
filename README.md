@@ -18,6 +18,7 @@ O diferencial: transformar momentos reais da rotina em oportunidades organizadas
 | `docs/INSTAGRAM-NO-APP.md` | Espaço Instagram (marca pessoal): escolha na entrada, Hoje, Produção, Calendário; contrato de dados das skills; publicação automática |
 | `app/seed/instagram/` | Plano de dezembro/2026 do Instagram (gerado dos PDFs da estratégia) |
 | `docs/TIKTOK-SETUP.md` | TikTok: você escolhe por vídeo entre programar (skill Agendamento de Post, no PC) e mandar pro rascunho do celular |
+| `skills/planejamento-instagram/` | Skill que planeja o mês do Instagram (pilares, dois calendários, gravação e edição) e grava o plano aprovado no app |
 | `skills/agendamento-de-post/` | Skill que programa no TikTok Studio a fila "Para programar" do app (legenda, produto e horário) |
 
 ## Fase 2 (em configuração)
