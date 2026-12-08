@@ -35,7 +35,7 @@ O que o mês anterior diz:
 
 A função `ig_merge(col, id, patch)` cria ou junta o **primeiro nível** do JSON. Para mudar `status`, `publicacao`, `gravacao` ou `roteiro`, mande o objeto inteiro.
 
-**Grave em lotes**: um `insert … on conflict` por chamada, com até uns 10 conteúdos, ou vários `select ig_merge(...)` na mesma chamada. Dentro dos textos, troque aspas simples por `''`.
+**Grave em lotes**: um `insert … on conflict` por chamada, com até uns 10 conteúdos, ou vários `select ig_merge(...)` na mesma chamada. Dentro dos textos, troque aspas simples por `''`, ou envolva o JSON em `$j$ … $j$` em vez de aspas simples (assim o apóstrofo de "d'água" não quebra o SQL).
 
 ```sql
 insert into public.ig_docs (user_id,col,id,data)

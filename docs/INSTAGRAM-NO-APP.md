@@ -4,10 +4,10 @@ O Instagram é um **espaço separado** do TikTok Shop. Ao abrir o app, a Júlia 
 
 ## Como funciona
 
-**Planejamento e roteiros acontecem na conversa**, com duas skills (a desenvolver):
+**Planejamento e roteiros acontecem na conversa**, com duas skills:
 
 1. **Planejamento Instagram** (`skills/planejamento-instagram/`): estratégia (pilares 40/30/15/15, Método UTI, dois calendários), banco de ideias, plano do mês, datas de gravação e de publicação.
-2. **Roteirização Instagram**: a metodologia de 8 etapas, os 5 tipos de roteiro e a biblioteca de 61 formatos.
+2. **Roteirização Instagram** (`skills/roteirizacao-instagram/`): a metodologia de 8 etapas, os 7 tipos de roteiro (integral, tópicos, captação, voice-over, edição, slides e stories) e a biblioteca de 61 formatos. Ela lê os pendentes no app, na ordem de gravação, e atende os pedidos de ajuste de roteiro.
 
 Quando a Júlia **aprova o plano do mês**, a skill grava os conteúdos no app, mesmo os que ainda não têm roteiro: eles aparecem com **✎ roteiro pendente**, e a tela Hoje lembra quantos faltam. A skill de Roteirização lê esses pendentes no app e, quando o roteiro é aprovado, muda `status.roteiro` para `aprovado`. A partir daí o app mostra só **execução**, com 4 abas:
 
