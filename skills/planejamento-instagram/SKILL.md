@@ -64,7 +64,7 @@ O que não couber no mês não sai de lugar nenhum: fica no banco (B) ou é guar
 1. Primeiro, o que tem **data fixa**: captações sazonais (gravadas no dia real), eventos, episódios de série, fixados.
 2. Depois, intercale os pilares no feed. A vitrine precisa mostrar os quatro pilares a qualquer momento: evite 3 dias seguidos do mesmo pilar e varie os formatos.
 3. Reels vão como **teste** (`destino: teste`). Fixados, carrosséis, fotos e séries urgentes vão **direto ao feed**.
-4. Deixe de **3 a 5 dias livres** no mês para oportunidades e para testes aprovados entrarem no feed.
+4. **Pelo menos 1 conteúdo por dia.** Nenhum dia fica vazio enquanto outro tem 2 ou mais: espalhe primeiro e só ponha 2 no mesmo dia quando houver mais conteúdos do que dias. Conteúdo de data comemorativa vai ao ar antes da data (Natal até 24/12) e nunca é empurrado para depois dela. Oportunidades que surgirem entram trocando de lugar com um conteúdo atemporal ou dobrando um dia. O `checar_plano.py` avisa quando sobra dia vazio com dia cheio.
 5. **Gravação:** agrupe os falados em blocos em casa (mesmo cenário e mesma produção), cada um com nome (por exemplo, "Bloco 01 — casa, falando com a câmera"), data, tempo estimado e **cenário** (onde grava, marcando se é interno ou externo). Encaixe as captações externas nas saídas que já existem. Lifestyle sensorial é gravado no dia real.
 6. **Edição:** pelo menos 1 dia entre terminar a edição e postar. Conteúdos elaborados (cinematográfico, com protótipos de IA, muita inserção) começam a ser editados mais cedo. Monte uma ordem de edição simples (o que editar em qual dia).
 7. **Ordem dos roteiros:** pela data de gravação. O primeiro bloco de gravação define o que roteirizar primeiro.
@@ -156,3 +156,4 @@ A Júlia vai refinar o jeito de trabalhar enquanto usa a skill. Quando ela der u
 3. Se mudou **só o SKILL.md** e esta conversa tiver uma ferramenta ou cartão de salvar skill, use-o. Se mudou qualquer outro arquivo, compacte a pasta em **`planejamento-instagram.zip`**, com a pasta `planejamento-instagram/` no topo do zip, e entregue o arquivo.
 4. Diga à Júlia como salvar: *"Em Habilidades, toque no '+' → Enviar uma habilidade e escolha o arquivo. Se não oferecer substituir, apague a versão antiga antes. Para manter o GitHub do Creative OS igual, mande o mesmo arquivo na conversa do Creative OS."*
 5. Nunca diga que a skill foi atualizada: ela só muda quando a Júlia salvar.
+<!-- 2026-12-08: pelo menos 1 conteúdo por dia; só dobrar quando houver mais conteúdos do que dias; comemorativos antes da data -->

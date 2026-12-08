@@ -100,6 +100,10 @@ def main():
     vazios = [x for x in dias if not feed.get(x) and not teste.get(x)]
     if vazios:
         print(f"\nDias sem nenhuma publicação ({len(vazios)}): " + ", ".join(x.strftime('%d/%m') for x in vazios))
+    cheios = [x for x in dias if len(feed.get(x, [])) + len(teste.get(x, [])) >= 2]
+    if vazios and cheios:
+        avisos.append(f"{len(vazios)} dia(s) vazio(s) ({', '.join(x.strftime('%d/%m') for x in vazios)}) enquanto {len(cheios)} dia(s) têm 2 ou mais conteúdos: "
+                      "espalhe primeiro (pelo menos 1 por dia) e só dobre quando houver mais conteúdos do que dias. Datas comemorativas ficam antes da data.")
     for x in dias:
         if len(teste.get(x, [])) > 3:
             avisos.append(f"{x.strftime('%d/%m')}: {len(teste[x])} Reels de teste (máximo 3).")
