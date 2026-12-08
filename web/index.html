@@ -257,6 +257,25 @@ nav.bottom.ig .in{grid-template-columns:repeat(4,1fr)}
 .ig-dots{display:flex;gap:2px;flex-wrap:wrap;justify-content:center}.ig-dots .ig-dot{width:6px;height:6px}
 .ig-n{font-size:.66rem;font-weight:700;color:var(--muted)}.ig-n.done{color:var(--ok)}
 .ig-g{font-size:.6rem;position:absolute;top:2px;right:3px}
+.ig-dia.th{background-size:cover;background-position:center;color:#fff;justify-content:space-between;padding:3px}
+.ig-dia.th .dn{background:rgba(0,0,0,.5);border-radius:99px;padding:0 6px;align-self:flex-start}
+.ig-dia.th .ig-n{background:rgba(0,0,0,.5);color:#fff;border-radius:99px;padding:0 5px;align-self:flex-end}.ig-dia.th .ig-n.done{background:var(--ok)}
+.ig-dia.th.sel{outline:3px solid var(--ink);outline-offset:1px}
+.ig-grade{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;border-radius:12px;overflow:hidden}
+.ig-tile{aspect-ratio:3/4;position:relative;overflow:hidden;border:0;padding:0;background:var(--sunk);display:block;width:100%;color:inherit}
+.ig-tile img{width:100%;height:100%;object-fit:cover;display:block}
+.ig-tile .ph{position:absolute;inset:0;display:flex;align-items:flex-end;padding:8px;font-size:.7rem;font-weight:700;line-height:1.2;text-align:left;color:#fff}
+.ig-tile .lb{position:absolute;top:5px;left:5px;font-size:.64rem;font-weight:700;background:rgba(0,0,0,.55);color:#fff;border-radius:99px;padding:1px 6px}
+.ig-tile .ic{position:absolute;top:5px;right:6px;font-size:.72rem;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+.ig-tile.old{opacity:.5}
+.ig-media{position:relative;border-radius:14px;overflow:hidden;background:var(--sunk);aspect-ratio:9/16;max-height:70vh;margin:0 auto;width:100%;max-width:400px;display:grid;place-items:center}
+.ig-media.sq{aspect-ratio:3/4}
+.ig-media img,.ig-media video{width:100%;height:100%;object-fit:cover;display:block;background:#000}
+.ig-media video{object-fit:contain}
+.ig-media .play{position:absolute;inset:0;display:grid;place-items:center;border:0;background:rgba(0,0,0,.18);color:#fff;font-size:2.6rem;cursor:pointer}
+.ig-media .vazio{padding:20px;text-align:center;color:var(--muted);font-size:.85rem;display:flex;flex-direction:column;gap:10px;align-items:center}
+.ig-slides{display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x mandatory}.ig-slides img{width:85%;flex:none;scroll-snap-align:center;border-radius:12px;aspect-ratio:3/4;object-fit:cover}
+.ig-dcard{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px;display:flex;flex-direction:column;gap:10px;margin-bottom:10px}
 .ig-steps{display:flex;flex-wrap:wrap;gap:4px;margin-top:12px}
 .ig-steps span{font-size:.76rem;font-weight:700;padding:4px 10px;border-radius:99px;background:var(--sunk);color:var(--muted)}
 .ig-steps span.ok{background:var(--ok-soft);color:var(--ok)}.ig-steps span.cur{background:var(--ink);color:var(--bg)}
@@ -989,6 +1008,7 @@ function renderDetail(){
   const L=document.getElementById('layer');const D=UI.detail;
   if(!D){L.innerHTML='';return}
   if(D.t==='ig'){L.innerHTML=`<div class="page"><div class="wrap" style="padding-bottom:40px">${pIg(igById(D.id))}</div></div>`;return}
+  if(D.t==='igdia'){L.innerHTML=`<div class="page"><div class="wrap" style="padding-bottom:40px">${pIgDia(D.d)}</div></div>`;return}
   if(D.t==='content')L.innerHTML=`<div class="page"><div class="wrap" style="padding-bottom:40px">${pContent(byId('contents',D.id))}</div></div>`;
   else if(D.t==='project')L.innerHTML=`<div class="page"><div class="wrap" style="padding-bottom:40px">${pProject(byId('projects',D.id))}</div></div>`;
   else if(D.t==='product')L.innerHTML=`<div class="page"><div class="wrap" style="padding-bottom:40px">${pProduct(byId('products',D.id))}</div></div>`;
@@ -1663,7 +1683,7 @@ const ACT={
   'ctx-edit':()=>{if(SD){SD.ctxEdit=!SD.ctxEdit;drawShop()}else if(DRAFT){DRAFT.ctxEdit=!DRAFT.ctxEdit;drawForm()}},
   'ctx-hide':d=>{toggleCtx(d.v,true);if(SD){SD.contexts=SD.contexts.filter(x=>x!==d.v);drawShop()}else if(DRAFT){drawForm()}toast('Contexto retirado da lista')},
   'ctx-unhide':d=>{toggleCtx(d.v,false);SD?drawShop():DRAFT&&drawForm()},
-  'close-detail':()=>{UI.detail=null;document.getElementById('layer').innerHTML='';render()},
+  'close-detail':()=>{const b=UI.detail&&UI.detail.back;UI.detail=b||null;if(b){renderDetail();render();return}document.getElementById('layer').innerHTML='';render()},
   'close-form':()=>closeForm(),
   'f-chip':d=>{const v=arr(getP(DRAFT.data,d.k));setP(DRAFT.data,d.k,v.includes(d.v)?v.filter(x=>x!==d.v):[...v,d.v]);drawForm()},
   'f-lvl':d=>{const v=arr(getP(DRAFT.data,d.k));const c=v.find(x=>x.ctx===d.v);const order=['principal','recomendado','alternativo'];let nv;if(!c)nv=[...v,{ctx:d.v,level:'principal'}];else{const i=order.indexOf(c.level);nv=i===2?v.filter(x=>x.ctx!==d.v):v.map(x=>x.ctx===d.v?{...x,level:order[i+1]}:x)}setP(DRAFT.data,d.k,nv);drawForm()},
@@ -1817,7 +1837,7 @@ async function mcLoad(){
       mcSoftRender()}).subscribe()}catch(e){console.warn('realtime',e)}
   }
 }
-function mcSoftRender(){const a=document.activeElement;if(a&&(a.tagName==='TEXTAREA'||(a.tagName==='INPUT'&&a.type!=='search'))||document.querySelector('.sheet')){UI._mcDirty=true;return}render();if(UI.detail)renderDetail()}
+function mcSoftRender(){const a=document.activeElement;if([...document.querySelectorAll('video')].some(v=>!v.paused)){UI._mcDirty=true;return}if(a&&(a.tagName==='TEXTAREA'||(a.tagName==='INPUT'&&a.type!=='search'))||document.querySelector('.sheet')){UI._mcDirty=true;return}render();if(UI.detail)renderDetail()}
 document.addEventListener('focusout',()=>{if(UI._mcDirty)setTimeout(()=>{const a=document.activeElement;if(!(a&&(a.tagName==='TEXTAREA'||a.tagName==='INPUT'))&&!document.querySelector('.sheet')){UI._mcDirty=false;render()}},250)});
 async function mcSave(col,id,patch){
   if(!MC.on){toast('Os roteiros ainda não estão ligados ao app.');return false}
@@ -2930,6 +2950,22 @@ const igCen=c=>((c.gravacao||{}).local||'').trim();
 /* interno/externo: o que foi marcado; sem marcação, casa/estúdio = interno */
 const igAmb=c=>{const g=c.gravacao||{};if(g.ambiente==='interno'||g.ambiente==='externo')return g.ambiente;const l=igCen(c);return!l?'':/^(casa|em casa|home|est[uú]dio|escrit[oó]rio|quarto|sala|cozinha)\b/i.test(l)&&!/,| e /.test(l)?'interno':'externo'};
 const IG_AMB={interno:'🏠 Interno',externo:'🌳 Externo'};
+const igThumb=c=>(c.thumb&&String(c.thumb).startsWith('data:image/'))?c.thumb:'';
+const igEdit=c=>arr(c.editado);
+const igIsVid=a=>/^video\//.test(a.tipo||'')||/\.(mp4|mov|m4v|webm)$/i.test(a.nome||'');
+const IG_MEDIA=new Map();
+async function igMediaURL(a){
+  if(IG_MEDIA.has(a.driveId))return IG_MEDIA.get(a.driveId);
+  const t=await gToken();const r=await fetch('https://www.googleapis.com/drive/v3/files/'+encodeURIComponent(a.driveId)+'?alt=media',{headers:{Authorization:'Bearer '+t}});
+  if(!r.ok)throw new Error('Google Drive '+r.status);
+  const u=URL.createObjectURL(await r.blob());IG_MEDIA.set(a.driveId,u);return u;
+}
+/* miniatura leve (360 px, JPEG) guardada no próprio conteúdo: a grade e o calendário abrem sem baixar nada do Drive */
+function igCanvasThumb(src,w0,h0){const W=360,H=Math.round(W*h0/w0)||480;const cv=document.createElement('canvas');cv.width=W;cv.height=H;cv.getContext('2d').drawImage(src,0,0,W,H);return cv.toDataURL('image/jpeg',.72)}
+function igThumbImg(file){return new Promise((ok,no)=>{const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{try{ok(igCanvasThumb(im,im.naturalWidth,im.naturalHeight))}catch(e){no(e)}URL.revokeObjectURL(u)};im.onerror=()=>no(new Error('imagem'));im.src=u})}
+function igThumbVidEl(v){return igCanvasThumb(v,v.videoWidth,v.videoHeight)}
+function igThumbVid(file){return new Promise((ok,no)=>{const u=URL.createObjectURL(file),v=document.createElement('video');v.muted=true;v.playsInline=true;v.preload='auto';
+  v.onloadedmetadata=()=>{v.currentTime=Math.min(1,(v.duration||2)/3)};v.onseeked=()=>{try{ok(igThumbVidEl(v))}catch(e){no(e)}};v.onerror=()=>no(new Error('vídeo'));v.src=u;setTimeout(()=>no(new Error('tempo')),15000)})}
 const igDestino=c=>(c.publicacao&&c.publicacao.destino)||({reel:'teste',storie:'stories',live:'live'}[c.tipo]||'feed');
 /* Próxima etapa de um conteúdo e quem faz. */
 function igProx(c){
@@ -3093,22 +3129,32 @@ function vIgProd(){
 
 /* ---------- CALENDÁRIO ---------- */
 function vIgCal(){
-  const C=UI.ig.cal,base=C.base||TODAY,sel=C.sel||TODAY;
+  const C=UI.ig.cal,base=C.base||TODAY,sel=C.sel||TODAY,vis=C.vis||'mes';
   let o=igTop('Calendário','Postagens e gravações');const off=igOff();if(off)return o+off;
   const [y,mo]=base.split('-').map(Number),first=new Date(y,mo-1,1),start=addDays(iso(first),-((first.getDay()+6)%7)),last=new Date(y,mo,0),end=addDays(iso(last),(7-((last.getDay()+6)%7)-1));
-  const A=igAtivos();
-  o+=`<div class="sec"><div class="row between"><button class="icon-btn" data-act="ig-cal-nav" data-n="-1" aria-label="Mês anterior">‹</button><h2>${MONL[mo-1]} ${y}</h2><button class="icon-btn" data-act="ig-cal-nav" data-n="1" aria-label="Próximo mês">›</button></div>
-  <div class="cal-wd">${['seg','ter','qua','qui','sex','sáb','dom'].map(x=>`<span>${x}</span>`).join('')}</div><div class="ig-mes">`;
+  const A=igAtivos(),mk=base.slice(0,7);
+  o+=`<div class="tabs">${[['mes','Calendário'],['feed','Como o feed fica']].map(([k,l])=>`<button class="${vis===k?'on':''}" data-act="ig-cal-vis" data-v="${k}">${l}</button>`).join('')}</div>`;
+  o+=`<div class="sec"><div class="row between"><button class="icon-btn" data-act="ig-cal-nav" data-n="-1" aria-label="Mês anterior">‹</button><h2>${MONL[mo-1]} ${y}</h2><button class="icon-btn" data-act="ig-cal-nav" data-n="1" aria-label="Próximo mês">›</button></div>`;
+  if(vis==='feed'){
+    const fim=iso(last),isF=c=>igDestino(c)==='feed'||c.feed==='sim';
+    const F=A.filter(c=>isF(c)&&igPub(c)&&igPub(c)<=fim),srt=(a,b)=>(igPub(b)+((b.publicacao||{}).hora||'')).localeCompare(igPub(a)+((a.publicacao||{}).hora||''));
+    const fix=F.filter(c=>c.fixado).sort(srt).slice(0,3),rest=F.filter(c=>!fix.includes(c)).sort(srt);
+    const mes=rest.filter(c=>igPub(c).startsWith(mk)),ant=rest.filter(c=>!igPub(c).startsWith(mk)).slice(0,9);
+    const tile=(c,old)=>{const th=igThumb(c),pc=(IG_PIL[c.pilar]||[])[2]||'var(--muted)';return`<button class="ig-tile ${old?'old':''}" data-act="ig-open" data-id="${c.id}" aria-label="${h(c.titulo||c.id)}">${th?`<img src="${th}" alt="" loading="lazy">`:`<span class="ph" style="background:${pc}">${h(c.titulo||c.id)}</span>`}<span class="lb">${c.fixado?'📌 ':''}${fmtShort(igPub(c))}</span><span class="ic">${c.tipo==='reel'?'▶':c.tipo==='carrossel'?'❐':''}</span></button>`};
+    const sem=[...fix,...mes].filter(c=>!igThumb(c)).length;
+    o+=`<div class="small muted">Como o seu perfil vai aparecer: o mais novo em cima${fix.length?', com os fixados primeiro':''}. Os mais apagados são de meses anteriores.</div>`;
+    o+=`<div class="ig-grade">${[...fix.map(c=>tile(c,!igPub(c).startsWith(mk))),...mes.map(c=>tile(c)),...ant.map(c=>tile(c,true))].join('')}</div>`;
+    if(!fix.length&&!mes.length)o+=`<div class="empty">Nenhum post de feed neste mês.</div>`;
+    else if(sem)o+=`<div class="small muted">${sem} post${sem>1?'s':''} ainda sem capa: aparece${sem>1?'m':''} com a cor do pilar. Suba a capa ou o editado na página do conteúdo.</div>`;
+    return o+`</div><div class="sec">${igMedidor(mk)}</div>`;
+  }
+  o+=`<div class="cal-wd">${['seg','ter','qua','qui','sex','sáb','dom'].map(x=>`<span>${x}</span>`).join('')}</div><div class="ig-mes">`;
   for(let d=start;d<=end;d=addDays(d,1)){
-    const L=A.filter(c=>igPub(c)===d),g=A.filter(c=>igGrv(c)===d&&igProx(c)==='gravar').length,out=d.slice(5,7)!==String(mo).padStart(2,'0'),late=L.some(igLateP),done=L.length&&L.every(c=>igSt(c,'publicacao')==='publicado');
-    o+=`<button class="ig-dia ${out?'out':''} ${d===TODAY?'today':''} ${d===sel?'sel':''} ${late?'late':''}" data-act="ig-cal-dia" data-d="${d}"><span class="dn">${+d.slice(8)}</span><span class="ig-dots">${L.slice(0,4).map(c=>igDot(c.pilar)).join('')}</span>${L.length?`<span class="ig-n ${done?'done':''}">${L.length}</span>`:''}${g?'<span class="ig-g" title="Gravação">🎥</span>':''}</button>`}
-  o+=`</div><div class="ig-leg small">${Object.entries(IG_PIL).map(([k,v])=>`<span>${igDot(k)} ${v[0]}</span>`).join('')}<span>🎥 gravação</span></div></div>`;
-  const P=A.filter(c=>igPub(c)===sel).sort(igSort),G=A.filter(c=>igGrv(c)===sel&&igPub(c)!==sel);
-  o+=`<div class="sec"><div class="sec-h"><h2>${fmtD(sel)}</h2><span class="small muted">${rel(sel)}</span></div>`;
-  if(!P.length&&!G.length)o+=`<div class="empty">Nada neste dia.</div>`;
-  if(P.length)o+=`<div class="eyebrow">Postagens</div><div class="list">${P.map(c=>igRow(c)).join('')}</div>`;
-  if(G.length)o+=`<div class="eyebrow" style="margin-top:6px">Gravações</div><div class="list">${G.map(c=>igRow(c,{data:'grv'})).join('')}</div>`;
-  o+=`</div><div class="sec">${igMedidor(base.slice(0,7))}</div>`;
+    const L=A.filter(c=>igPub(c)===d).sort(igSort),g=A.filter(c=>igGrv(c)===d&&igProx(c)==='gravar').length,out=d.slice(5,7)!==String(mo).padStart(2,'0'),late=L.some(igLateP),done=L.length&&L.every(c=>igSt(c,'publicacao')==='publicado');
+    const tc=L.find(c=>igThumb(c)&&igDestino(c)==='feed')||L.find(c=>igThumb(c)),th=tc?igThumb(tc):'';
+    o+=`<button class="ig-dia ${th?'th':''} ${out?'out':''} ${d===TODAY?'today':''} ${d===sel?'sel':''} ${late?'late':''}" data-act="ig-cal-dia" data-d="${d}" ${th?`style="background-image:url('${th}')"`:''}><span class="dn">${+d.slice(8)}</span>${th?'':`<span class="ig-dots">${L.slice(0,4).map(c=>igDot(c.pilar)).join('')}</span>`}${L.length?`<span class="ig-n ${done?'done':''}">${L.length}</span>`:''}${g?'<span class="ig-g" title="Gravação">🎥</span>':''}</button>`}
+  o+=`</div><div class="ig-leg small">${Object.entries(IG_PIL).map(([k,v])=>`<span>${igDot(k)} ${v[0]}</span>`).join('')}<span>🎥 gravação</span></div><div class="small muted">Toque num dia para ver os conteúdos, o status, a capa e assistir o editado.</div></div>`;
+  o+=`<div class="sec">${igMedidor(mk)}</div>`;
   const sd=A.filter(c=>!igPub(c)&&igSt(c,'publicacao')!=='publicado');
   if(sd.length)o+=`<div class="sec"><div class="sec-h"><h2>Sem data</h2><span class="small muted">${sd.length}</span></div><div class="list">${sd.map(c=>igRow(c)).join('')}</div></div>`;
   return o;
@@ -3162,6 +3208,7 @@ function pIg(c){
   let o=`<header class="top"><button class="icon-btn" data-act="close-detail" aria-label="Voltar">‹</button><div class="grow"><div class="eyebrow">${h(c.id)} · ${t[1]} ${t[0]}</div><h1 style="font-size:1.25rem">${h(c.titulo||c.id)}</h1></div></header>`;
   o+=`<div class="chips">${c.pilar?`<span class="chip">${igDot(c.pilar)} ${h(IG_PIL[c.pilar]?.[0]||c.pilar)}</span>`:''}${c.formato?`<span class="chip">${h(c.formato)}</span>`:''}<span class="chip">${IG_DEST[igDestino(c)]}</span>${c.fixado?'<span class="chip acc">📌 Fixado</span>':''}${c.serie?`<span class="chip">${h(c.serie)}</span>`:''}${R.versao?`<span class="chip">${h(R.versao)}</span>`:''}</div>`;
   o+=igEtapas(c);
+  if(igThumb(c)||igEdit(c).length)o+=`<div style="margin-top:12px">${igMidia(c)}</div>`;
   const acts=igActs(c);if(acts)o+=`<div class="row" style="margin-top:10px">${acts}</div>`;
   arr(c.alertas).forEach(a=>o+=`<div class="notice" style="margin-top:10px">${h(a)}</div>`);
   /* datas */
@@ -3189,36 +3236,81 @@ function pIg(c){
   if(M.length)o+=`<div class="sec"><div class="sec-h"><h2>Materiais</h2><span class="small muted">${M.filter(x=>x.ok).length}/${M.length}</span></div><div class="card" style="gap:6px">${M.map((m,i)=>`<label class="row ig-chk"><input type="checkbox" ${m.ok?'checked':''} data-igmat="${i}" data-id="${c.id}"><span class="${m.ok?'muted':''}">${h(m.txt||m)}</span></label>`).join('')}</div></div>`;
   const pubF=[['Headline',R.headline],['Capa',R.capa],['CTA',R.cta],['Legenda',R.legenda]].filter(x=>x[1]);
   if(pubF.length)o+=`<div class="sec"><h2>Publicação</h2><div class="list">${pubF.map(([l,v])=>`<div class="card" style="gap:4px"><div class="row between"><span class="eyebrow">${l}</span><button class="btn sm ghost" data-act="ig-copy" data-t="${h(v)}">Copiar</button></div><div class="ig-txt small">${igTxt(v)}</div></div>`).join('')}</div></div>`;
-  const ARQ=[...arr(c.arquivos).map(a=>['Material',a]),...arr(c.editado).map(a=>['Editado',a])];
-  o+=`<div class="sec"><div class="sec-h"><h2>Arquivos</h2>${igSt(c,'gravacao')!=='nao'||['carrossel','estatico'].includes(c.tipo)?`<button class="btn sm" data-act="ig-up" data-id="${c.id}">⬆ Subir</button>`:''}</div>${ARQ.length?`<div class="list">${ARQ.map(([l,a])=>`<a class="card tap" href="${h(a.link||'#')}" target="_blank" rel="noopener" style="gap:2px;text-decoration:none;color:inherit"><span class="eyebrow">${l}</span><span class="small">${h(a.nome||a.link||'arquivo')}</span></a>`).join('')}</div>`:'<div class="small muted">Nenhum arquivo ainda. Os brutos vão para Creative OS / Instagram no Drive.</div>'}</div>`;
+  const ARQ=[...arr(c.arquivos).map(a=>['Material',a]),...arr(c.editado).map(a=>['Editado',a]),...(c.capa&&c.capa.driveId?[['Capa',c.capa]]:[])];
+  o+=`<div class="sec"><div class="sec-h"><h2>Arquivos</h2><span class="row" style="gap:6px;flex-wrap:wrap;justify-content:flex-end">${igSt(c,'gravacao')!=='nao'?`<button class="btn sm" data-act="ig-up" data-k="bruto" data-id="${c.id}">⬆ Brutos</button>`:''}<button class="btn sm" data-act="ig-up" data-k="editado" data-id="${c.id}">⬆ Editado</button><button class="btn sm" data-act="ig-up" data-k="capa" data-id="${c.id}">⬆ Capa</button></span></div>${ARQ.length?`<div class="list">${ARQ.map(([l,a])=>`<a class="card tap" href="${h(a.link||'#')}" target="_blank" rel="noopener" style="gap:2px;text-decoration:none;color:inherit"><span class="eyebrow">${l}</span><span class="small">${h(a.nome||a.link||'arquivo')}</span></a>`).join('')}</div>`:'<div class="small muted">Nenhum arquivo ainda. Tudo vai para Creative OS / Instagram no Drive (pastas Brutos, Editado e Capa).</div>'}</div>`;
   if(igSt(c,'publicacao')==='publicado')o+=`<div class="sec"><div class="card" style="gap:8px"><b>Postado${pub.em?' em '+fmtShort(pub.em.slice(0,10)):''}</b><label class="f">Link do post<input type="url" value="${h(pub.link||'')}" placeholder="https://www.instagram.com/…" data-igf="publicacao.link" data-id="${c.id}"></label><button class="btn sm ghost" data-act="ig-despostar" data-id="${c.id}" style="align-self:flex-start">Desfazer “postei”</button></div></div>`;
   o+=`<div class="sec"><button class="btn wide" data-act="ig-ajuste" data-id="${c.id}" data-k="roteiro">Pedir ajuste ao Claude</button>${c.obs?`<div class="small muted">${h(c.obs)}</div>`:''}</div>`;
   return o;
 }
-function igOpen(id){UI.detail={t:'ig',id};renderDetail()}
+function igOpen(id){const D=UI.detail;UI.detail={t:'ig',id,...(D&&D.t==='igdia'?{back:D}:{})};renderDetail()}
+/* capa + vídeo editado: a capa vem do próprio conteúdo; o vídeo só é baixado do Drive quando ela toca no play */
+function igMidia(c){
+  const E=igEdit(c),v=E.filter(igIsVid).slice(-1)[0],im=E.filter(a=>!igIsVid(a)),th=igThumb(c),sq=c.tipo!=='reel';
+  let o=`<div class="ig-media ${sq?'sq':''}" id="m-${c.id}">`;
+  if(th)o+=`<img src="${th}" alt="Capa de ${h(c.titulo||c.id)}">`;
+  if(v)o+=`<button class="play" data-act="ig-play" data-id="${c.id}" aria-label="Assistir">▶</button>`;
+  else if(im.length)o+=`<button class="play" data-act="ig-slides" data-id="${c.id}" aria-label="Ver as imagens" style="font-size:1rem;font-weight:700">Ver ${im.length} imagem${im.length>1?'ns':''}</button>`;
+  else if(!th)o+=`<div class="vazio"><span>Sem capa e sem arquivo editado ainda.</span><span class="row"><button class="btn sm" data-act="ig-up" data-k="capa" data-id="${c.id}">⬆ Capa</button><button class="btn sm" data-act="ig-up" data-k="editado" data-id="${c.id}">⬆ Editado</button></span></div>`;
+  return o+`</div>`;
+}
+async function igPlay(id){
+  const c=igById(id),el=document.getElementById('m-'+id);if(!c||!el)return;
+  const v=igEdit(c).filter(igIsVid).slice(-1)[0];if(!v)return;
+  if(MODE!=='web')return toast('O vídeo toca no app web.');
+  el.querySelector('button.play')?.remove();el.insertAdjacentHTML('beforeend','<div class="play" style="font-size:.9rem;font-weight:700">Carregando o vídeo…</div>');
+  try{const u=await igMediaURL(v);el.innerHTML=`<video src="${u}" controls playsinline autoplay></video>`;
+    const ve=el.querySelector('video');ve.play().catch(()=>{});
+    if(!igThumb(c))ve.addEventListener('loadeddata',async()=>{try{await new Promise(r=>setTimeout(r,600));igSave('conteudos',id,{thumb:igThumbVidEl(ve),thumbDe:'video'})}catch(_){}},{once:true});
+  }catch(e){el.innerHTML=`<div class="vazio"><span>Não consegui abrir o vídeo (${h(e.message)}).</span>${v.link?`<a class="btn sm" href="${h(v.link)}" target="_blank" rel="noopener">Abrir no Drive</a>`:''}</div>`}
+}
+async function igSlides(id){
+  const c=igById(id),el=document.getElementById('m-'+id);if(!c||!el)return;
+  const im=igEdit(c).filter(a=>!igIsVid(a));el.innerHTML='<div class="vazio">Carregando…</div>';
+  try{const U=[];for(const a of im)U.push(await igMediaURL(a));el.outerHTML=`<div class="ig-slides" id="m-${id}">${U.map((u,i)=>`<img src="${u}" alt="Imagem ${i+1}">`).join('')}</div>`}
+  catch(e){el.innerHTML=`<div class="vazio">Não consegui abrir as imagens (${h(e.message)}).</div>`}
+}
+function pIgDia(d){
+  const A=igAtivos(),P=A.filter(c=>igPub(c)===d).sort(igSort),G=A.filter(c=>igGrv(c)===d&&igPub(c)!==d&&igProx(c)==='gravar');
+  let o=`<header class="top"><button class="icon-btn" data-act="close-detail" aria-label="Voltar">‹</button><div class="grow"><div class="eyebrow">${rel(d)}</div><h1 style="font-size:1.25rem">${fmtD(d)}</h1></div><button class="icon-btn" data-act="ig-dia-pg" data-n="-1" aria-label="Dia anterior">‹</button><button class="icon-btn" data-act="ig-dia-pg" data-n="1" aria-label="Próximo dia">›</button></header>`;
+  if(!P.length&&!G.length)o+=`<div class="empty" style="margin-top:14px">Nada neste dia.</div>`;
+  if(P.length)o+=`<div class="sec"><div class="sec-h"><h2>Postagens</h2><span class="small muted">${P.length}</span></div>${P.map(c=>{const t=IG_TIPOS[c.tipo]||['Conteúdo','•'],pb=c.publicacao||{},a=igActs(c);
+    return`<div class="ig-dcard"><button class="ig-main" style="padding:0" data-act="ig-open" data-id="${c.id}">${igDot(c.pilar)}<span class="grow"><b>${h(c.titulo||c.id)}</b><span class="small muted">${t[1]} ${t[0]} · ${IG_DEST[igDestino(c)]}${pb.hora?' · '+h(pb.hora):''}${c.fixado?' · 📌 fixado':''}</span></span><span class="small muted">›</span></button>${igEtapas(c).replace('margin-top:12px','margin-top:0')}${igMidia(c)}${a?`<div class="row" style="flex-wrap:wrap;gap:6px">${a}</div>`:''}</div>`}).join('')}</div>`;
+  if(G.length)o+=`<div class="sec"><div class="sec-h"><h2>Gravações</h2><span class="small muted">${G.length}</span></div><div class="list">${G.map(c=>igRow(c,{acts:igActs(c),data:'grv'})).join('')}</div></div>`;
+  return o;
+}
 
 /* ---------- envio para o Drive ---------- */
-function igUpPick(id){
+const IG_UPK={bruto:['Brutos','image/*,video/*,audio/*',true],editado:['Editado','video/*,image/*',true],capa:['Capa','image/*',false]};
+function igUpPick(id,kind='bruto'){
   if(MODE!=='web')return toast('O envio para o Drive funciona no app web.');
-  const inp=document.createElement('input');inp.type='file';inp.multiple=true;inp.accept='image/*,video/*,audio/*';
-  inp.onchange=()=>{const fs=[...inp.files];if(fs.length)igUpload(id,fs)};inp.click();
+  const K=IG_UPK[kind]||IG_UPK.bruto,inp=document.createElement('input');inp.type='file';inp.multiple=K[2];inp.accept=K[1];
+  inp.onchange=()=>{const fs=[...inp.files];if(fs.length)igUpload(id,fs,kind)};inp.click();
 }
-async function igUpload(id,files){
+async function igUpload(id,files,kind='bruto'){
+  const K=IG_UPK[kind]||IG_UPK.bruto;let thumb='';
   const c=igById(id)||{id};
-  sheet('Enviando para o Drive',`<div class="small muted">${h(id)} · ${h(c.titulo||'')}</div><div id="up-box" class="list"></div><div class="notice info">Não feche o app até aparecer "Concluído".</div>`);
+  sheet(kind==='bruto'?'Enviando para o Drive':'Enviando '+(kind==='capa'?'a capa':'o editado'),`<div class="small muted">${h(id)} · ${h(c.titulo||'')}</div><div id="up-box" class="list"></div><div class="notice info">Não feche o app até aparecer "Concluído".</div>`);
   const box=()=>document.getElementById('up-box');const got=[];
   for(const file of files){
     const row=document.createElement('div');row.className='card';row.innerHTML=`<b class="small">${h(file.name)}</b><div class="bar acc"><i style="width:0%"></i></div><span class="small muted">Preparando pastas…</span>`;box()?.appendChild(row);
     const bar=row.querySelector('i'),lab=row.querySelector('span');
     try{
-      const parent=await driveFolder(['Creative OS','Instagram',`${id} ${c.titulo||''}`.trim(),'Brutos']);
+      const parent=await driveFolder(['Creative OS','Instagram',`${id} ${c.titulo||''}`.trim(),K[0]]);
+      if(!thumb&&(kind==='capa'||(kind==='editado'&&(!igThumb(c)||c.thumbDe==='video'))))thumb=await(/^video\//.test(file.type)?igThumbVid(file):igThumbImg(file)).catch(()=>'');
       const f2=new File([file],`Instagram ${id} - ${file.name}`,{type:file.type||'application/octet-stream'});
       const up=await driveUpload(f2,parent,p=>{bar.style.width=Math.round(p*100)+'%';lab.textContent='Enviando… '+Math.round(p*100)+'%'});
-      got.push({nome:f2.name,driveId:up.id,link:up.webViewLink||`https://drive.google.com/file/d/${up.id}/view`,data:TODAY});
-      row.innerHTML=`<b class="small">✓ ${h(file.name)}</b><div class="small" style="color:var(--ok)">Concluído no Drive. Pode apagar do celular.</div>`;
+      got.push({nome:f2.name,driveId:up.id,link:up.webViewLink||`https://drive.google.com/file/d/${up.id}/view`,data:TODAY,tipo:file.type||''});if(kind!=='bruto')IG_MEDIA.set(up.id,URL.createObjectURL(file));
+      row.innerHTML=`<b class="small">✓ ${h(file.name)}</b><div class="small" style="color:var(--ok)">Concluído no Drive.${kind==='bruto'?' Pode apagar do celular.':''}</div>`;
     }catch(e){row.innerHTML=`<b class="small">${h(file.name)}</b><div class="small" style="color:var(--bad)">Não enviado: ${h(e.message)}</div><div class="small muted">O arquivo continua no celular. Não apague.</div>`}
   }
-  if(got.length){await igSave('conteudos',id,{arquivos:[...arr(c.arquivos),...got]});toast(got.length+' arquivo(s) no Drive');
+  if(got.length&&kind!=='bruto'){
+    const pt=kind==='capa'?{capa:got[got.length-1]}:{editado:[...arr(c.editado),...got]};
+    if(thumb){pt.thumb=thumb;pt.thumbDe=kind==='capa'?'capa':'video'}
+    if(kind==='editado'){const st={...(c.status||{})};if(st.edicao!=='nao')st.edicao='editado';if(st.gravacao&&st.gravacao!=='nao')st.gravacao='gravado';if(st.roteiro==='pendente')st.roteiro='aprovado';pt.status=st}
+    await igSave('conteudos',id,pt);toast(kind==='capa'?'Capa salva':'Editado salvo: a edição ficou como pronta');
+    box()?.insertAdjacentHTML('afterend','<button class="btn pri" data-act="close-form">Fechar</button>');
+  }
+  if(got.length&&kind==='bruto'){await igSave('conteudos',id,{arquivos:[...arr(c.arquivos),...got]});toast(got.length+' arquivo(s) no Drive');
     box()?.insertAdjacentHTML('afterend',igProx(igById(id)||{})==='gravar'?`<button class="btn pri" data-act="ig-gravado" data-id="${id}">✓ Terminei de gravar este</button><button class="btn ghost" data-act="close-form">Ainda falta gravar</button>`:'<button class="btn pri" data-act="close-form">Fechar</button>')}
   render();if(UI.detail)renderDetail();
 }
@@ -3245,11 +3337,15 @@ Object.assign(ACT,{
   'ig-cen':d=>{UI.ig.cen=UI.ig.cen===d.v?'':d.v;render()},
   'ig-amb':async d=>{const c=igById(d.id);if(!c)return;await igSave('conteudos',c.id,{gravacao:{...(c.gravacao||{}),ambiente:d.v}});toast('Salvo');render();if(UI.detail)renderDetail()},
   'ig-cal-nav':d=>{const b=UI.ig.cal.base||TODAY,[y,m]=b.split('-').map(Number),n=new Date(y,m-1+(+d.n),1);UI.ig.cal.base=iso(n);render()},
-  'ig-cal-dia':d=>{UI.ig.cal.sel=d.d;render()},
+  'ig-cal-dia':d=>{UI.ig.cal.sel=d.d;render();UI.detail={t:'igdia',d:d.d};renderDetail()},
   'ig-plano':()=>igPlanoSheet(),
   'ig-banco':()=>go('ig_banco'),
   'ig-bf':d=>{UI.ig.banco[d.f]=d.v;render()},
-  'ig-up':d=>igUpPick(d.id),
+  'ig-up':d=>igUpPick(d.id,d.k||'bruto'),
+  'ig-play':d=>igPlay(d.id),
+  'ig-slides':d=>igSlides(d.id),
+  'ig-dia-pg':d=>{UI.detail={t:'igdia',d:addDays(UI.detail.d,+d.n)};UI.ig.cal.sel=UI.detail.d;renderDetail()},
+  'ig-cal-vis':d=>{UI.ig.cal.vis=d.v;render()},
   'ig-gravado':d=>{document.getElementById('layer').querySelector('.sheet')&&(UI.detail?renderDetail():document.getElementById('layer').innerHTML='');igSetSt(d.id,'gravacao','gravado').then(()=>toast('Marcado como gravado'))},
   'ig-fila':d=>igSetSt(d.id,'edicao','fila').then(()=>toast('Na fila de edição do Claude')),
   'ig-fila-todos':async()=>{const L=igAtivos().filter(c=>igProx(c)==='editar'&&igSt(c,'edicao')==='pendente');for(const c of L)await igSave('conteudos',c.id,{status:{...(c.status||{}),edicao:'fila'}});render();toast(L.length+' na fila de edição')},
