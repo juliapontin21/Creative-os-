@@ -4,21 +4,21 @@ O Instagram é um **espaço separado** do TikTok Shop. Ao abrir o app, a Júlia 
 
 ## Como funciona
 
-**Planejamento e roteiros acontecem na conversa**, com duas skills (a desenvolver):
+**Planejamento e roteiros acontecem na conversa**, com duas skills:
 
 1. **Planejamento Instagram** (`skills/planejamento-instagram/`): estratégia (pilares 40/30/15/15, Método UTI, dois calendários), banco de ideias, plano do mês, datas de gravação e de publicação.
-2. **Roteirização Instagram**: a metodologia de 8 etapas, os 5 tipos de roteiro e a biblioteca de 61 formatos.
+2. **Roteirização Instagram** (`skills/roteirizacao-instagram/`): a metodologia de 8 etapas, os 7 tipos de roteiro (integral, tópicos, captação, voice-over, edição, slides e stories) e a biblioteca de 61 formatos. Ela lê os pendentes no app, na ordem de gravação, e atende os pedidos de ajuste de roteiro.
 
 Quando a Júlia **aprova o plano do mês**, a skill grava os conteúdos no app, mesmo os que ainda não têm roteiro: eles aparecem com **✎ roteiro pendente**, e a tela Hoje lembra quantos faltam. A skill de Roteirização lê esses pendentes no app e, quando o roteiro é aprovado, muda `status.roteiro` para `aprovado`. A partir daí o app mostra só **execução**, com 4 abas:
 
 | Aba | O que tem |
 |---|---|
-| **Hoje** | O que postar (feed, Reels de teste, stories, live), o que gravar no dia (por bloco), edições para revisar, testes para avaliar, atrasados e o medidor do feed do mês |
-| **Produção** | Gravar (por dia e bloco, com materiais e botão Subir para o Drive) · Editar (mandar para a fila do Claude, revisar, aprovar) · Postar (prontos e testes para avaliar) |
+| **Hoje** | O que postar (feed, Reels de teste, stories, live), o que gravar no dia (por cenário), edições para revisar, testes para avaliar, atrasados e o medidor do feed do mês |
+| **Produção** | Gravar (por dia e cenário, com filtro Externos / Internos / cada cenário, materiais e botão Subir para o Drive) · Editar (mandar para a fila do Claude, revisar, aprovar) · Postar (prontos e testes para avaliar) |
 | **Calendário** | Mês com bolinhas por pilar, 🎥 nos dias de gravação, lista do dia e medidor do feed |
 | **Mais** | Plano do mês, banco de ideias (só leitura), compromissos, ajustes, trocar para o TikTok Shop |
 
-Cada conteúdo abre uma página com as etapas, as datas (editáveis), o roteiro (falas, gancho, slides, stories e blocos de direção criativa), os materiais (checklist), headline, capa, CTA e legenda (com botão copiar), os arquivos e o botão **Pedir ajuste ao Claude**.
+Cada conteúdo abre uma página com as etapas, gravação e publicação (data da gravação, cenário interno ou externo, formato de gravação, data e horário da publicação e onde entra, tudo editável), o roteiro (falas, gancho, slides, stories e blocos de direção criativa), os materiais (checklist), headline, capa, CTA e legenda (com botão copiar), os arquivos e o botão **Pedir ajuste ao Claude**.
 
 ## Configuração (uma vez)
 
@@ -40,7 +40,7 @@ Tabela `ig_docs` (`col`, `id`, `data` jsonb), no mesmo padrão do `mc_docs`:
 | `tipo` | `reel`, `carrossel`, `estatico`, `storie`, `live` |
 | `pilar` | `lifestyle`, `estrategia`, `validacao`, `uti` (um pilar principal; a contagem 40/30/15/15 usa só ele) |
 | `formato` | Nome do formato da biblioteca de 61 (ex.: "Tela verde", "Escrevendo no vidro") |
-| `gravacao` | `{data, bloco, local}`: o app agrupa as gravações por data + bloco |
+| `gravacao` | `{data, local, ambiente, bloco}`: `local` é o cenário e `ambiente` é `interno` ou `externo`; o app agrupa e filtra as gravações por data e cenário (`bloco` fica só como nome do bloco do plano) |
 | `publicacao` | `{data, hora, destino, em, link}`. `destino`: `teste` (Reel de teste), `feed`, `stories` ou `live`. Reels sem destino entram como `teste` |
 | `status` | `{gravacao, edicao, publicacao}` (ver abaixo) |
 | `feed` | Depois de postado como teste: `sim` (vai pro feed) ou `nao` (fica só no teste) |

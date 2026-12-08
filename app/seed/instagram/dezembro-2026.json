@@ -154,7 +154,8 @@
     "gravacao": {
      "data": "2026-12-09",
      "bloco": "Bloco 01 — casa, falando com a câmera",
-     "local": "Casa"
+     "local": "Casa",
+     "ambiente": "interno"
     },
     "publicacao": {
      "data": "2026-12-11",
@@ -313,7 +314,8 @@
     "gravacao": {
      "data": "2026-12-09",
      "bloco": "Bloco 01 — casa, falando com a câmera",
-     "local": "Casa"
+     "local": "Casa",
+     "ambiente": "interno"
     },
     "publicacao": {
      "data": "2026-12-12",
@@ -408,7 +410,8 @@
     "gravacao": {
      "data": "2026-12-12",
      "bloco": "Calesa",
-     "local": "Centro de distribuição da Calesa"
+     "local": "Centro de distribuição da Calesa",
+     "ambiente": "externo"
     },
     "publicacao": {
      "data": "2026-12-13",
@@ -447,7 +450,8 @@
     "gravacao": {
      "data": "2026-12-11",
      "bloco": "Clientes + captação de Natal",
-     "local": "Dona Preguiça, Vaccaro, pet shop e casa"
+     "local": "Dona Preguiça, Vaccaro, pet shop e casa",
+     "ambiente": "externo"
     },
     "publicacao": {
      "data": "2026-12-14"
@@ -473,7 +477,8 @@
     "gravacao": {
      "data": "2026-12-09",
      "bloco": "Bloco 01 — casa, falando com a câmera",
-     "local": "Casa"
+     "local": "Casa",
+     "ambiente": "interno"
     },
     "publicacao": {
      "data": "2026-12-14"
@@ -524,7 +529,8 @@
     "gravacao": {
      "data": "2026-12-09",
      "bloco": "Bloco 01 — casa, falando com a câmera",
-     "local": "Casa"
+     "local": "Casa",
+     "ambiente": "interno"
     },
     "publicacao": {
      "data": "2026-12-15"
@@ -560,7 +566,8 @@
     "gravacao": {
      "data": "2026-12-11",
      "bloco": "Clientes + captação de Natal",
-     "local": "Dona Preguiça, Vaccaro, pet shop e casa"
+     "local": "Dona Preguiça, Vaccaro, pet shop e casa",
+     "ambiente": "externo"
     },
     "publicacao": {
      "data": "2026-12-16"
@@ -586,7 +593,8 @@
     "gravacao": {
      "data": "2026-12-14",
      "bloco": "Bloco 02 — casa, conteúdos elaborados",
-     "local": "Casa"
+     "local": "Casa",
+     "ambiente": "interno"
     },
     "publicacao": {
      "data": "2026-12-16"
@@ -627,7 +635,8 @@
     "gravacao": {
      "data": "2026-12-09",
      "bloco": "Bloco 01 — casa, falando com a câmera",
-     "local": "Casa"
+     "local": "Casa",
+     "ambiente": "interno"
     },
     "publicacao": {
      "data": "2026-12-17",
@@ -702,7 +711,8 @@
     "gravacao": {
      "data": "2026-12-14",
      "bloco": "Bloco 02 — casa, conteúdos elaborados",
-     "local": "Casa"
+     "local": "Casa",
+     "ambiente": "interno"
     },
     "publicacao": {
      "data": "2026-12-18"
@@ -771,7 +781,8 @@
     "gravacao": {
      "data": "2026-12-12",
      "bloco": "Calesa",
-     "local": "Centro de distribuição da Calesa"
+     "local": "Centro de distribuição da Calesa",
+     "ambiente": "externo"
     },
     "publicacao": {
      "data": "2026-12-19"
@@ -821,7 +832,8 @@
     "gravacao": {
      "data": "2026-12-14",
      "bloco": "Bloco 02 — casa, conteúdos elaborados",
-     "local": "Casa"
+     "local": "Casa",
+     "ambiente": "interno"
     },
     "publicacao": {
      "data": "2026-12-20",
@@ -878,7 +890,8 @@
     "gravacao": {
      "data": "2026-12-14",
      "bloco": "Bloco 02 — casa, conteúdos elaborados",
-     "local": "Casa"
+     "local": "Casa",
+     "ambiente": "interno"
     },
     "publicacao": {
      "data": "2026-12-20"
@@ -926,7 +939,8 @@
     "gravacao": {
      "data": "2026-12-18",
      "bloco": "Receita natalina EP. 02",
-     "local": "Casa"
+     "local": "Casa",
+     "ambiente": "interno"
     },
     "publicacao": {
      "data": "2026-12-22"
@@ -1042,7 +1056,8 @@
     "gravacao": {
      "data": "2026-12-17",
      "bloco": "Natal antecipado",
-     "local": "Casa"
+     "local": "Casa",
+     "ambiente": "interno"
     },
     "publicacao": {
      "data": "2026-12-24"
@@ -1069,7 +1084,8 @@
     "gravacao": {
      "data": "2026-12-14",
      "bloco": "Bloco 02 — casa, conteúdos elaborados",
-     "local": "Casa"
+     "local": "Casa",
+     "ambiente": "interno"
     },
     "publicacao": {
      "data": "2026-12-25"
@@ -1097,7 +1113,8 @@
     "gravacao": {
      "data": "2026-12-12",
      "bloco": "Calesa",
-     "local": "Centro de distribuição da Calesa"
+     "local": "Centro de distribuição da Calesa",
+     "ambiente": "externo"
     },
     "publicacao": {
      "data": "2026-12-27"
@@ -1125,7 +1142,8 @@
     "gravacao": {
      "data": "2026-12-11",
      "bloco": "Clientes + captação de Natal",
-     "local": "Dona Preguiça, Vaccaro, pet shop e casa"
+     "local": "Dona Preguiça, Vaccaro, pet shop e casa",
+     "ambiente": "externo"
     },
     "publicacao": {
      "data": "2026-12-29"
