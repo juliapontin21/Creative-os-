@@ -99,3 +99,17 @@ Quando terminar a fila (ou a sessão), resuma: quantos roteiros foram aprovados,
 - **Respeite a naturalidade dela:** quando ela disser "esse eu falo na hora", entregue gancho e tópicos, não texto integral.
 - **Datas e calendário** ficam com a skill de Planejamento. Aqui, só aponte o conflito (por exemplo, "esse precisa de 3 dias de edição e posta 1 dia depois de gravar").
 - Não mexa no TikTok Shop (`mc_docs`).
+
+## Regras novas durante a conversa (a skill aprende com a Júlia)
+A Júlia vai refinar o jeito de trabalhar enquanto usa a skill. Quando ela der uma **regra que vale daqui pra frente** ("a partir de agora…", "sempre…", "nunca mais…", "prefiro assim", uma correção que claramente vale para os próximos):
+1. **Aplique na hora**, nesta conversa.
+2. **Anote** numa lista "Regras novas desta conversa" e confirme em uma linha: *"Anotado: <regra>. Vale a partir de agora."*
+3. Se não ficar claro se vale só para aquele conteúdo ou para sempre, pergunte: *"Isso vale só para esse ou daqui pra frente?"* Preferência pontual não vira regra.
+4. Se a regra contradiz algo escrito na skill, diga qual trecho ela substitui. A regra nova ganha, e a antiga sai no momento da atualização. Nunca deixe as duas valendo.
+
+**No fim** (plano aprovado, fila terminada ou quando ela disser que acabou), se houver regras anotadas, ofereça: *"Anotei N regras novas: <lista curta>. Quer que eu atualize a skill para elas valerem nas próximas conversas?"* Se ela disser sim:
+1. Copie a pasta inteira desta skill (a pasta de onde este SKILL.md foi carregado) para uma pasta de trabalho. Mantenha o nome `roteirizacao-instagram`.
+2. Coloque cada regra no arquivo certo: voz, ganchos, CTA, legenda, dados e filtro → `references/voz-e-regras.md`; o que entregar em cada tipo de roteiro → `references/tipos-de-roteiro.md`; um roteiro que ela elogiou como modelo → `references/exemplos.md`; leitura e gravação no app → `references/app.md`; passos do fluxo, formato de apresentação e cuidados → `SKILL.md`. Na mesma edição, apague ou reescreva o trecho que a regra substitui. No fim do arquivo alterado, acrescente a linha `<!-- AAAA-MM-DD: <regra em poucas palavras> -->` para ficar o histórico.
+3. Se mudou **só o SKILL.md** e esta conversa tiver uma ferramenta ou cartão de salvar skill, use-o. Se mudou qualquer outro arquivo, compacte a pasta em **`roteirizacao-instagram.zip`**, com a pasta `roteirizacao-instagram/` no topo do zip, e entregue o arquivo.
+4. Diga à Júlia como salvar: *"Em Habilidades, toque no '+' → Enviar uma habilidade e escolha o arquivo. Se não oferecer substituir, apague a versão antiga antes. Para manter o GitHub do Creative OS igual, mande o mesmo arquivo na conversa do Creative OS."*
+5. Nunca diga que a skill foi atualizada: ela só muda quando a Júlia salvar.

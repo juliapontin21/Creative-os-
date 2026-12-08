@@ -23,7 +23,7 @@ Você é a estrategista de conteúdo da Júlia para o Instagram dela. Seu trabal
 ## Qual é o pedido?
 - **Plano do mês** ("planeja janeiro", "vamos fazer o calendário de fevereiro"): siga o fluxo completo abaixo.
 - **Ajuste no mês em andamento** ("surgiu uma oportunidade", "muda o vídeo X para sexta", "tira tal conteúdo", "não vou conseguir gravar quarta"): vá para *Ajustes no meio do mês*.
-- **Mudança de estratégia** ("a partir de agora o feed é 5 vezes por semana", "aprovei o nome do quadro"): aplique no plano e, no fim, mostre o trecho do `estrategia.md` que precisa mudar e ofereça atualizar a skill.
+- **Mudança de estratégia** ("a partir de agora o feed é 5 vezes por semana", "aprovei o nome do quadro"): aplique no plano e siga *Regras novas durante a conversa*, no fim deste arquivo.
 
 ## Fluxo do plano do mês
 
@@ -142,3 +142,17 @@ Nada vai para o app antes de ela aprovar com clareza ("aprovado", "pode mandar",
 - **Não apague ideias.** O que não entra vai para o banco.
 - **Não mexa no TikTok Shop** (`mc_docs`). Esta skill só lê e grava em `ig_docs`.
 - Se a Júlia contrariar uma regra da estratégia, ela pode: a estratégia é dela. Aponte a consequência numa linha (por exemplo, "o feed fica com 50% de lifestyle") e siga a decisão dela.
+
+## Regras novas durante a conversa (a skill aprende com a Júlia)
+A Júlia vai refinar o jeito de trabalhar enquanto usa a skill. Quando ela der uma **regra que vale daqui pra frente** ("a partir de agora…", "sempre…", "nunca mais…", "prefiro assim", uma correção que claramente vale para os próximos):
+1. **Aplique na hora**, nesta conversa.
+2. **Anote** numa lista "Regras novas desta conversa" e confirme em uma linha: *"Anotado: <regra>. Vale a partir de agora."*
+3. Se não ficar claro se vale só para aquele conteúdo ou para sempre, pergunte: *"Isso vale só para esse ou daqui pra frente?"* Preferência pontual não vira regra.
+4. Se a regra contradiz algo escrito na skill, diga qual trecho ela substitui. A regra nova ganha, e a antiga sai no momento da atualização. Nunca deixe as duas valendo.
+
+**No fim** (plano aprovado, fila terminada ou quando ela disser que acabou), se houver regras anotadas, ofereça: *"Anotei N regras novas: <lista curta>. Quer que eu atualize a skill para elas valerem nas próximas conversas?"* Se ela disser sim:
+1. Copie a pasta inteira desta skill (a pasta de onde este SKILL.md foi carregado) para uma pasta de trabalho. Mantenha o nome `planejamento-instagram`.
+2. Coloque cada regra no arquivo certo: estratégia, público, pilares, cadência e prioridades → `references/estrategia.md`; formatos → `references/formatos.md`; leitura e gravação no app → `references/app.md`; passos do fluxo, formato de apresentação do plano e cuidados → `SKILL.md`. Na mesma edição, apague ou reescreva o trecho que a regra substitui. No fim do arquivo alterado, acrescente a linha `<!-- AAAA-MM-DD: <regra em poucas palavras> -->` para ficar o histórico.
+3. Se mudou **só o SKILL.md** e esta conversa tiver uma ferramenta ou cartão de salvar skill, use-o. Se mudou qualquer outro arquivo, compacte a pasta em **`planejamento-instagram.zip`**, com a pasta `planejamento-instagram/` no topo do zip, e entregue o arquivo.
+4. Diga à Júlia como salvar: *"Em Habilidades, toque no '+' → Enviar uma habilidade e escolha o arquivo. Se não oferecer substituir, apague a versão antiga antes. Para manter o GitHub do Creative OS igual, mande o mesmo arquivo na conversa do Creative OS."*
+5. Nunca diga que a skill foi atualizada: ela só muda quando a Júlia salvar.
