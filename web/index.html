@@ -2302,7 +2302,7 @@ function mcCalItems(){
 /* Regras editáveis em Ajustes → Regras (doc config/regras). */
 const REG_DEF={prazoDias:15,metaPorProduto:20,comissaoAlta:10,viralViews:30000,replicacoes:10,vendasDia:5,vendasDias:10,semPostarDias:15,maxPorDia:5,estoqueDias:7,gravacaoDiasSemana:2,edicaoJanela:'18h às 22h',metaDiaAte:30,metaDiaAteData:'2026-12-31',metaDiaDepois:15};
 const REG=()=>Object.assign({},REG_DEF,MC.regras||{});
-const CATS=['Skincare','Beleza','Casa','Cabelo','Moda'];
+const CATS=['Skincare','Beleza','Casa','Cabelo','Moda','Tecnologia'];
 const DISP={disponivel:['Disponível','ok'],acabando:['Acabando','warn'],acabou:['Acabou','bad']};
 const ORIG={amostra:'Amostra',compra:'Compra própria',parceria:'Parceria'};
 const RF=[['descricao','Descrição do produto'],['composicao','Ingredientes e composição'],['beneficios','Principais benefícios'],['diferenciais','Diferenciais competitivos'],['modoUso','Modo de utilização'],['dores','Dores do consumidor'],['publico','Público-alvo'],['objecoes','Objeções de compra'],['restricoes','Restrições de comunicação'],['narrativas','Ideias de narrativas']];
@@ -2384,7 +2384,7 @@ function pCard(x){
   return`<div class="card pd-card ${p.disponibilidade==='acabou'?'pd-off':''}"><div class="row" style="flex-wrap:nowrap;align-items:flex-start">
   <label class="pd-chk" aria-label="Selecionar"><input type="checkbox" data-pdsel="${h(p.id)}" ${UI.pd.sel[p.id]?'checked':''}></label>
   <button class="pd-open" data-act="pd-open" data-id="${h(p.id)}">${pFoto(p)}<span class="grow" style="min-width:0"><b>${h(p.nome||p.id)}</b><br><span class="small muted">${h(p.categoria||'Sem categoria')} · <span class="chip ${disp[1]}" style="padding:0 7px">${disp[0]}</span></span></span></button></div>
-  ${mo?`<span class="chip ${mo.c}" style="align-self:flex-start">${h(mo.t)}</span>`:'<span class="small muted">Sem pendência de prioridade</span>'}
+  ${p.disponibilidade==='acabou'&&p.monitorarEstoque?'<span class="chip bad" style="align-self:flex-start">Sem estoque · monitorando</span>':mo?`<span class="chip ${mo.c}" style="align-self:flex-start">${h(mo.t)}</span>`:'<span class="small muted">Sem pendência de prioridade</span>'}
   <div class="row" style="flex-wrap:nowrap"><div class="bar ${x.s.post>=meta?'':'acc'} grow"><i style="width:${pct}%"></i></div><span class="mono small">${x.s.post}/${meta}</span></div></div>`;
 }
 
@@ -2397,6 +2397,7 @@ function pFicha(p){
   <div class="row" style="gap:6px">${Object.entries(DISP).map(([k,d])=>`<button class="btn sm ${disp===k?'pri':''}" data-act="pd-disp" data-id="${h(p.id)}" data-k="${k}">${d[0]}</button>`).join('')}</div>
   <div class="tabs">${[['geral','Visão geral'],['ideias','Ideias'],['videos','Roteiros e vídeos'],['result','Resultados'],['hist','Histórico']].map(([k,l])=>`<button class="${t===k?'on':''}" data-act="pd-tab" data-k="${k}">${l}</button>`).join('')}</div></div>`;
   if(t==='geral'){
+    if(disp==='acabou'&&p.monitorarEstoque)o+=`<div class="notice">Sem estoque no TikTok Shop: prioridade mínima até voltar. O anúncio está em monitoramento; quando voltar, marque Disponível.</div>`;
     o+=`<div class="sec"><div class="kpis"><div class="kpi"><b>${brl(p.promocao&&p.precoPromo?p.precoPromo:p.preco)}</b><span>${p.promocao&&p.precoPromo?'Preço promocional':'Preço de venda'}</span></div><div class="kpi"><b>${brl(com)}</b><span>Comissão${p.comissaoPct?` (${p.comissaoPct}%)`:''} por venda</span></div><div class="kpi"><b>${s.post}/${meta}</b><span>Publicados</span></div><div class="kpi"><b>${p.recebidoEm?fmtShort(p.recebidoEm):'—'}</b><span>Recebimento</span></div><div class="kpi"><b>${s.ultima?rel(s.ultima):'—'}</b><span>Última publicação</span></div><div class="kpi"><b>${s.roteiros}</b><span>Roteiros</span></div></div>`;
     if(z)o+=`<div class="card"><div class="row between"><h3>Controle da amostra</h3>${z.ok?'<span class="chip ok">Cumprido</span>':PZ[z.nivel]?`<span class="chip ${PZ[z.nivel][1]}">${PZ[z.nivel][0]}</span>`:'<span class="chip">No prazo</span>'}</div>
       <div class="small">Recebido em ${fmtD(p.recebidoEm)} · prazo ${fmtD(z.lim)}${z.ok?'':z.dias>=0?` (faltam ${z.dias} dia${z.dias===1?'':'s'})`:` (passou ${-z.dias} dia${z.dias===-1?'':'s'})`}</div>
@@ -2498,7 +2499,7 @@ Object.assign(ACT,{
   'pd-chip':d=>{UI.pd.f.chip=d.k||'';render()},
   'pd-arqv':()=>{UI.pd.arq=!UI.pd.arq;UI.pd.ant=false;render()},
   'pd-ant':()=>{UI.pd.ant=!UI.pd.ant;UI.pd.arq=false;render()},
-  'pd-disp':async d=>{const p=mById('produtos',d.id);if(!p||(p.disponibilidade||'disponivel')===d.k)return;if(await pLog(p,`Disponibilidade: ${DISP[p.disponibilidade||'disponivel'][0]} → ${DISP[d.k][0]}`,{disponibilidade:d.k})){toast('Disponibilidade: '+DISP[d.k][0]);render()}},
+  'pd-disp':async d=>{const p=mById('produtos',d.id);if(!p||(p.disponibilidade||'disponivel')===d.k)return;if(await pLog(p,`Disponibilidade: ${DISP[p.disponibilidade||'disponivel'][0]} → ${DISP[d.k][0]}`,{disponibilidade:d.k,monitorarEstoque:d.k==='acabou'})){toast('Disponibilidade: '+DISP[d.k][0]);render()}},
   'pd-arq':async d=>{const p=mById('produtos',d.id);const a=!p.arquivado;if(a&&!confirm('Arquivar este produto? Ele sai das filas, mas o histórico fica guardado.'))return;if(await pLog(p,a?'Produto arquivado':'Produto restaurado',{arquivado:a})){toast(a?'Arquivado':'Restaurado');UI.pd.open=null;render()}},
   'pd-limpasel':()=>{UI.pd.sel={};render()},
   'pd-roteirizar':()=>pRoteirizar(Object.keys(UI.pd.sel).filter(k=>UI.pd.sel[k])),
@@ -2632,7 +2633,7 @@ Object.assign(ACT,{
 /* ============ CALENDÁRIO DO TIKTOK (publicações) ============ */
 /* Mostra os vídeos do Meu Criativo com data de postagem, a meta do dia, atrasados, estoque e a fila de prontos sem data. */
 UI.cal={modo:'mes',base:null,sel:null,prontos:true};
-const CAT_COR={Skincare:'#7C4DFF',Beleza:'#C0175A',Casa:'#0B7F62',Cabelo:'#A35F00',Moda:'#2F6FB2'};
+const CAT_COR={Skincare:'#7C4DFF',Beleza:'#C0175A',Casa:'#0B7F62',Cabelo:'#A35F00',Moda:'#2F6FB2',Tecnologia:'#5A5F73'};
 const metaDia=d=>{const r=REG();return d<=r.metaDiaAteData?Number(r.metaDiaAte):Number(r.metaDiaDepois)};
 const PUBST=['programar','agendado','postado','rascunho'];
 const vPub=v=>PUBST.includes(mst(v,'publicacao'))&&v.publicacao&&v.publicacao.data;
