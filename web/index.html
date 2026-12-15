@@ -3003,6 +3003,8 @@ function igApply(r){
   if(!IG.S[r.col])return;
   const doc=Object.assign({id:r.id},r.data||{});const L=IG.S[r.col],i=L.findIndex(x=>x.id===r.id);if(i>=0)L[i]=doc;else L.push(doc);
 }
+/* no celular a conexão em tempo real cai quando o app vai para o fundo: ao voltar, recarrega o Instagram */
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&IG.loaded&&!IG.missing&&Date.now()-(IG.at||0)>15e3)igLoad().then(()=>mcSoftRender()).catch(e=>console.warn('ig reload',e))});
 async function igLoad(){
   if(!SB)return;
   const all=[];
@@ -3013,7 +3015,8 @@ async function igLoad(){
   }
   IG_COLS.forEach(c=>IG.S[c]=[]);all.forEach(igApply);IG.on=!IG.missing;IG.loaded=true;
   setTimeout(()=>igDriveSync().catch(e=>console.warn('drive sync',e)),1500);
-  if(IG.on){try{SB.channel('ig_docs_live').on('postgres_changes',{event:'*',schema:'public',table:'ig_docs'},p=>{
+  IG.at=Date.now();
+  if(IG.on&&!IG.live){IG.live=true;try{SB.channel('ig_docs_live').on('postgres_changes',{event:'*',schema:'public',table:'ig_docs'},p=>{
     if(p.eventType==='DELETE'){const o=p.old||{};if(IG.S[o.col])IG.S[o.col]=IG.S[o.col].filter(x=>x.id!==o.id)}else igApply(p.new);
     mcSoftRender()}).subscribe()}catch(e){console.warn('realtime',e)}}
 }
