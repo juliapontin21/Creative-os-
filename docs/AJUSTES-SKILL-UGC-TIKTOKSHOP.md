@@ -30,3 +30,6 @@ Anotações feitas durante a roteirização (a partir de 17/12/2026). No fim, vi
 - **Colocar o produto à prova:** se diz que não vaza, mostra que não vaza; se diz que vai ao micro-ondas, mostra indo; se diz que cabe, mostra cabendo. Nada de vender a qualquer custo só falando.
 - **Casa, organização e decoração:** considerar sempre o formato satisfatório de organização (ex.: organizando o freezer).
 - Gancho modular: como 5 ganchos se ligam a 2 corpos, a primeira frase de cada corpo precisa servir para qualquer gancho.
+- **Vida dela dentro do conteúdo (17/12):** sempre trazer a vida real da Júlia para o roteiro. Contexto atual: está morando sozinha pela primeira vez, a casa ainda não está 100% organizada, está aprendendo a fazer as coisas. Isso vai para a seção "Quem eu sou" / "Momentos marcantes" do meu-estilo.md.
+- **Séries com episódios (17/12):** usar séries como "Aprendendo a morar sozinha", episódio 1, 2, 3... ("hoje eu comprei potes e vamos ver se deu certo"), com as percepções dela. A skill deve sugerir em qual série o produto entra e numerar o episódio.
+- **Entretenimento e storytelling (17/12):** TikTok Shop e UGC se parecem aqui: o vídeo precisa entreter e contar uma história, não só vender. A narração do corpo segue em primeira pessoa, com a percepção dela, e não como lista de características.
