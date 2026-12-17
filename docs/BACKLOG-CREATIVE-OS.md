@@ -14,3 +14,8 @@ Contexto: roteirização do P12 (kit de potes) para TikTok Shop.
 - Depois da edição, transcrever o que ela realmente falou e comparar com o roteiro escrito.
 - As diferenças (palavras, expressões, ritmo, tom) viram aprendizado: vão para "Como eu falo" e "Meu ritmo de fala" no meu-estilo.md da skill de roteiro, para os próximos roteiros ficarem mais parecidos com ela.
 - Pode virar um passo fixo do fluxo (ex.: botão "analisar minha fala" no vídeo editado, ou rotina semanal).
+
+## 3. Takes de narração e "como gravar" mais visíveis (17/12/2026)
+- Hoje o tipo do take (falado / narração / encenado) aparece só como etiqueta pequena. Dar destaque (ícone/cor) e agrupar os takes do corpo por corpo (A, B, C).
+- A aba Narrações só lista narração por vídeo (`narracao.precisa`). As narrações compartilhadas por corpo (takes "Narração (só voz)") deveriam aparecer lá também.
+- Semana nova (2026-S51) ainda não existe em `semanas`, então o painel da semana no Início não conta esses vídeos.

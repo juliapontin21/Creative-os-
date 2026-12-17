@@ -45,3 +45,11 @@ Anotações feitas durante a roteirização (a partir de 17/12/2026). No fim, vi
 - **Gancho sempre com sentimento (17/12):** raiva, cansaço, desespero, alegria. Ex.: "Eu não aguento mais procurar tampa de pote, tenho vontade de jogar tudo fora." Depois do gancho, a decisão ("então hoje eu decidi arrumar esse armário...") e só então as características.
 - **Humor pessoal nos diferenciais (17/12):** ex.: "um prato que deixa até o marido mais faminto satisfeito; no meu caso, que passo o dia inteiro trabalhando, eu tenho a fome de dois maridos. Se funciona pra mim, funciona pra você."
 - **Didático ao máximo (17/12):** nunca usar termo técnico sem explicar. "Livre de BPA" ninguém entende: explicar o que significa na vida real (pode ir ao micro-ondas, lava e usa de novo, não solta substância que faz mal, a criança pode levar para a escola). Sempre levar a característica para uma situação da vida (família, criança, trabalho).
+
+## Como cadastrar no Creative OS (definido no P12, 17/12)
+- Cada combinação gancho x corpo vira um vídeo (V…), `gravacao: blocado`, com `modulos` {gancho: P12-G1, corpo: P12-CA}. Headline com música: 1 vídeo por headline.
+- Takes (T…) no cenário real (ex.: Cozinha), na ordem: GANCHO (Falado para a câmera) → CORPO (falas e narrações) → CTA.
+- `tipo` do take diz como gravar: "Falado para a câmera", "Narração (só voz)" ou "Encenado, sem fala (imagem para a narração)".
+- A narração de um corpo é UM take, ligado a todos os vídeos daquele corpo (grava uma vez só). Não usar `narracao.precisa` por vídeo, senão ela grava a mesma narração 5 vezes.
+- Cada cena visual é um take único ligado a todos os vídeos que a usam (atalhos no Drive).
+- Materiais que ela já tem (fotos da vida) viram inserção (X…), status a_conseguir.
