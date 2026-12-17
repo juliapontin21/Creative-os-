@@ -20,3 +20,13 @@ Anotações feitas durante a roteirização (a partir de 17/12/2026). No fim, vi
 
 ## Ajustes aprendidos produto a produto
 (preenchido conforme ela aprova e comenta)
+
+### Regras gerais ensinadas em 17/12 (no P12)
+- **Estrutura padrão por produto:** 5 ganchos x 2 corpos = 10 vídeos, mais 1 vídeo extra de **headline com música**.
+- **Cada corpo cobre um conjunto diferente de características** do produto (um corpo não repete o outro).
+- **Gravação em bloco:** tudo de um produto é gravado numa única tarde, em casa. Nada de roteiro que dependa de outro dia, outro cenário ou ocasião (domingo de marmitas, ceia de Natal). Dá para simular narrativas, desde que caibam no mesmo bloco e com o que ela tem em casa.
+- **Gancho falado, corpo narrado:** o gancho é falado para a câmera; o corpo é locução por cima de takes. Pouca fala em cena no corpo. Cada frase da narração tem um take que mostra exatamente o que está sendo dito (estilo UGC).
+- **Headline com música (formato fixo em todo produto):** só takes do produto, uma headline chamativa e música em alta. Pode ser ASMR (ex.: colocar comida nos potes).
+- **Colocar o produto à prova:** se diz que não vaza, mostra que não vaza; se diz que vai ao micro-ondas, mostra indo; se diz que cabe, mostra cabendo. Nada de vender a qualquer custo só falando.
+- **Casa, organização e decoração:** considerar sempre o formato satisfatório de organização (ex.: organizando o freezer).
+- Gancho modular: como 5 ganchos se ligam a 2 corpos, a primeira frase de cada corpo precisa servir para qualquer gancho.
