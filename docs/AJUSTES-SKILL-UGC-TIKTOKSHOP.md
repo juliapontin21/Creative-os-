@@ -228,3 +228,8 @@ O TikTok quer continuar sendo plataforma de entretenimento, não de comércio, e
   - **Padrão forte dela: confissão + emoção + lacuna.** Ex.: "Eu sempre morri de nojo dessa mancha branca no box e nunca soube como evitar." Tem sentimento (nojo), identificação (todo mundo tem) e curiosidade (como evitar?), e está ligado ao driver (evitar a mancha).
   - **Contraintuitivo de verdade é virar a crença comum.** Ex.: "o jeito mais comum de roubarem celular não é assalto, é um puxão"; "a rinite piora logo depois que você varre".
   - Quando ela não comenta uma headline, ela está aprovada.
+
+## Vídeos de headline e de fundo (21/12)
+- **Todo vídeo de headline ou de unboxing tem orientação de fundo:** a sequência de cenas (com os takes) que mostra os detalhes principais que a headline promete.
+- **Música ou narração:** o que é estético leva só música. O que precisa de explicação (ex.: película, aspirador × vassoura, a mancha do box, o legume crocante) leva uma **narração curta** com música baixinha.
+- **Datas comemorativas:** o vídeo com data recebe `janelaPostagem` no app, para o agendamento respeitar o timing.

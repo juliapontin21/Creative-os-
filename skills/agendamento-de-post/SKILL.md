@@ -28,6 +28,7 @@ order by data->'publicacao'->>'data', data->'publicacao'->>'hora';
 - Se ela pediu um dia ("os de quinta"), programe só esse dia. Sem pedido, programe a fila em ordem.
 - **Horário que já passou**: não programe; pergunte se ela quer um horário novo.
 - **Mais de 10 dias à frente**: o TikTok Studio pode não aceitar. Programe até onde ele deixar e diga quais ficaram para depois.
+- **Datas comemorativas (`janelaPostagem`)**: antes de programar, leia `data->'janelaPostagem'` (`de`, `ate`, `motivo`). Se o dia do app estiver **fora da janela**, não programe: avise a Júlia e sugira um dia dentro dela (ex.: vídeo de ceia de Natal perto da ceia, vídeo da virada até 31/12). No começo de cada rodada, liste os vídeos com janela que vence nos próximos 7 dias e ainda não estão agendados, para ela não perder o timing.
 - Nome do produto: `select id, data->>'nome' as nome from mc_docs where col = 'produtos' and id = 'P01';`. Se o vídeo tiver `publicacao.nomeProduto`, use esse nome para buscar na vitrine.
 
 ## 2. Para cada vídeo, um de cada vez

@@ -33,3 +33,10 @@ Contexto: roteirização do P12 (kit de potes) para TikTok Shop.
 - No cartão do take encenado (imagem para a narração), mostrar o trecho da narração que aquela imagem acompanha, com um botão para **mostrar ou ocultar a fala**. Oculto, o cartão fica limpo, só com a cena. Visível, ela entende o contexto e pode ter ideias de takes melhores.
 - Os dados já começaram a ser gravados: a partir do P44, cada take encenado tem o campo `trechoFala`. Os produtos anteriores (P12 a P41) precisam ser preenchidos.
 - Hoje o app NÃO mostra isso: o cartão mostra só o que fazer e a fala dos takes falados ou narrados.
+
+## 6. Janela de postagem por data comemorativa (21/12)
+- O campo `janelaPostagem` (`de`, `ate`, `motivo`) já está gravado nos vídeos com data: ceia, Natal, fim de ano, virada e "janeiro chegando". A skill de agendamento já confere esse campo.
+- No app: mostrar um selo "⏰ postar até DD/MM" no card do vídeo e um alerta na fila "Para programar" quando a janela estiver acabando.
+
+## 7. Plano de edição com os "só falta editar" (21/12)
+- Quando a Júlia avisar que a gravação desta leva acabou, o plano de edição junta, numa leva só, os vídeos gravados agora e os que estão marcados como "só falta editar" (lote `editar`, já gravados). Eles entram juntos na edição e no agendamento.
