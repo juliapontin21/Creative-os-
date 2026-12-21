@@ -53,3 +53,12 @@ Anotações feitas durante a roteirização (a partir de 17/12/2026). No fim, vi
 - A narração de um corpo é UM take, ligado a todos os vídeos daquele corpo (grava uma vez só). Não usar `narracao.precisa` por vídeo, senão ela grava a mesma narração 5 vezes.
 - Cada cena visual é um take único ligado a todos os vídeos que a usam (atalhos no Drive).
 - Materiais que ela já tem (fotos da vida) viram inserção (X…), status a_conseguir.
+
+## Estratégia geral (21/12): entretenimento que vende
+O TikTok quer continuar sendo plataforma de entretenimento, não de comércio, e privilegia esse tipo de vídeo. Por isso o volume continua, mas cada vídeo fica cada vez mais parecido com UGC: entretenimento com a venda entrando de forma sutil no meio. Regras fixas da skill:
+1. Toda fala tem a cena correspondente (o que é dito aparece na tela).
+2. Sempre colocar o produto à prova, mostrando que funciona.
+3. Sempre contextualizar com a vida da Júlia.
+4. Gancho inicial sempre com uma dor ou situação do dia a dia que muita gente vive, com sentimento.
+5. Formato obrigatório em todo produto: takes com música de fundo e headline.
+6. Sempre sugerir o produto na rotina, como vlog ou série em episódios.
