@@ -77,3 +77,5 @@ O TikTok quer continuar sendo plataforma de entretenimento, não de comércio, e
 - Antes de escrever: listar as objeções de quem compra aquele tipo de produto (funciona mesmo? dura? serve pra mim? é fácil de cuidar? vale o preço?) e marcar em qual trecho de cada corpo cada uma é quebrada.
 - **Duração:** o corpo pode ter 30 a 40 s. O desafio é cobrir tudo no menor tempo, mas sem cortar argumento.
 - **Argumento irrelevante sai:** "um óleo a menos pra comprar no mercado" não pesa na decisão. Cada frase tem que responder uma dúvida real.
+- **Contexto real dela (21/12):** a Júlia não cozinha; quem cozinha é o namorado. Roteiro de cozinha não pode dizer "eu cozinhei"; usa a verdade como história ("eu não sei cozinhar, então quem fez foi meu namorado"; "eu fiquei com a louça").
+- **Takes que dependem de outra pessoa ou de um evento (21/12):** separar em dois blocos de gravação: bloco 1 (ela sozinha: ganchos, narrações, unboxing, detalhes) e bloco 2 (evento: ex. namorado cozinhando a ceia, só inserções). O cadastro no app deve dizer em qual bloco cada take é gravado.
