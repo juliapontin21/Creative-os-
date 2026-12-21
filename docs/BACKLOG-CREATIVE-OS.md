@@ -34,6 +34,10 @@ Contexto: roteirização do P12 (kit de potes) para TikTok Shop.
 - `trechoFala` preenchido em todos os produtos roteirizados (P12 a P44). Ficaram sem trecho só os takes de gancho mudo e de enquadramento, que não acompanham fala.
 - Na tela do produto há o aviso "✏️ Pode adaptar": ela pode mudar um pouco a cena ou a fala e gravar ideias extras; a edição usa o que foi gravado. O botão próprio de material extra continua no item 4.
 
+## Feito em 21/12: narração com as cenas
+- Na aba Narrações, o botão "🎬 Ler o texto com as cenas" / "📝 Ler só o texto" mostra ou esconde a ordem das cenas do fundo e os takes do vídeo. O app lembra a escolha.
+- Cada narração mostra a headline que vai na tela e o aviso de que ela pode acrescentar ou trocar palavras na hora.
+
 ## 6. Janela de postagem por data comemorativa (21/12)
 - O campo `janelaPostagem` (`de`, `ate`, `motivo`) já está gravado nos vídeos com data: ceia, Natal, fim de ano, virada e "janeiro chegando". A skill de agendamento já confere esse campo.
 - No app: mostrar um selo "⏰ postar até DD/MM" no card do vídeo e um alerta na fila "Para programar" quando a janela estiver acabando.
