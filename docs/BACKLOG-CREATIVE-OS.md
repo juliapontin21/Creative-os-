@@ -29,10 +29,10 @@ Contexto: roteirização do P12 (kit de potes) para TikTok Shop.
 - Na tela de gravação do produto, um botão **"Subir material extra"**, para cenas ou falas que surgiram na hora e não estão no roteiro. Os arquivos vão para a pasta do produto, marcados como extra.
 - A skill de edição (edicao-tiktokshop) precisa listar e aproveitar esses extras, encaixando onde fizer sentido mesmo que não batam com a cena prevista. Ela não pode recusar material por divergência com o roteiro.
 
-## 5. Ver a fala junto com o take encenado (pedido em 21/12; rever no final)
-- No cartão do take encenado (imagem para a narração), mostrar o trecho da narração que aquela imagem acompanha, com um botão para **mostrar ou ocultar a fala**. Oculto, o cartão fica limpo, só com a cena. Visível, ela entende o contexto e pode ter ideias de takes melhores.
-- Os dados já começaram a ser gravados: a partir do P44, cada take encenado tem o campo `trechoFala`. Os produtos anteriores (P12 a P41) precisam ser preenchidos.
-- Hoje o app NÃO mostra isso: o cartão mostra só o que fazer e a fala dos takes falados ou narrados.
+## Feito em 21/12: ver a fala junto com o take (antigo item 5)
+- Cada take com `trechoFala` mostra "💬 Fala que acompanha este trecho", que abre e fecha. Na tela do produto há um botão para mostrar ou ocultar todas as falas; o app lembra a escolha.
+- `trechoFala` preenchido em todos os produtos roteirizados (P12 a P44). Ficaram sem trecho só os takes de gancho mudo e de enquadramento, que não acompanham fala.
+- Na tela do produto há o aviso "✏️ Pode adaptar": ela pode mudar um pouco a cena ou a fala e gravar ideias extras; a edição usa o que foi gravado. O botão próprio de material extra continua no item 4.
 
 ## 6. Janela de postagem por data comemorativa (21/12)
 - O campo `janelaPostagem` (`de`, `ate`, `motivo`) já está gravado nos vídeos com data: ceia, Natal, fim de ano, virada e "janeiro chegando". A skill de agendamento já confere esse campo.
