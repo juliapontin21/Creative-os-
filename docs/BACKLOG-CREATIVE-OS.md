@@ -28,3 +28,8 @@ Contexto: roteirização do P12 (kit de potes) para TikTok Shop.
 ## 4. Takes extras por produto (pedido em 21/12)
 - Na tela de gravação do produto, um botão **"Subir material extra"**, para cenas ou falas que surgiram na hora e não estão no roteiro. Os arquivos vão para a pasta do produto, marcados como extra.
 - A skill de edição (edicao-tiktokshop) precisa listar e aproveitar esses extras, encaixando onde fizer sentido mesmo que não batam com a cena prevista. Ela não pode recusar material por divergência com o roteiro.
+
+## 5. Ver a fala junto com o take encenado (pedido em 21/12; rever no final)
+- No cartão do take encenado (imagem para a narração), mostrar o trecho da narração que aquela imagem acompanha, com um botão para **mostrar ou ocultar a fala**. Oculto, o cartão fica limpo, só com a cena. Visível, ela entende o contexto e pode ter ideias de takes melhores.
+- Os dados já começaram a ser gravados: a partir do P44, cada take encenado tem o campo `trechoFala`. Os produtos anteriores (P12 a P41) precisam ser preenchidos.
+- Hoje o app NÃO mostra isso: o cartão mostra só o que fazer e a fala dos takes falados ou narrados.
