@@ -153,3 +153,12 @@ O TikTok quer continuar sendo plataforma de entretenimento, não de comércio, e
 - **Todo take de panela, frigideira ou utensílio diz qual é a comida e em qual peça**, com o tamanho. Exemplo: "🍲 COMIDA: ARROZ na panela de 16 cm". Quando a peça aparece vazia, só com água ou já usada, o take diz isso também.
 - No fim do roteiro de cozinha, entregar o **cardápio completo do dia de gravação**, para quem vai cozinhar saber o que preparar e em qual panela.
 - **No app:** o cadastro grava `bloco` e `preparo` em cada take. Na hora de gravar, ela vê a etiqueta do bloco e a caixa "🍲 Preparar", e no topo do produto aparece o quadro "O que preparar". Os textos que estão nesses campos não se repetem no `oQueFazer`.
+
+## Ajustes do P41, aspirador vertical (21/12)
+- **REGRA REFORÇADA (ela pediu para a skill aprender de uma vez): nenhum número técnico vai sozinho para a fala.**
+  - Proibido: "a sucção é de 18 kPa".
+  - Certo: "a força dele puxa cabelo, farelo e arroz numa passada só, até do tapete". E o take mostra exatamente isso.
+  - Para cada especificação, perguntar: "o que isso faz na vida real?" e "como eu mostro isso?". Vale para kPa, watts, litros, centímetros, camadas, PFOA, BPA, etc.
+- **Acessórios do produto entram nos dois corpos, sempre com o uso mostrado.** No P41, são dois bocais: o tradicional, para o chão, e o menor, para sofá, tapete, carro, cantinhos e em cima do rodapé (lugar difícil de limpar).
+- **Sujeira produzida para a prova.** Ela suja de propósito: cabelo, farelo e arroz cru na frente do aspirador. O roteiro já prevê esses takes e diz no "Preparar" o que espalhar.
+- **Material extra é bem-vindo.** Se, na gravação, ela vir oportunidade de outra cena ou de outra fala, ela grava e sobe no app. A edição precisa aceitar e aproveitar esse material, mesmo que ele não bata 100% com a cena prevista no roteiro. → Isso vale para a skill de edição (edicao-tiktokshop): trabalhar com o material que existe e não travar por divergência com o roteiro. → No app: lugar para subir "takes extras" por produto (ver backlog).

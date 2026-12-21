@@ -24,3 +24,7 @@ Contexto: roteirização do P12 (kit de potes) para TikTok Shop.
 - Os takes ganharam dois campos: `bloco` (ex.: "Bloco 1 · você sozinha", "Bloco 2 · ceia") e `preparo` (a comida e em qual panela).
 - No cartão do take, o bloco aparece como etiqueta amarela e o preparo numa caixa amarela "🍲 Preparar".
 - Na tela de um produto em Gravação, há abas para filtrar por bloco e um quadro "O que preparar", que junta o preparo dos takes que ainda faltam gravar.
+
+## 4. Takes extras por produto (pedido em 21/12)
+- Na tela de gravação do produto, um botão **"Subir material extra"**, para cenas ou falas que surgiram na hora e não estão no roteiro. Os arquivos vão para a pasta do produto, marcados como extra.
+- A skill de edição (edicao-tiktokshop) precisa listar e aproveitar esses extras, encaixando onde fizer sentido mesmo que não batam com a cena prevista. Ela não pode recusar material por divergência com o roteiro.
