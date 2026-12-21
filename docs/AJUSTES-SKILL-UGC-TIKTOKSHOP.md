@@ -70,3 +70,10 @@ O TikTok quer continuar sendo plataforma de entretenimento, não de comércio, e
 - **Só escrever o que ela vai gravar:** nada de citar uma cena (ex.: panqueca) que ela não vai produzir naquele bloco. Na dúvida, perguntar o que ela tem em casa.
 - **Ao refazer, não descartar o que foi bem recebido:** ela gostou dos corpos anteriores e pediu para ampliar. Reescrever do zero perdeu o que funcionava. Manter a base e acrescentar.
 - **Argumento "sem óleo" (P14):** antiaderente dispensa óleo e azeite: bom para quem está de dieta. Tem que aparecer provado (ovo frito na frigideira seca).
+
+### Regra central do corpo (P14, 21/12)
+- **Um vídeo = a jornada inteira.** No TikTok Shop a pessoa decide a compra naquele vídeo. Cada vídeo percorre conhecimento → consideração → conversão → ação, que é o AIDA: Atenção (gancho com situação da rotina), Interesse (como o produto ajuda na vida dela), Desejo (benefícios + quebra de objeções, com prova), Ação (CTA).
+- **Cada corpo quebra todas as objeções principais**, como um UGC de anúncio. Não existe "um argumento por corpo". Os corpos variam o ângulo e a ordem, não a cobertura.
+- Antes de escrever: listar as objeções de quem compra aquele tipo de produto (funciona mesmo? dura? serve pra mim? é fácil de cuidar? vale o preço?) e marcar em qual trecho de cada corpo cada uma é quebrada.
+- **Duração:** o corpo pode ter 30 a 40 s. O desafio é cobrir tudo no menor tempo, mas sem cortar argumento.
+- **Argumento irrelevante sai:** "um óleo a menos pra comprar no mercado" não pesa na decisão. Cada frase tem que responder uma dúvida real.
