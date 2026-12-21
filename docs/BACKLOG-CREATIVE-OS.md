@@ -19,3 +19,8 @@ Contexto: roteirização do P12 (kit de potes) para TikTok Shop.
 - Hoje o tipo do take (falado / narração / encenado) aparece só como etiqueta pequena. Dar destaque (ícone/cor) e agrupar os takes do corpo por corpo (A, B, C).
 - A aba Narrações só lista narração por vídeo (`narracao.precisa`). As narrações compartilhadas por corpo (takes "Narração (só voz)") deveriam aparecer lá também.
 - Semana nova (2026-S51) ainda não existe em `semanas`, então o painel da semana no Início não conta esses vídeos.
+
+## Feito em 21/12: bloco e preparo no take
+- Os takes ganharam dois campos: `bloco` (ex.: "Bloco 1 · você sozinha", "Bloco 2 · ceia") e `preparo` (a comida e em qual panela).
+- No cartão do take, o bloco aparece como etiqueta amarela e o preparo numa caixa amarela "🍲 Preparar".
+- Na tela de um produto em Gravação, há abas para filtrar por bloco e um quadro "O que preparar", que junta o preparo dos takes que ainda faltam gravar.

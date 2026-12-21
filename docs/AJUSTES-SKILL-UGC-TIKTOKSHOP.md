@@ -152,3 +152,4 @@ O TikTok quer continuar sendo plataforma de entretenimento, não de comércio, e
 ## Comida especificada em cada take (21/12)
 - **Todo take de panela, frigideira ou utensílio diz qual é a comida e em qual peça**, com o tamanho. Exemplo: "🍲 COMIDA: ARROZ na panela de 16 cm". Quando a peça aparece vazia, só com água ou já usada, o take diz isso também.
 - No fim do roteiro de cozinha, entregar o **cardápio completo do dia de gravação**, para quem vai cozinhar saber o que preparar e em qual panela.
+- **No app:** o cadastro grava `bloco` e `preparo` em cada take. Na hora de gravar, ela vê a etiqueta do bloco e a caixa "🍲 Preparar", e no topo do produto aparece o quadro "O que preparar". Os textos que estão nesses campos não se repetem no `oQueFazer`.
