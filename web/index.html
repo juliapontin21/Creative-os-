@@ -194,6 +194,29 @@ body.is-dragging{overflow:hidden;touch-action:none}
 .boot{display:grid;place-items:center;min-height:60vh;color:var(--muted);text-align:center;gap:10px}
 .sim{font-size:.7rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--warn);background:var(--warn-soft);border-radius:6px;padding:2px 6px}
 .folder{font-family:var(--f-mono);font-size:.74rem;background:var(--sunk);border-radius:8px;padding:8px 10px;overflow-x:auto;white-space:nowrap}
+/* Calendário TikTok */
+.tk-mes{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;margin-top:4px}
+.tk-dia{border:1px solid var(--line);background:var(--surface);border-radius:9px;min-height:74px;padding:4px 3px;display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;min-width:0}
+.tk-dia.out{opacity:.4}.tk-dia.today{border:2px solid var(--accent)}.tk-dia.late{background:#FFF4C2}
+.tk-dia .dn{font-size:.74rem;font-weight:700}
+.tk-n{font-family:var(--f-mono);font-size:.68rem;padding:1px 4px;border-radius:5px;background:var(--sunk);color:var(--muted)}
+.tk-n.part{background:var(--warn-soft);color:var(--warn)}.tk-n.full{background:var(--ok-soft);color:var(--ok)}
+.tk-pl{font-size:.62rem;border:1px dashed var(--accent);color:var(--accent);border-radius:5px;padding:0 3px}
+.tk-cats{display:flex;gap:2px}.tk-cats i{width:6px;height:6px;border-radius:50%}
+.tk-late{font-size:.58rem;font-weight:800;color:#7A5A00}
+.tk-vid{display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-left:4px solid var(--c);background:var(--surface);border-radius:10px;padding:6px 8px;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.tk-vid.late{background:#FFF4C2}.tk-vid.dragging{opacity:.35}
+.tk-open{border:0;background:none;padding:0;text-align:left;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+details.sec.card>summary{list-style:none}
+/* Produtos */
+.pd-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+.pd-card{gap:8px}.pd-card.pd-off{opacity:.6}
+.pd-open{display:flex;gap:10px;align-items:center;border:0;background:none;padding:0;text-align:left;min-width:0;flex:1}
+.pd-foto{width:48px;height:48px;border-radius:10px;object-fit:cover;flex:none;background:var(--sunk)}
+.pd-foto.lg{width:72px;height:72px}
+.pd-sem{display:grid;place-items:center;font-family:var(--f-display);font-weight:800;color:var(--muted);font-size:1.2rem}
+.pd-chk{padding:4px 6px 0 0}.pd-chk input{width:20px;height:20px;accent-color:var(--accent)}
+.kpi.pd-on{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
 /* Meu Criativo */
 .mc-id{font-family:var(--f-mono);font-size:.76rem;font-weight:500;color:var(--muted);white-space:nowrap}
 .mc-item{display:flex;gap:10px;align-items:center;padding:11px 2px;border:0;border-top:1px solid var(--line);background:none;text-align:left;width:100%;min-width:0}
@@ -213,6 +236,58 @@ body.is-dragging{overflow:hidden;touch-action:none}
 .mc-kv dt{color:var(--muted)} .mc-kv dd{margin:0;min-width:0;overflow-wrap:anywhere}
 .kpis .kpi.tap{text-align:left}
 details summary{cursor:pointer}
+
+/* Instagram */
+.ws-sw{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:2px 10px;font-size:.72rem;font-weight:700;color:var(--muted);margin-bottom:4px;letter-spacing:.02em}
+.ws-card{display:flex;align-items:center;gap:14px;text-align:left;border:1px solid var(--line);background:var(--surface);border-radius:18px;padding:18px;min-height:96px}
+.ws-card b{display:block;font-family:var(--f-display);font-size:1.25rem;margin-bottom:2px}
+.ws-card.last{border-color:var(--ink)}
+.ws-em{font-size:1.7rem;width:48px;height:48px;border-radius:14px;background:var(--sunk);display:grid;place-items:center;flex:none}
+nav.bottom.ig .in{grid-template-columns:repeat(4,1fr)}
+.ig-dot{display:inline-block;width:9px;height:9px;border-radius:50%;flex:none}
+.ig-row{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);display:flex;flex-direction:column;min-width:0}
+.ig-row.late{border-color:var(--bad)}
+.ig-main{display:flex;align-items:center;gap:10px;border:0;background:transparent;text-align:left;padding:12px 14px;min-width:0;width:100%}
+.ig-main b{display:block;overflow:hidden;text-overflow:ellipsis}
+.ig-main .small{display:block}
+.ig-acts{display:flex;gap:6px;flex-wrap:wrap;align-items:center;padding:0 14px 12px}
+.ig-bar{display:flex;height:10px;border-radius:99px;overflow:hidden;gap:2px}
+.ig-leg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:.78rem;color:var(--muted);align-items:center}
+.ig-leg span{display:inline-flex;align-items:center;gap:5px}
+.ig-mes{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
+.ig-dia{aspect-ratio:1/1.15;border:1px solid var(--line);background:var(--surface);border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:4px 2px;gap:3px;min-width:0;position:relative}
+.ig-dia.out{opacity:.4}.ig-dia.today{border:2px solid var(--accent)}.ig-dia.sel{background:var(--ink);color:var(--bg)}.ig-dia.late{border-color:var(--bad)}
+.ig-dia .dn{font-size:.82rem;font-weight:700}
+.ig-dots{display:flex;gap:2px;flex-wrap:wrap;justify-content:center}.ig-dots .ig-dot{width:6px;height:6px}
+.ig-n{font-size:.66rem;font-weight:700;color:var(--muted)}.ig-n.done{color:var(--ok)}
+.ig-g{font-size:.6rem;position:absolute;top:2px;right:3px}
+.ig-dia.th{background-size:cover;background-position:center;color:#fff;justify-content:space-between;padding:3px}
+.ig-dia.th .dn{background:rgba(0,0,0,.5);border-radius:99px;padding:0 6px;align-self:flex-start}
+.ig-dia.th .ig-n{background:rgba(0,0,0,.5);color:#fff;border-radius:99px;padding:0 5px;align-self:flex-end}.ig-dia.th .ig-n.done{background:var(--ok)}
+.ig-dia.vazio{border:1.5px dashed var(--warn);background:transparent}.ig-dia.vazio .ig-n{color:var(--warn)}
+.ig-dia.th.sel{outline:3px solid var(--ink);outline-offset:1px}
+.ig-grade{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;border-radius:12px;overflow:hidden}
+.ig-tile{aspect-ratio:3/4;position:relative;overflow:hidden;border:0;padding:0;background:var(--sunk);display:block;width:100%;color:inherit}
+.ig-tile img{width:100%;height:100%;object-fit:cover;display:block}
+.ig-tile .ph{position:absolute;inset:0;display:flex;align-items:flex-end;padding:8px;font-size:.7rem;font-weight:700;line-height:1.2;text-align:left;color:#fff}
+.ig-tile .lb{position:absolute;top:5px;left:5px;font-size:.64rem;font-weight:700;background:rgba(0,0,0,.55);color:#fff;border-radius:99px;padding:1px 6px}
+.ig-tile .ic{position:absolute;top:5px;right:6px;font-size:.72rem;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+.ig-tile.old{opacity:.5}
+.ig-media{position:relative;border-radius:14px;overflow:hidden;background:var(--sunk);aspect-ratio:9/16;max-height:70vh;margin:0 auto;width:100%;max-width:400px;display:grid;place-items:center}
+.ig-media.sq{aspect-ratio:3/4}
+.ig-media img,.ig-media video{width:100%;height:100%;object-fit:cover;display:block;background:#000}
+.ig-media video{object-fit:contain}
+.ig-media .play{position:absolute;inset:0;display:grid;place-items:center;border:0;background:rgba(0,0,0,.18);color:#fff;font-size:2.6rem;cursor:pointer}
+.ig-media .vazio{padding:20px;text-align:center;color:var(--muted);font-size:.85rem;display:flex;flex-direction:column;gap:10px;align-items:center}
+.ig-slides{display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x mandatory}.ig-slides img{width:85%;flex:none;scroll-snap-align:center;border-radius:12px;aspect-ratio:3/4;object-fit:cover}
+.ig-dcard{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px;display:flex;flex-direction:column;gap:10px;margin-bottom:10px}
+.ig-steps{display:flex;flex-wrap:wrap;gap:4px;margin-top:12px}
+.ig-steps span{font-size:.76rem;font-weight:700;padding:4px 10px;border-radius:99px;background:var(--sunk);color:var(--muted)}
+.ig-steps span.ok{background:var(--ok-soft);color:var(--ok)}.ig-steps span.cur{background:var(--ink);color:var(--bg)}
+.ig-gancho{border-left:4px solid var(--accent);font-size:1.02rem;font-weight:600}
+.ig-txt p{margin:0 0 8px}.ig-txt h4{margin:10px 0 4px;font-size:.92rem}.ig-li{margin:0 0 4px}
+.ig-blk summary{cursor:pointer;list-style:none}.ig-blk summary::after{content:" ▾";color:var(--muted)}
+.ig-chk{align-items:flex-start;gap:10px;font-size:.9rem}.ig-chk input{width:20px;height:20px;margin-top:1px}
 </style>
 
 <div id="app"></div>
@@ -259,6 +334,7 @@ const CTX={
   carro:{l:'Carro / estrada',s:['carro','estrada','dirigindo']},
   rua:{l:'Rua',s:['na rua','calcada','pela cidade','andando na rua']}
 };
+const REF_TAGS=['UGC trabalhos','Natal ideias','Livros, séries, filmes e podcast','Edição / ideia / formato','Conteúdo MKT pra mim','IAs / ferramentas','UGC ideias','Estratégia de conteúdo','Branding pessoal','Gravar viagem'];
 const CAP_QUICK=['Estou na praia','Estou na academia','Estou cozinhando','Estou em um restaurante','Estou em um evento','Estou no notebook','Estou arrumando a mala','Estou em reunião'];
 
 /* ============ ESTADO E PERSISTÊNCIA ============ */
@@ -377,21 +453,29 @@ const I={
   ideias:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 00-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0012 3z"/></svg>',
   producao:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="13" height="11" rx="2"/><path d="M16 11l5-3v9l-5-3"/></svg>',
   calendario:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>',
+  produtos:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></svg>',
+  mais:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg>',
   roteiros:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h8l4 4v14H7z"/><path d="M15 3v4h4M10 12h6M10 16h6"/></svg>',
   projetos:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>'
 };
 
 /* ============ RENDER PRINCIPAL ============ */
-const VIEWS=[['inicio','Início'],['roteiros','Roteiros'],['producao','Produção'],['ideias','Notas'],['calendario','Agenda']];
+const VIEWS=[['inicio','Início'],['produtos','Produtos'],['producao','Produção'],['calendario','Calendário'],['mais','Mais']];
+const IG_VIEWS=[['ig_hoje','Hoje','inicio'],['ig_prod','Produção','producao'],['ig_cal','Calendário','calendario'],['ig_mais','Mais','mais']];
 function render(){
   applyCtxs();
   const app=document.getElementById('app');
   if(MODE==='loading'){app.innerHTML=`<div class="wrap"><div class="boot"><div><span class="rec-dot"></span></div><div>Abrindo seu Creative OS…</div></div></div>`;return}
   if(MODE==='login'){app.innerHTML=`<div class="wrap">${vLogin()}</div>`;return}
   if(MODE==='error'){app.innerHTML=`<div class="wrap"><div class="boot"><div class="notice bad">${h(UI._err||'Algo deu errado.')}</div><button class="btn" onclick="location.reload()">Tentar de novo</button></div></div>`;return}
-  const body=({falar:vFalar,inicio:vInicio,roteiros:vRoteiros,ideias:vIdeias,producao:vProducaoMC,calendario:vCalendario,ajustes:vAjustes}[UI.view]||vInicio)();
+  if(!UI.ws){app.innerHTML=`<div class="wrap">${vEscolha()}</div>`;return}
+  const IGW=UI.ws==='instagram';
+  if(IGW&&!IG_VIEWS.some(v=>v[0]===UI.view)&&!['ig_banco','agenda','ajustes'].includes(UI.view))UI.view='ig_hoje';
+  if(!IGW&&UI.view.startsWith('ig_'))UI.view='inicio';
+  const body=({falar:vFalar,inicio:vInicio,roteiros:vRoteiros,ideias:vIdeias,producao:vProducaoMC,calendario:vCalTikTok,ajustes:vAjustes,produtos:vProdutos,mais:vMais,agenda:vCalendario,pendencias:vPendencias,ig_hoje:vIgHoje,ig_prod:vIgProd,ig_cal:vIgCal,ig_mais:vIgMais,ig_banco:vIgBanco}[UI.view]||vInicio)();
+  const NV=IGW?IG_VIEWS:VIEWS,maisSub=IGW?['ig_banco','agenda','ajustes']:['roteiros','ideias','agenda','ajustes','pendencias'],maisK=IGW?'ig_mais':'mais';
   app.innerHTML=`<div class="wrap">${body}</div>
-  <nav class="bottom" aria-label="Navegação"><div class="in">${VIEWS.map(([k,l])=>`<button class="${UI.view===k?'on':''}" data-act="go" data-v="${k}">${I[k]}${l}</button>`).join('')}</div></nav>`;
+  <nav class="bottom ${IGW?'ig':''}" aria-label="Navegação"><div class="in">${NV.map(([k,l,ic])=>`<button class="${UI.view===k||(k===maisK&&maisSub.includes(UI.view))?'on':''}" data-act="go" data-v="${k}">${I[ic||k]}${l}</button>`).join('')}</div></nav>`;
   if(UI.detail)renderDetail();
 }
 function reminders(){
@@ -406,19 +490,21 @@ function reminders(){
     if(cs.length){add(d<=0?95:90-d*3,d<=3?'bad':'warn',`<b>${h(e.title)}</b> ${quando}: ${cs.length} conteúdo${cs.length>1?'s':''} para gravar${semTakes?`, <b>${semTakes} ainda sem takes</b>`:''}${pend?` · ${pend} com takes pendentes`:''}.`,`data-act="go-filter" data-ev="${e.id}"`)}
     else if(d>0)add(60-d,'info',`<b>${h(e.title)}</b> ${quando}. Nenhum conteúdo planejado para ele ainda.`,`data-act="cal-day" data-d="${e.date}"`);
   });
-  const tdy=S.takes.filter(t=>t.status!=='gravado'&&takeDay(t)===TODAY).length,late=S.takes.filter(t=>t.status!=='gravado'&&takeDay(t)&&takeDay(t)<TODAY).length;
+  const OLD=!MC.on;
+  const tdy=!OLD?0:S.takes.filter(t=>t.status!=='gravado'&&takeDay(t)===TODAY).length,late=!OLD?0:S.takes.filter(t=>t.status!=='gravado'&&takeDay(t)&&takeDay(t)<TODAY).length;
   if(tdy)add(97,'acc',`<b>Hoje: ${tdy} take${tdy>1?'s':''} para gravar.</b>`,`data-act="cal-day" data-d="${TODAY}"`);
   if(late)add(96,'bad',`<b>${late} take${late>1?'s':''} atrasado${late>1?'s':''}</b> (a data já passou). Grave ou arraste para outro dia.`,`data-act="cal-late"`);
-  const ed=S.contents.filter(c=>c.status==='Edição');
+  const ed=!OLD?[]:S.contents.filter(c=>c.status==='Edição');
   if(ed.length)add(80,'warn',ed.length===1?`<b>${h(ed[0].title)}</b> está esperando edição.`:`<b>${ed.length} vídeos esperando edição:</b> ${ed.slice(0,3).map(c=>h(c.title)).join(' · ')}`,`data-act="go" data-v="producao" data-tab="edicao"`);
-  S.contents.filter(readyForEdit).forEach(c=>add(85,'ok',`Todos os takes de <b>${h(c.title)}</b> gravados. Marque a captação como completa para ir para edição.`,open(c)));
-  const post=S.contents.filter(c=>c.status==='Postagem');
+  if(OLD)S.contents.filter(readyForEdit).forEach(c=>add(85,'ok',`Todos os takes de <b>${h(c.title)}</b> gravados. Marque a captação como completa para ir para edição.`,open(c)));
+  const post=!OLD?[]:S.contents.filter(c=>c.status==='Postagem');
   if(post.length)add(75,'acc',`<b>${post.length} vídeo${post.length>1?'s':''} pronto${post.length>1?'s':''} para postar</b>${post.some(c=>!S.pubs.some(p=>p.contentId===c.id))?' · defina a data':''}.`,`data-act="go" data-v="producao" data-tab="edicao"`);
   S.events.filter(e=>['edicao','revisao'].includes(e.type)&&e.status!=='concluido'&&e.date>=TODAY&&diffDays(TODAY,e.date)<=1).forEach(e=>add(88,'bad',`${EVT[e.type]} de <b>${h(e.title.replace(/^[^:]+: /,''))}</b> vence ${rel(e.date)}.`,`data-act="cal-day" data-d="${e.date}"`));
   S.pubs.filter(p=>p.status!=='Publicado'&&p.date>=TODAY&&diffDays(TODAY,p.date)<=1).forEach(p=>{const c=byId('contents',p.contentId);add(92,'acc',`Postar <b>${h(c?.title||'conteúdo')}</b> no ${h(p.platform)} ${rel(p.date)}${p.time?' às '+h(p.time):''}.`,c?open(c):'')});
   S.pubs.filter(p=>p.status!=='Publicado'&&p.date<TODAY).forEach(p=>{const c=byId('contents',p.contentId);add(93,'bad',`Postagem atrasada: <b>${h(c?.title||'conteúdo')}</b> (${fmtShort(p.date)}).`,c?open(c):'')});
-  S.contents.forEach(c=>{if(contentConflicts(c).length)add(70,'bad',`Conflito de datas em <b>${h(c.title)}</b>.`,open(c))});
-  if(MC.on){const rv=MC.S.videos.filter(v=>mst(v,'roteiro')==='a_revisar').length,ed=MC.S.videos.filter(v=>mst(v,'edicao')==='em_revisao').length,tt=arr(UI.tt?.drafts).filter(r=>r.status==='no_tiktok').length;
+  if(OLD)S.contents.forEach(c=>{if(contentConflicts(c).length)add(70,'bad',`Conflito de datas em <b>${h(c.title)}</b>.`,open(c))});
+  if(MC.on){pAtivos().forEach(p=>{const z=pPrazo(p);if(z&&!z.ok&&z.nivel!=='ok')add(z.nivel==='atencao'?86:98,z.nivel==='atencao'?'warn':'bad',`<b>${h(p.nome)}</b>: ${z.dias<0?'prazo da amostra vencido':z.dias===0?'amostra vence hoje':`amostra vence em ${z.dias} dia${z.dias>1?'s':''}`}. Falta o 1º vídeo publicado.`,`data-act="pd-open" data-id="${h(p.id)}"`)});
+    const rv=MC.S.videos.filter(v=>mst(v,'roteiro')==='a_revisar').length,ed=MC.S.videos.filter(v=>mst(v,'edicao')==='em_revisao').length,tt=arr(UI.tt?.drafts).filter(r=>r.status==='no_tiktok').length;
     if(ed)add(91,'warn',`<b>${ed} ediç${ed>1?'ões':'ão'} para você revisar.</b>`,`data-act="go" data-v="producao"`);
     if(tt)add(89,'acc',`<b>${tt} rascunho${tt>1?'s':''} no TikTok</b> esperando legenda e publicação.`,`data-act="go-tt"`);
     if(rv)add(72,'warn',`<b>${rv} roteiro${rv>1?'s':''} a revisar.</b>`,`data-act="mc-revfilt"`)}
@@ -426,7 +512,7 @@ function reminders(){
 }
 function bell(){const n=reminders().filter(r=>r.lvl!=='info').length;return`<button class="icon-btn" data-act="reminders" aria-label="Lembretes" style="position:relative">🔔${n?`<span style="position:absolute;top:-4px;right:-4px;background:var(--accent);color:var(--on-accent);border-radius:99px;font-size:.66rem;font-weight:800;min-width:18px;height:18px;display:grid;place-items:center;padding:0 4px">${n}</span>`:''}</button>`}
 function remRow(r){return`<button class="notice ${r.lvl==='acc'?'':r.lvl} card tap" style="border:0;text-align:left;display:block;line-height:1.4" ${r.act}><span>${r.text}</span></button>`}
-function topBar(title,eyebrow,right=''){return`<header class="top"><div class="grow"><div class="eyebrow">${eyebrow||''}</div><h1>${title}</h1></div>${UI.view!=='falar'?`<button class="icon-btn" data-act="go" data-v="falar" aria-label="Falar um comando">🎙</button>`:''}${UI.view!=='inicio'?bell():''}${right}${UI.view!=='ajustes'?`<button class="icon-btn" data-act="go" data-v="ajustes" aria-label="Ajustes: TikTok e conta">⚙</button>`:''}</header>`}
+function topBar(title,eyebrow,right=''){if(UI.ws==='instagram')return igTop(title,eyebrow,right);return`<header class="top"><div class="grow">${wsChip()}<div class="eyebrow">${eyebrow||''}</div><h1>${title}</h1></div>${UI.view!=='falar'?`<button class="icon-btn" data-act="go" data-v="falar" aria-label="Falar um comando">🎙</button>`:''}${UI.view!=='inicio'?bell():''}${right}${UI.view!=='ajustes'?`<button class="icon-btn" data-act="go" data-v="ajustes" aria-label="Ajustes: TikTok e conta">⚙</button>`:''}</header>`}
 function modeNote(){
   if(MODE==='local')return`<div class="notice info">Modo local: os dados ficam só neste navegador. Abra pelo app do Claude, com sua conta, para salvar no seu banco.</div>`;
   return'';
@@ -435,12 +521,15 @@ function emptyAll(){return KEYS.every(k=>!S[k].length)}
 
 /* ---------- INÍCIO ---------- */
 function vInicio(){
-  const d=new Date();const R=reminders();const top=R.filter(r=>r.lvl!=='info').slice(0,3);
-  const items=calItems().filter(i=>i.date===TODAY);
+  const d=new Date(),dia_=MC.loaded&&!mcOff();
+  // O "Seu dia" já mostra amostras, atrasos e revisões: os lembretes não repetem.
+  const R=reminders().filter(r=>!(dia_&&/amostra|para você revisar|atrasad/i.test(r.text)));const top=R.filter(r=>r.lvl!=='info').slice(0,3);
+  const dia=UI.dia||TODAY,items=calItems().filter(i=>i.date===dia&&i.kind!=='mc');
   return topBar(`${['Bom dia','Boa tarde','Boa noite'][d.getHours()<12?0:d.getHours()<18?1:2]}, Julia`,fmtD(TODAY),bell())+modeNote()+
-  (top.length?`<div class="sec" style="margin-top:4px"><div class="sec-h"><h2>Lembretes</h2>${R.length>top.length?`<button class="btn ghost sm" data-act="reminders">Ver todos (${R.length})</button>`:''}</div><div class="list">${top.map(remRow).join('')}</div></div>`:'')+
-  mcPainel()+
-  (items.length?`<div class="sec"><div class="sec-h"><h2>Hoje na agenda</h2><button class="btn ghost sm" data-act="go" data-v="calendario">Agenda</button></div><div class="card">${items.map(calRow).join('')}</div></div>`:'');
+  (dia_?seuDia():'')+
+  (top.length?`<div class="sec"><div class="sec-h"><h2>Lembretes</h2>${R.length>top.length?`<button class="btn ghost sm" data-act="reminders">Ver todos (${R.length})</button>`:''}</div><div class="list">${top.map(remRow).join('')}</div></div>`:'')+
+  (items.length?`<div class="sec"><div class="sec-h"><h2>${dia===TODAY?'Hoje':'Neste dia'} na agenda</h2><button class="btn ghost sm" data-act="go" data-v="agenda">Agenda</button></div><div class="card">${items.map(calRow).join('')}</div></div>`:'')+
+  `<details class="sec"><summary class="sec-h" style="cursor:pointer"><h2>Visão da semana</h2><span class="small muted">toque para abrir</span></summary>${mcPainel()}</details>`;
 }
 function calRow(it){
   if(it.kind==='mc')return`<button class="cal-item card tap" style="border:0;padding:8px 0;background:transparent" ${it.act}><span class="time">${h(it.time)||'—'}</span><span class="stripe t-publicacao grow"><b>${h(it.label)}</b><br><span class="small muted">${h(it.sub||'')}</span></span></button>`;
@@ -629,7 +718,7 @@ function takeCard(t,o={}){
 const noteText=i=>i.text||[i.title,i.desc].filter(Boolean).join(' — ');
 const tagsOf=s=>[...new Set((String(s||'').match(/#[\p{L}\d_]+/gu)||[]).map(t=>norm(t)))];
 function notesFeed(){
-  const items=[...S.ideas.map(i=>({k:'note',i,txt:noteText(i),d:i.updatedAt||i.createdAt||''})),...S.refs.map(r=>({k:'ref',i:r,txt:[r.title,r.notes,r.why,r.adapt,allTags(r).join(' ')].join(' '),d:r.createdAt||''}))];
+  const items=[...S.ideas.map(i=>({k:'note',i,txt:noteText(i),d:i.updatedAt||i.createdAt||''})),...S.refs.map(r=>({k:'ref',i:r,txt:[r.title,r.notes,r.why,r.adapt,allTags(r).join(' '),arr(r.etiquetas).join(' ')].join(' '),d:r.createdAt||''}))].filter(x=>!UI.refTag||(x.k==='ref'&&arr(x.i.etiquetas).includes(UI.refTag)));
   const q=UI.noteQ.trim();if(!q)return items.sort((a,b)=>String(b.d).localeCompare(String(a.d)));
   const words=norm(q).split(/[^a-z0-9#]+/).filter(w=>w.length>1);
   return items.map(x=>{const hay=norm(x.txt);let s=0;words.forEach(w=>{if(w.startsWith('#')){if(tagsOf(x.txt).includes(w))s+=5}else if(hay.includes(w))s+=w.length>3?3:1;Object.entries(SYN).forEach(([k,v])=>{if(w.startsWith(k))v.forEach(y=>{if(hay.includes(norm(y)))s+=1})})});return{...x,s}}).filter(x=>x.s>0).sort((a,b)=>b.s-a.s);
@@ -638,7 +727,7 @@ function noteCard(x){
   const clamp='display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden';
   if(x.k==='note')return`<button class="card tap" data-act="open" data-t="idea" data-id="${x.i.id}" style="gap:4px"><div class="small" style="${clamp};-webkit-line-clamp:3;white-space:pre-line">${h(x.txt)}</div><div class="serves">${x.d?fmtShort(iso(new Date(x.d))):''}</div></button>`;
   const r=x.i;let host='';try{host=r.url?new URL(r.url).hostname.replace('www.',''):''}catch(e){}
-  return`<button class="card tap" data-act="open" data-t="ref" data-id="${r.id}" style="gap:4px;border-color:var(--accent-soft)"><div class="row between"><span class="eyebrow" style="color:var(--accent)">Vídeo de referência</span><span class="serves">${h(host)}</span></div><h3>${h(r.title||'Referência')}</h3>${r.adapt?`<div class="small muted" style="${clamp};-webkit-line-clamp:2"><b>Adaptar:</b> ${h(r.adapt)}</div>`:''}</button>`;
+  return`<button class="card tap" data-act="open" data-t="ref" data-id="${r.id}" style="gap:4px;border-color:var(--accent-soft)"><div class="row between"><span class="eyebrow" style="color:var(--accent)">Vídeo de referência</span><span class="serves">${h(host)}</span></div><h3>${h(r.title||'Referência')}</h3>${arr(r.etiquetas).length?`<div class="chips">${r.etiquetas.map(t=>`<span class="chip acc">${h(t)}</span>`).join('')}</div>`:''}${r.notes&&r.notes!==r.title?`<div class="small" style="${clamp};-webkit-line-clamp:2">${h(r.notes)}</div>`:''}${r.adapt?`<div class="small muted" style="${clamp};-webkit-line-clamp:2"><b>Adaptar:</b> ${h(r.adapt)}</div>`:''}</button>`;
 }
 function vIdeias(){
   let out=topBar('Notas','Ideias e referências');
@@ -655,6 +744,8 @@ function vIdeias(){
   </form>`;
   const all=[...S.ideas.map(noteText),...S.refs.map(r=>[r.title,r.notes,r.adapt].join(' '))].flatMap(tagsOf);
   const cnt={};all.forEach(t=>cnt[t]=(cnt[t]||0)+1);const tags=Object.entries(cnt).sort((a,b)=>b[1]-a[1]).slice(0,10).map(x=>x[0]);
+  const tagCount=t=>S.refs.filter(r=>arr(r.etiquetas).includes(t)).length;
+  out+=`<div class="sec"><div class="sec-h"><h2>Referências por etiqueta</h2><button class="btn sm" data-act="share-new">＋ Referência</button></div><div class="scroll-x"><button class="chip btn ${!UI.refTag?'on':''}" data-act="ref-tag" data-k="">Todas</button>${REF_TAGS.map(t=>`<button class="chip btn ${UI.refTag===t?'on':''}" data-act="ref-tag" data-k="${h(t)}">${h(t)} <span class="muted">${tagCount(t)}</span></button>`).join('')}</div></div>`;
   const feed=notesFeed();
   out+=`<form class="sec" data-form="noteq"><div class="cap-in"><input type="search" id="note-q" value="${h(UI.noteQ)}" placeholder="Buscar nas minhas ideias: natal, casal, #tiktokshop"><button class="btn" type="submit">Buscar</button></div>
     ${tags.length?`<div class="scroll-x">${tags.map(t=>`<button type="button" class="chip btn ${norm(UI.noteQ)===t?'on':''}" data-act="note-tag" data-k="${h(t)}">${h(t)}</button>`).join('')}</div>`:''}
@@ -863,14 +954,15 @@ function applyDatesPopup(){
 /* ---------- ARRASTAR (toque longo + arrastar; mouse também) ---------- */
 let DRAG=null,PEND=null;
 function dragStart(src,x,y){
+  if(src.dataset.dragVideo){const v=mById('videos',src.dataset.dragVideo);if(!v)return;const g=document.createElement('div');g.className='drag-ghost';g.textContent='📅 '+v.id+' · '+mProd(v.produto);document.body.appendChild(g);DRAG={vid:v.id,from:src.dataset.from,g,src,over:null};src.classList.add('dragging');document.body.classList.add('is-dragging');dragMove(x,y);return}
   const t=byId('takes',src.dataset.dragTake);if(!t)return;
   const g=document.createElement('div');g.className='drag-ghost';g.textContent='🎬 '+t.desc;document.body.appendChild(g);
   DRAG={id:t.id,from:src.dataset.from,g,src,over:null};src.classList.add('dragging');document.body.classList.add('is-dragging');dragMove(x,y);
 }
 function dragMove(x,y){if(!DRAG)return;DRAG.g.style.left=x+'px';DRAG.g.style.top=(y-34)+'px';
   const el=document.elementFromPoint(x,y)?.closest('[data-dropday]');if(DRAG.over&&DRAG.over!==el)DRAG.over.classList.remove('drop-on');if(el){el.classList.add('drop-on');DRAG.over=el}else DRAG.over=null}
-function dragEnd(){if(!DRAG)return;const to=DRAG.over?.dataset.dropday;DRAG.g.remove();DRAG.src.classList.remove('dragging');DRAG.over?.classList.remove('drop-on');document.body.classList.remove('is-dragging');const {id,from}=DRAG;DRAG=null;UI._justDragged=Date.now();if(to&&to!==from)moveTakes([id],to)}
-function pendStart(e,x,y){const src=e.target.closest('[data-drag-take]');if(!src||e.target.closest('.chk,button:not(.tdesc)'))return;PEND={src,x,y,timer:setTimeout(()=>{if(PEND){dragStart(PEND.src,PEND.x,PEND.y);PEND=null}},380)}}
+function dragEnd(){if(!DRAG)return;const to=DRAG.over?.dataset.dropday;DRAG.g.remove();DRAG.src.classList.remove('dragging');DRAG.over?.classList.remove('drop-on');document.body.classList.remove('is-dragging');const {id,from,vid}=DRAG;DRAG=null;UI._justDragged=Date.now();if(vid){if(to!==undefined&&to!==from)calMover(vid,to);return}if(to&&to!==from)moveTakes([id],to)}
+function pendStart(e,x,y){const src=e.target.closest('[data-drag-take],[data-drag-video]');if(!src||e.target.closest('.chk,button:not(.tdesc):not(.tk-open)'))return;PEND={src,x,y,timer:setTimeout(()=>{if(PEND){dragStart(PEND.src,PEND.x,PEND.y);PEND=null}},380)}}
 function pendCancel(){if(PEND){clearTimeout(PEND.timer);PEND=null}}
 document.addEventListener('touchstart',e=>{const p=e.touches[0];pendStart(e,p.clientX,p.clientY)},{passive:true});
 document.addEventListener('touchmove',e=>{const p=e.touches[0];if(DRAG){e.preventDefault();dragMove(p.clientX,p.clientY)}else if(PEND&&Math.hypot(p.clientX-PEND.x,p.clientY-PEND.y)>10)pendCancel()},{passive:false});
@@ -879,7 +971,7 @@ document.addEventListener('touchcancel',()=>{pendCancel();dragEnd()});
 document.addEventListener('mousedown',e=>{if(e.button===0)pendStart(e,e.clientX,e.clientY)});
 document.addEventListener('mousemove',e=>{if(DRAG)dragMove(e.clientX,e.clientY);else if(PEND&&Math.hypot(e.clientX-PEND.x,e.clientY-PEND.y)>6)pendCancel()});
 document.addEventListener('mouseup',()=>{pendCancel();dragEnd()});
-document.addEventListener('contextmenu',e=>{if(e.target.closest('[data-drag-take]'))e.preventDefault()});
+document.addEventListener('contextmenu',e=>{if(e.target.closest('[data-drag-take],[data-drag-video]'))e.preventDefault()});
 /* ---------- PROJETOS, PRODUTOS, INDICADORES ---------- */
 function vProjetos(){
   const tab=UI.projTab;
@@ -920,6 +1012,8 @@ function vNumeros(){
 function renderDetail(){
   const L=document.getElementById('layer');const D=UI.detail;
   if(!D){L.innerHTML='';return}
+  if(D.t==='ig'){L.innerHTML=`<div class="page"><div class="wrap" style="padding-bottom:40px">${pIg(igById(D.id))}</div></div>`;return}
+  if(D.t==='igdia'){L.innerHTML=`<div class="page"><div class="wrap" style="padding-bottom:40px">${pIgDia(D.d)}</div></div>`;return}
   if(D.t==='content')L.innerHTML=`<div class="page"><div class="wrap" style="padding-bottom:40px">${pContent(byId('contents',D.id))}</div></div>`;
   else if(D.t==='project')L.innerHTML=`<div class="page"><div class="wrap" style="padding-bottom:40px">${pProject(byId('projects',D.id))}</div></div>`;
   else if(D.t==='product')L.innerHTML=`<div class="page"><div class="wrap" style="padding-bottom:40px">${pProduct(byId('products',D.id))}</div></div>`;
@@ -1330,7 +1424,7 @@ function shopSummary(c){const s=shopOf(c);const ht=S.takes.filter(t=>t.hookId&&a
 /* ============ FORMULÁRIOS GENÉRICOS ============ */
 const opts=k=>()=>S[k].map(x=>[x.id,x.title||x.name||x.desc]);
 const FORMS={
-  ref:{key:'refs',title:'Referência',fields:[['title','Título','text'],['url','Link do vídeo','url'],['notes','Observações pessoais','textarea'],['why','Por que gostei','textarea'],['adapt','Como pretendo adaptar','textarea'],['objectives','Objetivos','chips',OBJ],['audiences','Público','chips',AUD],['formats','Formato','chips',FMT],['traits','Características','chips',TRAITS],['platforms','Plataformas','chips',PLAT],['productIds','Produtos','rel','products'],['projectIds','Projetos','rel','projects'],['contentIds','Conteúdos','rel','contents'],['ts.hook','TikTok Shop · gancho comercial','text'],['ts.benefit','TikTok Shop · benefício','text'],['ts.objection','TikTok Shop · objeção de compra','text'],['ts.context','TikTok Shop · contexto de uso','text'],['ts.style','TikTok Shop · estilo de venda','text']]},
+  ref:{key:'refs',title:'Referência',fields:[['title','Título','text'],['url','Link do vídeo','url'],['etiquetas','Etiquetas','chips',REF_TAGS],['notes','Observações pessoais','textarea'],['why','Por que gostei','textarea'],['adapt','Como pretendo adaptar','textarea'],['objectives','Objetivos','chips',OBJ],['audiences','Público','chips',AUD],['formats','Formato','chips',FMT],['traits','Características','chips',TRAITS],['platforms','Plataformas','chips',PLAT],['productIds','Produtos','rel','products'],['projectIds','Projetos','rel','projects'],['contentIds','Conteúdos','rel','contents'],['ts.hook','TikTok Shop · gancho comercial','text'],['ts.benefit','TikTok Shop · benefício','text'],['ts.objection','TikTok Shop · objeção de compra','text'],['ts.context','TikTok Shop · contexto de uso','text'],['ts.style','TikTok Shop · estilo de venda','text']]},
   idea:{key:'ideas',title:'Ideia',fields:[['title','Título','text'],['desc','Descrição','textarea'],['refIds','Referências','rel','refs'],['audience','Público-alvo','select',AUD],['objective','Objetivo estratégico','select',OBJ],['platform','Plataforma','select',PLAT],['format','Formato','select',FMT],['projectId','Projeto','one','projects'],['priority','Prioridade','select',PRIO],['status','Status','select',IDEA_ST],['date','Possível data de publicação','date']]},
   content:{key:'contents',title:'Conteúdo',fields:[['title','Título','text'],['refLink','Link de referência','url'],['platforms','Plataformas','chips',PLAT],['goal','Objetivo','text'],['audienceText','Público / persona','text'],['when','Quando / cenário','text'],['janela','Janela de gravação','select',JANELAS],['contexts','Contextos (para o Captar agora)','ctx'],['scriptState','Roteiro','select',SCRIPT_ST],['formatNote','Formato / orientação','text'],['notes','Observações','textarea'],['projectId','Projeto','one','projects'],['frontId','Frente do projeto','front'],['productIds','Produtos','rel','products'],['refIds','Referências salvas','rel','refs'],['objectives','Objetivos (para o equilíbrio)','chips',OBJ],['audiences','Públicos (para o equilíbrio)','chips',AUD]]},
   take:{key:'takes',title:'Take',fields:[['desc','Descrição','text'],['action','Tipo de ação','text'],['framing','Enquadramento','text'],['setting','Cenário','text'],['contexts','Contextos (onde dá para gravar)','ctx'],['location','Localização','text'],['participant','Participante','text'],['productIds','Produtos','rel','products'],['contentIds','Conteúdos que usam este take','rel','contents'],['duration','Duração desejada','text'],['priority','Prioridade','select',PRIO],['status','Status','select',['pendente','gravado']],['date','Data para gravar','date'],['fixedEventId','Data fixa: depende do compromisso','one','events'],['hardToRepeat','Oportunidade difícil de repetir','bool'],['notes','Observações','textarea']]},
@@ -1594,7 +1688,7 @@ const ACT={
   'ctx-edit':()=>{if(SD){SD.ctxEdit=!SD.ctxEdit;drawShop()}else if(DRAFT){DRAFT.ctxEdit=!DRAFT.ctxEdit;drawForm()}},
   'ctx-hide':d=>{toggleCtx(d.v,true);if(SD){SD.contexts=SD.contexts.filter(x=>x!==d.v);drawShop()}else if(DRAFT){drawForm()}toast('Contexto retirado da lista')},
   'ctx-unhide':d=>{toggleCtx(d.v,false);SD?drawShop():DRAFT&&drawForm()},
-  'close-detail':()=>{UI.detail=null;document.getElementById('layer').innerHTML='';render()},
+  'close-detail':()=>{const b=UI.detail&&UI.detail.back;UI.detail=b||null;if(b){renderDetail();render();return}document.getElementById('layer').innerHTML='';render()},
   'close-form':()=>closeForm(),
   'f-chip':d=>{const v=arr(getP(DRAFT.data,d.k));setP(DRAFT.data,d.k,v.includes(d.v)?v.filter(x=>x!==d.v):[...v,d.v]);drawForm()},
   'f-lvl':d=>{const v=arr(getP(DRAFT.data,d.k));const c=v.find(x=>x.ctx===d.v);const order=['principal','recomendado','alternativo'];let nv;if(!c)nv=[...v,{ctx:d.v,level:'principal'}];else{const i=order.indexOf(c.level);nv=i===2?v.filter(x=>x.ctx!==d.v):v.map(x=>x.ctx===d.v?{...x,level:order[i+1]}:x)}setP(DRAFT.data,d.k,nv);drawForm()},
@@ -1611,6 +1705,11 @@ const ACT={
   'tt-backfill':()=>{const n=prompt('Incluir vídeos que já estão nas pastas Editado dos últimos quantos dias?','7');if(n)ttDo({action:'backfill',days:+n},'Vou incluir os vídeos desses dias na próxima verificação').then(()=>ttDo({action:'sync'},'Procurando…'))},
   'tt-disconnect':()=>{if(confirm('Desconectar o TikTok? A fila continua salva, mas nada mais é enviado.'))ttDo({action:'disconnect'},'TikTok desconectado')},
   itab:d=>{UI.ideaTab=d.k;render()},
+  'ref-tag':d=>{UI.refTag=d.k||'';render()},
+  'share-new':()=>openShare({}),
+  'share-tag':(d,b)=>{const S2=UI._share;if(!S2)return;S2.tags=S2.tags.includes(d.k)?S2.tags.filter(x=>x!==d.k):[...S2.tags,d.k];b.classList.toggle('on')},
+  'share-save':()=>saveShare(),
+  'share-cancel':()=>{try{localStorage.removeItem('cos_share')}catch(_){}UI._share=null;closeForm()},
   ajtab:d=>{UI.ajTab=d.k;render();if(d.k==='tiktok'&&UI.tt)ttLoad()},
   'go-tt':()=>{UI.ajTab='tiktok';go('ajustes')},ptab:d=>{UI.prodTab=d.k;render()},jtab:d=>{UI.projTab=d.k;render();if(d.k==='tiktok'&&UI.tt)ttLoad()},
   cf:d=>{UI.contentF=d.k;render()},
@@ -1725,6 +1824,7 @@ function mcApply(r){
   const doc=Object.assign({id:r.id},r.data||{});
   if(r.col==='estado'&&r.id==='continuar'){MC.estado=r.data||{};return}
   if(r.col==='config'&&r.id==='geral'){MC.config=r.data||{};return}
+  if(r.col==='config'&&r.id==='regras'){MC.regras=r.data||{};return}
   if(!MC.S[r.col])return;
   const L=MC.S[r.col],i=L.findIndex(x=>x.id===r.id);if(i>=0)L[i]=doc;else L.push(doc);
 }
@@ -1743,7 +1843,7 @@ async function mcLoad(){
       mcSoftRender()}).subscribe()}catch(e){console.warn('realtime',e)}
   }
 }
-function mcSoftRender(){const a=document.activeElement;if(a&&(a.tagName==='TEXTAREA'||(a.tagName==='INPUT'&&a.type!=='search'))||document.querySelector('.sheet')){UI._mcDirty=true;return}render();if(UI.detail)renderDetail()}
+function mcSoftRender(){const a=document.activeElement;if([...document.querySelectorAll('video')].some(v=>!v.paused)){UI._mcDirty=true;return}if(a&&(a.tagName==='TEXTAREA'||(a.tagName==='INPUT'&&a.type!=='search'))||document.querySelector('.sheet')){UI._mcDirty=true;return}render();if(UI.detail)renderDetail()}
 document.addEventListener('focusout',()=>{if(UI._mcDirty)setTimeout(()=>{const a=document.activeElement;if(!(a&&(a.tagName==='TEXTAREA'||a.tagName==='INPUT'))&&!document.querySelector('.sheet')){UI._mcDirty=false;render()}},250)});
 async function mcSave(col,id,patch){
   if(!MC.on){toast('Os roteiros ainda não estão ligados ao app.');return false}
@@ -1928,10 +2028,11 @@ function mcTakeCard(t){
 function mcGravacao(){
   const P=UI.mc.prod;
   let o=`<div class="sec"><div class="tabs">${[['casa','Dentro de casa'],['externa','Externas']].map(([k,l])=>`<button class="${P.local===k?'on':''}" data-act="mc-plocal" data-k="${k}">${l}</button>`).join('')}</div>`;
+  if(P.sessao)return sessaoLista(P.sessao);
   if(!P.cenario){
     const cs=mcCenarios(P.local);
     if(!cs.length)return o+`<div class="empty">Nada para gravar aqui ainda. Depois que você aprovar os roteiros, o Claude monta os takes por cenário.</div></div>`;
-    return o+`<div class="list">${cs.map(c=>{const ts=MC.S.takes.filter(t=>t.cenario===c),pend=ts.filter(t=>t.status!=='recebido').length,cont=MC.S.videos.filter(v=>v.gravacao==='continuo'&&v.cenario===c&&mst(v,'roteiro')==='aprovado'&&mst(v,'captacao')!=='completa').length;return`<button class="card tap" data-act="mc-pcen" data-k="${h(c)}"><div class="row between"><h3>${h(c)}</h3>${pend+cont===0?'<span class="chip ok">Tudo gravado</span>':`<span class="chip acc">${pend+cont} a gravar</span>`}</div><span class="small muted">${pend} take(s) · ${cont} contínuo(s)</span>${ts.length?`<div class="bar acc"><i style="width:${Math.round(100*(ts.length-pend)/ts.length)}%"></i></div>`:''}</button>`}).join('')}</div></div>`;
+    return o+`<div class="list">${cs.map(c=>{const ts=MC.S.takes.filter(t=>t.cenario===c),pend=ts.filter(t=>t.status!=='recebido').length,cont=MC.S.videos.filter(v=>v.gravacao==='continuo'&&v.cenario===c&&mst(v,'roteiro')==='aprovado'&&mst(v,'captacao')!=='completa').length;return`<button class="card tap" data-act="mc-pcen" data-k="${h(c)}"><div class="row between"><h3>${h(c)}</h3>${pend+cont===0?'<span class="chip ok">Tudo gravado</span>':`<span class="chip acc">${pend+cont} a gravar</span>`}</div><span class="small muted">${pend} take(s) · ${cont} contínuo(s)</span>${ts.length?`<div class="bar acc"><i style="width:${Math.round(100*(ts.length-pend)/ts.length)}%"></i></div>`:''}</button>`}).join('')}</div></div>`+sessoesCard();
   }
   mcCont('gravacao',{cenario:P.cenario,produto:P.produto||'',modo:P.modo,local:P.local});
   o+=`<div class="row small"><button class="btn sm ghost" data-act="mc-pcen" data-k="">${P.local==='casa'?'Dentro de casa':'Externas'}</button>›<b>${h(P.cenario)}</b>${P.produto?`›<button class="btn sm ghost" data-act="mc-pprod" data-k="">${h(mProd(P.produto))}</button>`:''}</div>
@@ -1952,9 +2053,12 @@ function mcGravacao(){
     const preps=pts.filter(t=>t.preparo&&t.status!=='recebido');
     if(preps.length){const g={};preps.forEach(t=>{(g[t.bloco||'Sem bloco']=g[t.bloco||'Sem bloco']||[]).push(t)});
       o+=`<div class="card mc-prepcard"><h3>🍲 O que preparar</h3>${Object.keys(g).sort().map(b=>`<div class="small"><b>${h(b)}</b></div><ul class="mc-preplist">${[...new Set(g[b].map(t=>t.preparo))].map(x=>`<li>${h(x)} <span class="muted mono">(${g[b].filter(t=>t.preparo===x).map(t=>h(t.id)).join(', ')})</span></li>`).join('')}</ul>`).join('')}</div>`}
-    return o+`<div class="list">${pts.map(mcTakeCard).join('')}</div></div>`;
+    const pend=pts.filter(t=>t.status!=='recebido'),feitos=pts.filter(t=>t.status==='recebido');
+    return o+`<div class="sec-h"><h2>A gravar</h2><span class="small muted">${pend.length} de ${pts.length}</span></div>
+    ${pend.length?`<div class="list">${pend.map(mcTakeCard).join('')}</div>`:'<div class="notice ok">Todos os takes deste produto foram enviados.</div>'}
+    ${feitos.length?`<details class="sec"${pend.length?'':' open'}><summary class="sec-h" style="cursor:pointer"><h2>Já enviados</h2><span class="small muted">${feitos.length} · toque para ver</span></summary><div class="list" style="margin-top:10px">${feitos.map(mcTakeCard).join('')}</div></details>`:''}</div>`;
   }
-  const cv=MC.S.videos.filter(v=>v.gravacao==='continuo'&&v.cenario===P.cenario&&mst(v,'roteiro')==='aprovado');
+  const cv=MC.S.videos.filter(v=>v.gravacao==='continuo'&&v.cenario===P.cenario&&mst(v,'roteiro')==='aprovado').sort((a,b)=>(mst(a,'captacao')==='completa')-(mst(b,'captacao')==='completa')||numSort(a,b));
   if(!cv.length)return o+`<div class="empty">Nenhum vídeo contínuo neste cenário.</div></div>`;
   return o+`<div class="list">${cv.map(v=>`<div class="card"><div class="row between"><span><span class="mc-id">${h(v.id)}</span> · <b>${h(mProd(v.produto))}</b></span>${mpill('captacao',mst(v,'captacao'))}</div>
   <div class="chips">${[v.formato,FUNIL[v.funil],v.duracao].filter(Boolean).map(x=>`<span class="chip">${h(x)}</span>`).join('')}</div>
@@ -1962,7 +2066,7 @@ function mcGravacao(){
   <div class="row between"><span class="mono muted">VC-${h(v.id)}</span><button class="btn sm pri" data-act="mc-up" data-k="video" data-id="${h(v.id)}">Subir vídeo</button></div></div>`).join('')}</div></div>`;
 }
 function mcNarracoes(){
-  const vs=MC.S.videos.filter(v=>v.narracao&&v.narracao.precisa&&mst(v,'roteiro')==='aprovado');
+  const vs=MC.S.videos.filter(v=>v.narracao&&v.narracao.precisa&&mst(v,'roteiro')==='aprovado').sort((a,b)=>(a.narracao.status==='recebida')-(b.narracao.status==='recebida')||numSort(a,b));
   if(!vs.length)return`<div class="empty" style="margin-top:12px">Nenhuma narração para gravar agora.</div>`;
   return[...new Set(vs.map(v=>v.produto))].map(p=>`<div class="sec"><div class="sec-h"><h2>${h(mProd(p))}</h2></div>${vs.filter(v=>v.produto===p).map(v=>{const pend=v.narracao.status!=='recebida';return`<div class="card"><div class="row between"><span><span class="mc-id">NAR-${h(v.id)}</span> <span class="small muted">· ${h(v.formato||'')}</span></span>${pend?'<span class="chip warn">Pendente</span>':'<span class="chip ok">Recebida</span>'}</div>${v.narracao.texto?`<div class="mc-fala mc-box">${h(v.narracao.texto)}</div>`:''}${pend?`<div class="row" style="justify-content:flex-end"><button class="btn sm pri" data-act="mc-up" data-k="narracao" data-id="${h(v.id)}">Subir narração</button></div>`:''}</div>`}).join('')}</div>`).join('');
 }
@@ -2142,7 +2246,7 @@ Object.assign(ACT,{
   'mc-ed':d=>{UI.mc.ed=d.id;go('producao')},
   'mc-edback':()=>{UI.mc.ed=null;render()},
   'mc-back':()=>{if(UI.mc.rev&&UI.mc.lista)UI.mc.rev=null;else{UI.mc.rev=null;UI.mc.lista=null}render();window.scrollTo(0,0)},
-  'mc-rtab':d=>{UI.mc.rtab=d.k;UI.mc.produto=null;render()},
+  'mc-rtab':d=>{if(d.k==='produtos'){go('produtos');return}UI.mc.rtab=d.k;UI.mc.produto=null;render()},
   'mc-revstart':()=>mcOpenRev(UI.mc.lista.ids,0),
   'mc-revat':d=>mcOpenRev(UI.mc.lista.ids,+d.i),
   'mc-revfilt':()=>mcOpenRev(mcFilt().map(v=>v.id),0),
@@ -2200,9 +2304,468 @@ function mcCalItems(){
   const out=[];
   arr(UI.tt?.drafts).forEach(r=>{if(!r.sent_at||['erro','ignorado','substituido'].includes(r.status))return;const d=iso(new Date(r.sent_at));out.push({kind:'mc',type:'publicacao',date:d,time:'',label:(r.status==='publicado'?'Publicado: ':'Rascunho: ')+[r.video_code,r.product].filter(Boolean).join(' · '),sub:r.status==='publicado'?'Publicado no TikTok':'Rascunho no TikTok · cole a legenda e publique',act:'data-act="go-tt"'})});
   const inTT=new Set(arr(UI.tt?.drafts).map(r=>r.video_code).filter(Boolean));
-  MC.S.videos.forEach(v=>{const d=v.publicacao&&v.publicacao.data;if(!d||inTT.has(v.id))return;out.push({kind:'mc',type:'publicacao',date:String(d).slice(0,10),time:v.publicacao.hora||'',label:'Postar: '+v.id+' · '+mProd(v.produto),sub:MST.publicacao[mst(v,'publicacao')]?.[0]||'',act:`data-act="mc-ed" data-id="${h(v.id)}"`})});
+  const porDia={};MC.S.videos.forEach(v=>{const d=v.publicacao&&v.publicacao.data;if(!d||inTT.has(v.id))return;(porDia[String(d).slice(0,10)]=porDia[String(d).slice(0,10)]||[]).push(v)});
+  Object.entries(porDia).forEach(([d,vs])=>out.push({kind:'mc',type:'publicacao',date:d,time:'',label:`TikTok: ${vs.length} postage${vs.length>1?'ns':'m'}`,sub:[...new Set(vs.map(v=>mProd(v.produto)))].slice(0,3).join(' · '),act:`data-act="cal-dia" data-d="${d}"`}));
+  if(false)MC.S.videos.forEach(v=>{const d=v.publicacao&&v.publicacao.data;if(!d||inTT.has(v.id))return;out.push({kind:'mc',type:'publicacao',date:String(d).slice(0,10),time:v.publicacao.hora||'',label:'Postar: '+v.id+' · '+mProd(v.produto),sub:MST.publicacao[mst(v,'publicacao')]?.[0]||'',act:`data-act="mc-ed" data-id="${h(v.id)}"`})});
   return out;
 }
+
+/* ============ PRODUTOS (gestão, prazos, prioridade) ============ */
+/* Regras editáveis em Ajustes → Regras (doc config/regras). */
+const REG_DEF={prazoDias:15,metaPorProduto:20,comissaoAlta:10,viralViews:30000,replicacoes:10,vendasDia:5,vendasDias:10,semPostarDias:15,maxPorDia:5,estoqueDias:7,gravacaoDiasSemana:2,edicaoJanela:'18h às 22h',metaDiaAte:30,metaDiaAteData:'2026-12-31',metaDiaDepois:15};
+const REG=()=>Object.assign({},REG_DEF,MC.regras||{});
+const CATS=['Skincare','Beleza','Casa','Cabelo','Moda','Tecnologia'];
+const DISP={disponivel:['Disponível','ok'],acabando:['Acabando','warn'],acabou:['Acabou','bad']};
+const ORIG={amostra:'Amostra',compra:'Compra própria',parceria:'Parceria'};
+const RF=[['descricao','Descrição do produto'],['composicao','Ingredientes e composição'],['beneficios','Principais benefícios'],['diferenciais','Diferenciais competitivos'],['modoUso','Modo de utilização'],['dores','Dores do consumidor'],['publico','Público-alvo'],['objecoes','Objeções de compra'],['restricoes','Restrições de comunicação'],['narrativas','Ideias de narrativas']];
+UI.pd={f:{cat:'',disp:'',st:'',q:'',chip:''},sel:{},open:null,tab:'geral',arq:false,ant:false};
+const brl=n=>n==null||n===''||isNaN(n)?'—':Number(n).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const pComissao=p=>{const pr=Number(p.precoPromo&&p.promocao?p.precoPromo:p.preco),pc=Number(p.comissaoPct);return pr&&pc?pr*pc/100:null};
+function pVideos(p){return MC.S.videos.filter(v=>v.produto===p.id)}
+function pStats(p){
+  const vs=pVideos(p),post=vs.filter(v=>mst(v,'publicacao')==='postado');
+  const datas=post.map(v=>(v.publicacao&&(v.publicacao.postadoEm||v.publicacao.data))||'').filter(Boolean).sort();
+  const ultima=datas[datas.length-1]||'';
+  const takesOk=MC.S.takes.filter(t=>t.produto===p.id&&t.status==='recebido').length;
+  const gravado=takesOk>0||vs.some(v=>['parcial','completa'].includes(mst(v,'captacao')));
+  const ideiasAbertas=MC.S.ideias.filter(i=>i.produto===p.id&&(i.status||'pendente')==='pendente').length;
+  return{vs,post:post.length,ultima,gravado,ideiasAbertas,roteiros:vs.length,editados:vs.filter(v=>mst(v,'edicao')==='editado').length};
+}
+/* Prazo: recebimento + 15 dias (ou o prazo oficial da amostra, se vier antes). Só cumpre com a 1ª publicação. */
+function pPrazo(p,s){
+  // O prazo de 15 dias é da amostra: compra própria não tem.
+  if(!p.recebidoEm||p.origem==='compra')return null;
+  let lim=addDays(p.recebidoEm,REG().prazoDias);
+  if(p.prazoOficial&&p.prazoOficial<lim)lim=p.prazoOficial;
+  if((s||pStats(p)).post>0)return{lim,ok:true};
+  const d=diffDays(TODAY,lim);
+  return{lim,ok:false,dias:d,nivel:d<0?'vencido':d<=1?'critico':d<=3?'urgente':d<=7?'atencao':'ok'};
+}
+const PZ={vencido:['Prazo vencido','bad'],critico:['Vence amanhã','bad'],urgente:['Vence em poucos dias','bad'],atencao:['Prazo chegando','warn']};
+/* Motivos de prioridade, na ordem que a Júlia definiu. */
+function pMotivos(p){
+  const s=pStats(p),z=pPrazo(p,s),r=REG(),m=[];
+  if(z&&!z.ok&&z.nivel!=='ok')m.push({k:1,t:z.dias<0?`Prazo vencido há ${-z.dias} dia${z.dias===-1?'':'s'}`:z.dias===0?'Vence hoje':`Vence em ${z.dias} dia${z.dias>1?'s':''}`,c:z.nivel==='atencao'?'warn':'bad'});
+  if(Number(p.comissaoPct)>=r.comissaoAlta)m.push({k:2,t:`Comissão alta (${Number(p.comissaoPct)}%)`,c:'acc'});
+  if(p.promocao)m.push({k:3,t:'Em promoção',c:'acc'});
+  if(!s.gravado)m.push({k:4,t:'Nunca gravado',c:'warn'});
+  if(p.potencial)m.push({k:5,t:p.potencial==='viral'?'Viralizou · regravar':'Vendendo bem · regravar',c:'ok'});
+  if(s.ideiasAbertas)m.push({k:6,t:`${s.ideiasAbertas} ideia${s.ideiasAbertas>1?'s':''} sem executar`,c:''});
+  if(s.post&&s.ultima&&diffDays(s.ultima,TODAY)>=r.semPostarDias)m.push({k:7,t:`${diffDays(s.ultima,TODAY)} dias sem postar`,c:''});
+  if(s.post>=r.metaPorProduto)m.push({k:9,t:'Meta atingida',c:'ok'});
+  return{m:m.sort((a,b)=>a.k-b.k),s,z};
+}
+function pScore(p){
+  const {m,z}=pMotivos(p),disp=p.disponibilidade||'disponivel';
+  let base=m.length?m[0].k:8;
+  if(disp==='acabando'&&base>1)base=Math.max(1.5,base-2);
+  if(disp==='acabou')base+=20;
+  return[base,z&&!z.ok?z.dias:999,p.recebidoEm||'9999'];
+}
+const pCmp=(a,b)=>{const x=pScore(a),y=pScore(b);for(let i=0;i<3;i++){if(x[i]<y[i])return-1;if(x[i]>y[i])return 1}return numSort(a,b)};
+const pNovo=p=>!!p.cadastradoEm;
+const pAtivos=()=>MC.S.produtos.filter(p=>pNovo(p)&&!p.arquivado);
+
+/* ---------- lista / dashboard ---------- */
+function vProdutos(){
+  let o=topBar('Produtos','Gestão e prioridade de gravação',`<button class="icon-btn" data-act="pd-novo" aria-label="Cadastrar produto">＋</button>`);
+  const off=mcOff();if(off)return o+off;
+  if(UI.pd.open&&mById('produtos',UI.pd.open))return o+pFicha(mById('produtos',UI.pd.open));
+  const F=UI.pd.f,ant=MC.S.produtos.filter(p=>!pNovo(p)),all=UI.pd.ant?ant:UI.pd.arq?MC.S.produtos.filter(p=>pNovo(p)&&p.arquivado):pAtivos();
+  const info=all.map(p=>({p,...pMotivos(p)}));
+  const kp=[['ativos','Produtos ativos',info.length],['vencer','Amostras a vencer',info.filter(x=>x.z&&!x.z.ok&&x.z.nivel!=='ok').length],['nunca','Nunca gravados',info.filter(x=>!x.s.gravado).length],['regravar','Regravação indicada',info.filter(x=>x.p.potencial).length],['meta','Meta atingida',info.filter(x=>x.s.post>=REG().metaPorProduto).length]];
+  const q=norm(F.q);
+  let L=info.filter(x=>(!F.cat||x.p.categoria===F.cat)&&(!F.disp||(x.p.disponibilidade||'disponivel')===F.disp)&&(!q||norm([x.p.nome,x.p.marca,x.p.categoria,x.p.subcategoria].join(' ')).includes(q))
+    &&(!F.chip||(F.chip==='vencer'?x.z&&!x.z.ok&&x.z.nivel!=='ok':F.chip==='nunca'?!x.s.gravado:F.chip==='regravar'?x.p.potencial:F.chip==='meta'?x.s.post>=REG().metaPorProduto:F.chip==='comissao'?Number(x.p.comissaoPct)>=REG().comissaoAlta:F.chip==='promo'?x.p.promocao:true)));
+  L.sort((a,b)=>pCmp(a.p,b.p));
+  const nsel=Object.values(UI.pd.sel).filter(Boolean).length;
+  o+=`<div class="kpis" style="grid-template-columns:repeat(auto-fill,minmax(130px,1fr))">${kp.map(([k,l,n])=>`<button class="kpi card tap ${F.chip===k||(k==='ativos'&&!F.chip)?'pd-on':''}" data-act="pd-chip" data-k="${k==='ativos'?'':k}"><b>${n}</b><span>${l}</span></button>`).join('')}</div>
+  <div class="sec"><input type="search" id="pd-q" placeholder="Buscar produto ou marca" value="${h(F.q)}">
+  <div class="row" style="flex-wrap:nowrap"><select id="pd-cat"><option value="">Todas as categorias</option>${CATS.concat([...new Set(MC.S.produtos.map(p=>p.categoria).filter(c=>c&&!CATS.includes(c)))]).map(c=>`<option ${F.cat===c?'selected':''}>${h(c)}</option>`).join('')}</select>
+  <select id="pd-disp"><option value="">Qualquer disponibilidade</option>${Object.entries(DISP).map(([k,d])=>`<option value="${k}" ${F.disp===k?'selected':''}>${d[0]}</option>`).join('')}</select></div>
+  <div class="scroll-x">${[['comissao','Comissão alta'],['promo','Em promoção']].map(([k,l])=>`<button class="chip btn ${F.chip===k?'on':''}" data-act="pd-chip" data-k="${F.chip===k?'':k}">${l}</button>`).join('')}<button class="chip btn ${UI.pd.arq?'on':''}" data-act="pd-arqv">${UI.pd.arq?'Ver ativos':'Arquivados'}</button>${ant.length?`<button class="chip btn ${UI.pd.ant?'on':''}" data-act="pd-ant">Produtos anteriores (${ant.length})</button>`:''}</div></div>${UI.pd.ant?'<div class="notice info">Produtos que já estavam no app antes da gestão de produtos. Eles ficam como estão e não entram nas prioridades nem nos alertas.</div>':''}`;
+  if(nsel)o+=`<div class="notice info" style="position:sticky;top:64px;z-index:5"><span class="grow"><b>${nsel}</b> selecionado${nsel>1?'s':''}</span><button class="btn sm pri" data-act="pd-roteirizar">Pedir roteiros</button><button class="btn sm ghost" data-act="pd-limpasel">Limpar</button></div>`;
+  o+=`<div class="sec"><div class="sec-h"><h2>${UI.pd.ant?'Produtos anteriores':UI.pd.arq?'Arquivados':'Ordenado por prioridade'}</h2><span class="small muted">${L.length}</span></div>`;
+  if(!all.length&&!UI.pd.ant&&!UI.pd.arq)return o+`<div class="empty">Nenhum produto cadastrado na gestão ainda. Toque em ＋ para cadastrar o próximo produto que chegar.</div></div>`;
+  o+=`<div class="pd-grid">${L.map(pCard).join('')||'<div class="empty">Nada com esses filtros.</div>'}</div></div>`;
+  return o;
+}
+function pFoto(p,cls='pd-foto'){return p.foto?`<img class="${cls}" src="${h(p.foto)}" alt="">`:`<div class="${cls} pd-sem">${h((p.nome||'?').slice(0,1))}</div>`}
+function pCard(x){
+  const p=x.p,disp=DISP[p.disponibilidade||'disponivel'],meta=REG().metaPorProduto,pct=Math.min(100,Math.round(100*x.s.post/meta)),mo=x.m[0];
+  return`<div class="card pd-card ${p.disponibilidade==='acabou'?'pd-off':''}"><div class="row" style="flex-wrap:nowrap;align-items:flex-start">
+  <label class="pd-chk" aria-label="Selecionar"><input type="checkbox" data-pdsel="${h(p.id)}" ${UI.pd.sel[p.id]?'checked':''}></label>
+  <button class="pd-open" data-act="pd-open" data-id="${h(p.id)}">${pFoto(p)}<span class="grow" style="min-width:0"><b>${h(p.nome||p.id)}</b><br><span class="small muted">${h(p.categoria||'Sem categoria')} · <span class="chip ${disp[1]}" style="padding:0 7px">${disp[0]}</span></span></span></button></div>
+  ${p.disponibilidade==='acabou'&&p.monitorarEstoque?'<span class="chip bad" style="align-self:flex-start">Sem estoque · monitorando</span>':mo?`<span class="chip ${mo.c}" style="align-self:flex-start">${h(mo.t)}</span>`:'<span class="small muted">Sem pendência de prioridade</span>'}
+  <div class="row" style="flex-wrap:nowrap"><div class="bar ${x.s.post>=meta?'':'acc'} grow"><i style="width:${pct}%"></i></div><span class="mono small">${x.s.post}/${meta}</span></div></div>`;
+}
+
+/* ---------- ficha ---------- */
+function pFicha(p){
+  const t=UI.pd.tab,{m,s,z}=pMotivos(p),disp=p.disponibilidade||'disponivel',com=pComissao(p),meta=REG().metaPorProduto;
+  let o=`<div class="sec"><button class="btn ghost sm" data-act="pd-back" style="align-self:flex-start">← Produtos</button>
+  <div class="row" style="flex-wrap:nowrap;align-items:flex-start">${pFoto(p,'pd-foto lg')}<div class="grow" style="min-width:0"><span class="mc-id">${h(p.id)}</span><h2>${h(p.nome||p.id)}</h2><div class="small muted">${[p.marca,p.categoria,p.subcategoria].filter(Boolean).map(h).join(' · ')||'Complete o cadastro'}</div></div></div>
+  <div class="chips">${m.map(x=>`<span class="chip ${x.c}">${h(x.t)}</span>`).join('')}</div>
+  <div class="row" style="gap:6px">${Object.entries(DISP).map(([k,d])=>`<button class="btn sm ${disp===k?'pri':''}" data-act="pd-disp" data-id="${h(p.id)}" data-k="${k}">${d[0]}</button>`).join('')}</div>
+  <div class="tabs">${[['geral','Visão geral'],['ideias','Ideias'],['videos','Roteiros e vídeos'],['result','Resultados'],['hist','Histórico']].map(([k,l])=>`<button class="${t===k?'on':''}" data-act="pd-tab" data-k="${k}">${l}</button>`).join('')}</div></div>`;
+  if(t==='geral'){
+    if(disp==='acabou'&&p.monitorarEstoque)o+=`<div class="notice">Sem estoque no TikTok Shop: prioridade mínima até voltar. O anúncio está em monitoramento; quando voltar, marque Disponível.</div>`;
+    o+=`<div class="sec"><div class="kpis"><div class="kpi"><b>${brl(p.promocao&&p.precoPromo?p.precoPromo:p.preco)}</b><span>${p.promocao&&p.precoPromo?'Preço promocional':'Preço de venda'}</span></div><div class="kpi"><b>${brl(com)}</b><span>Comissão${p.comissaoPct?` (${p.comissaoPct}%)`:''} por venda</span></div><div class="kpi"><b>${s.post}/${meta}</b><span>Publicados</span></div><div class="kpi"><b>${p.recebidoEm?fmtShort(p.recebidoEm):'—'}</b><span>Recebimento</span></div><div class="kpi"><b>${s.ultima?rel(s.ultima):'—'}</b><span>Última publicação</span></div><div class="kpi"><b>${s.roteiros}</b><span>Roteiros</span></div></div>`;
+    if(z)o+=`<div class="card"><div class="row between"><h3>Controle da amostra</h3>${z.ok?'<span class="chip ok">Cumprido</span>':PZ[z.nivel]?`<span class="chip ${PZ[z.nivel][1]}">${PZ[z.nivel][0]}</span>`:'<span class="chip">No prazo</span>'}</div>
+      <div class="small">Recebido em ${fmtD(p.recebidoEm)} · prazo ${fmtD(z.lim)}${z.ok?'':z.dias>=0?` (faltam ${z.dias} dia${z.dias===1?'':'s'})`:` (passou ${-z.dias} dia${z.dias===-1?'':'s'})`}</div>
+      ${['Produto cadastrado',s.roteiros?'Primeiro roteiro criado':'',s.gravado?'Primeiro vídeo gravado':'',s.editados?'Primeiro vídeo editado':'',s.post?'Primeiro vídeo publicado':''].map((x,i)=>{const L=['Produto cadastrado','Primeiro roteiro criado','Primeiro vídeo gravado','Primeiro vídeo editado','Primeiro vídeo publicado'][i];return`<div class="small">${x?'✅':'⬜'} ${L}</div>`}).join('')}
+      <div class="small muted">O prazo só conta como cumprido com o primeiro vídeo publicado.</div></div>`;
+    else if(p.origem==='compra')o+=`<div class="notice info">Compra própria: sem prazo de amostra.</div>`;
+    else o+=`<div class="notice">Sem data de recebimento: preencha para o app controlar o prazo de ${REG().prazoDias} dias.</div>`;
+    o+=`<div class="card"><div class="row between"><h3>Cadastro</h3><button class="btn sm" data-act="pd-edit" data-id="${h(p.id)}">Editar</button></div>${mcKv({marca:p.marca,categoria:p.categoria,subcategoria:p.subcategoria,link:p.link,origem:ORIG[p.origem]||p.origem,promocao:p.promocao?'Sim':'',preco_promocional:p.precoPromo?brl(p.precoPromo):'',prazo_oficial:p.prazoOficial?fmtD(p.prazoOficial):'',variação_recebida:p.variacaoRecebida,observações:p.obs})}</div>
+    <div class="card"><h3>Para roteirização</h3>${mcKv(Object.fromEntries(RF.map(([k,l])=>[l,(p.roteiro||{})[k]])))}</div>
+    ${arr(p.referencias).length?`<div class="card"><h3>Referências de outros criadores</h3>${p.referencias.map(r=>`<div class="small" style="padding:6px 0;border-top:1px solid var(--line)">${r.link?`<a href="${h(r.link)}" target="_blank" rel="noopener" style="color:var(--accent);word-break:break-all">${h(r.criador||r.link)}</a>`:h(r.criador||'')} ${r.gancho?`· <b>${h(r.gancho)}</b>`:''} ${r.obs?`<br><span class="muted">${h(r.obs)}</span>`:''}</div>`).join('')}</div>`:''}
+    ${p.banco1?`<details class="card"><summary><b>Conhecimento do produto</b> (Meu Criativo)</summary>${mcKv(p.banco1)}</details>`:''}${p.banco2?`<details class="card"><summary><b>Curadoria criativa</b> (Meu Criativo)</summary>${mcKv(p.banco2)}</details>`:''}
+    <div class="row"><button class="btn sm" data-act="pd-roteirizar1" data-id="${h(p.id)}">Pedir roteiros</button><button class="btn sm ghost" data-act="pd-arq" data-id="${h(p.id)}">${p.arquivado?'Restaurar':'Arquivar'}</button></div></div>`;
+  }
+  if(t==='ideias'){
+    const is=MC.S.ideias.filter(i=>i.produto===p.id).sort(numSort);
+    o+=`<div class="sec"><form class="card" data-form="pd-ideia" data-id="${h(p.id)}"><textarea id="pd-ideia-txt" placeholder="Nova ideia de conteúdo ou narrativa para este produto"></textarea><div class="row"><button type="button" class="btn sm" data-act="mc-mic" data-ta="pd-ideia-txt">🎙 Ditar</button><button class="btn sm pri" type="submit">Salvar ideia</button></div></form>
+    ${is.length?`<div class="list">${is.map(i=>{const d=IST[i.status]||IST.pendente;return`<div class="card"><div class="row between"><span class="mc-id">${h(i.id)}</span><span class="chip ${d[1]}">${d[0]}</span></div><div>${h(i.texto||'')}</div>${arr(i.videos).length?`<div class="chips">${i.videos.map(x=>`<span class="chip mono">${h(x)}</span>`).join('')}</div>`:''}<div class="row"><button class="btn sm" data-act="mc-idea" data-t="desenvolver_ideia" data-id="${h(i.id)}">Desenvolva essa</button><button class="btn sm" data-act="mc-idea" data-t="variacoes_ideia" data-id="${h(i.id)}">5 variações</button></div></div>`}).join('')}</div>`:'<div class="empty">Nenhuma ideia ainda.</div>'}</div>`;
+  }
+  if(t==='videos'){
+    const vs=s.vs.sort(numSort);
+    o+=`<div class="sec"><div class="small muted">${vs.length} roteiro${vs.length===1?'':'s'} · ${s.editados} editado${s.editados===1?'':'s'} · ${s.post} publicado${s.post===1?'':'s'}</div>${vs.length?`<div class="card" style="gap:0">${vs.map(v=>mcItem(v,'mc-ed',(v.gancho&&v.gancho.fala)||'',mpill('roteiro',mst(v,'roteiro'))+(mst(v,'edicao')!=='aguardando'?mpill('edicao',mst(v,'edicao')):'')+(mst(v,'publicacao')!=='nao'?mpill('publicacao',mst(v,'publicacao')):''))).join('')}</div>`:'<div class="empty">Nenhum roteiro deste produto ainda.</div>'}</div>`;
+  }
+  if(t==='result'){
+    const pm=p.metricas||{};
+    o+=`<div class="sec"><div class="kpis"><div class="kpi"><b>${s.post}</b><span>Vídeos publicados</span></div><div class="kpi"><b>${s.ultima?diffDays(s.ultima,TODAY)+' d':'—'}</b><span>Desde a última</span></div>${[['views','Visualizações'],['interacoes','Curtidas + comentários'],['vendas','Vendas'],['gmv','GMV'],['comissao','Comissão gerada']].map(([k,l])=>`<div class="kpi"><b>${pm[k]==null?'—':k==='gmv'||k==='comissao'?brl(pm[k]):Number(pm[k]).toLocaleString('pt-BR')}</b><span>${l}</span></div>`).join('')}</div>
+    <div class="notice info">As métricas de vendas e visualizações chegam pela skill do Chrome (fase de Performance). Sem dado, aparece "—", nunca zero.${pm.atualizadoEm?` Última atualização: ${h(pm.atualizadoEm)}.`:''}</div></div>`;
+  }
+  if(t==='hist'){
+    const hs=[...arr(p.historico)].reverse();
+    o+=`<div class="sec">${hs.length?`<div class="card" style="gap:0">${hs.map(x=>`<div class="small" style="padding:7px 0;border-top:1px solid var(--line)"><span class="muted">${h(String(x.em||'').slice(0,16).replace('T',' '))}</span> · ${h(x.txt||'')}</div>`).join('')}</div>`:'<div class="empty">Sem alterações registradas ainda.</div>'}</div>`;
+  }
+  return o;
+}
+async function pLog(p,txt,patch){const historico=[...arr(p.historico),{em:new Date().toISOString(),txt}].slice(-200);return mcSave('produtos',p.id,{...patch,historico})}
+
+/* ---------- cadastro / edição ---------- */
+function pNextId(){let n=0;MC.S.produtos.forEach(p=>{const m=/^P(\d+)$/.exec(p.id);if(m)n=Math.max(n,+m[1])});return'P'+String(n+1).padStart(2,'0')}
+function pForm(p){
+  p=p||{};const r=p.roteiro||{};
+  const f=(id,l,v,type='text',extra='')=>`<label class="f">${l}<input type="${type}" id="pf-${id}" value="${h(v??'')}" ${extra}></label>`;
+  sheet(p.id?'Editar produto':'Cadastrar produto',`<form data-form="pd-salvar" data-id="${h(p.id||'')}" style="display:flex;flex-direction:column;gap:10px">
+  <div class="row" style="flex-wrap:nowrap">${pFoto(p,'pd-foto lg')}<label class="btn sm">Foto do produto<input type="file" id="pf-fotoin" accept="image/*" hidden></label><input type="hidden" id="pf-foto" value="${h(p.foto||'')}"></div>
+  <h3>Identificação</h3>${f('nome','Nome do produto *',p.nome)}${f('marca','Marca',p.marca)}
+  <label class="f">Categoria<select id="pf-categoria"><option value=""></option>${CATS.concat(p.categoria&&!CATS.includes(p.categoria)?[p.categoria]:[]).map(c=>`<option ${p.categoria===c?'selected':''}>${h(c)}</option>`).join('')}</select></label>
+  ${f('subcategoria','Subcategoria',p.subcategoria)}${f('recebidoEm','Data de recebimento',p.recebidoEm||TODAY,'date')}${f('link','Link no TikTok Shop',p.link,'url')}
+  <h3>Comercial</h3><div class="row" style="flex-wrap:nowrap">${f('preco','Preço de venda (R$)',p.preco,'number','step="0.01" min="0"')}${f('comissaoPct','Comissão (%)',p.comissaoPct,'number','step="0.1" min="0"')}</div>
+  <div class="small muted" id="pf-com">Comissão estimada por venda: ${brl(pComissao(p))}</div>
+  <label class="f" style="flex-direction:row;align-items:center;gap:8px"><input type="checkbox" id="pf-promocao" ${p.promocao?'checked':''} style="width:20px;height:20px"> Em promoção</label>
+  ${f('precoPromo','Preço promocional (R$)',p.precoPromo,'number','step="0.01" min="0"')}
+  <label class="f">Origem<select id="pf-origem">${Object.entries(ORIG).map(([k,l])=>`<option value="${k}" ${(p.origem||'amostra')===k?'selected':''}>${l}</option>`).join('')}</select></label>
+  ${f('prazoOficial','Prazo oficial da amostra (se houver)',p.prazoOficial,'date')}
+  <label class="f">Observações<textarea id="pf-obs" style="min-height:50px" placeholder="Ex.: sem pressa, gravar na academia">${h(p.obs||'')}</textarea></label>
+  <h3>Para roteirização</h3>${RF.map(([k,l])=>`<label class="f">${l}<textarea id="pf-r-${k}" style="min-height:60px">${h(r[k]||'')}</textarea></label>`).join('')}
+  <h3>Referências de outros criadores</h3><div class="small muted">Uma por linha: link | criador | gancho | observação</div>
+  <textarea id="pf-refs" style="min-height:70px">${h(arr(p.referencias).map(x=>[x.link,x.criador,x.gancho,x.obs].map(y=>y||'').join(' | ')).join('\n'))}</textarea>
+  <button class="btn pri" type="submit">Salvar produto</button></form>`);
+}
+async function pSalvar(id){
+  const g=k=>(document.getElementById('pf-'+k)?.value||'').trim(),n=k=>{const v=g(k).replace(',','.');return v===''?null:Number(v)};
+  const nome=g('nome');if(!nome)return toast('Coloque o nome do produto.');
+  const roteiro={};RF.forEach(([k])=>{const v=g('r-'+k);if(v)roteiro[k]=v});
+  const referencias=g('refs').split('\n').map(l=>l.split('|').map(x=>x.trim())).filter(a=>a.some(Boolean)).map(([link,criador,gancho,obs])=>({link,criador,gancho,obs}));
+  const data={nome,marca:g('marca'),categoria:g('categoria'),subcategoria:g('subcategoria'),recebidoEm:g('recebidoEm'),link:g('link'),preco:n('preco'),comissaoPct:n('comissaoPct'),promocao:!!document.getElementById('pf-promocao')?.checked,precoPromo:n('precoPromo'),origem:g('origem'),prazoOficial:g('prazoOficial'),obs:g('obs'),foto:g('foto'),roteiro,referencias,atualizadoEm:TODAY};
+  const old=id&&mById('produtos',id);
+  if(old){
+    const mud=[];if(old.preco!==data.preco)mud.push(`preço ${brl(old.preco)} → ${brl(data.preco)}`);if(old.comissaoPct!==data.comissaoPct)mud.push(`comissão ${old.comissaoPct??'—'}% → ${data.comissaoPct??'—'}%`);if(!!old.promocao!==data.promocao)mud.push(data.promocao?'entrou em promoção':'saiu da promoção');
+    if(await pLog(old,mud.length?'Cadastro atualizado: '+mud.join(', '):'Cadastro atualizado',data)){closeForm();toast('Produto salvo');render()}
+  }else{
+    const nid=pNextId();const doc={...data,disponibilidade:'disponivel',cadastradoEm:new Date().toISOString(),historico:[{em:new Date().toISOString(),txt:'Produto cadastrado'}]};
+    MC.S.produtos.push({id:nid,...doc});
+    if(await mcSave('produtos',nid,doc)){closeForm();UI.pd.open=nid;UI.pd.tab='geral';toast('Produto cadastrado: '+nid);render()}
+  }
+}
+function pFotoLer(file){
+  const img=new Image(),url=URL.createObjectURL(file);
+  img.onload=()=>{const s=Math.min(1,360/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.round(img.width*s);c.height=Math.round(img.height*s);c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+    const d=c.toDataURL('image/jpeg',.78);document.getElementById('pf-foto').value=d;const pv=document.querySelector('.sheet .pd-foto');if(pv)pv.outerHTML=`<img class="pd-foto lg" src="${d}" alt="">`;URL.revokeObjectURL(url)};
+  img.src=url;
+}
+function pRoteirizar(ids){
+  const ps=ids.map(i=>mById('produtos',i)).filter(Boolean);if(!ps.length)return;
+  sheet('Pedir roteiros',`<div class="small muted">${ps.map(p=>h(p.nome)).join(' · ')}</div>
+  <label class="f">Roteiros por produto<input type="number" id="pr-qtd" value="2" min="1" max="30"></label>
+  <label class="f">Aparição<select id="pr-apar"><option value="">Tanto faz</option><option>Com rosto</option><option>Sem rosto</option><option>Apenas mãos</option></select></label>
+  <label class="f">Estrutura<select id="pr-estr"><option value="">Tanto faz</option><option>Música de fundo</option><option>Headline na tela</option><option>Música de fundo e headline</option></select></label>
+  <label class="f">Cenário<input type="text" id="pr-cen" placeholder="Ex.: banheiro"></label>
+  <label class="f">Complexidade<select id="pr-comp"><option value="">Tanto faz</option><option>Simples</option><option>Intermediária</option><option>Elaborada</option></select></label>
+  <label class="f">Observações<textarea id="pr-obs" placeholder="Ex.: replicar o gancho do vídeo que viralizou"></textarea></label>
+  <button class="btn pri" data-act="pd-roteirizar-ok" data-ids="${h(ids.join(','))}">Enviar pedido ao Claude</button>`);
+}
+
+/* ---------- ações ---------- */
+Object.assign(ACT,{
+  'pd-novo':()=>pForm(null),
+  'pd-open':d=>{UI.pd.open=d.id;UI.pd.tab='geral';render();window.scrollTo(0,0)},
+  'pd-back':()=>{UI.pd.open=null;render()},
+  'pd-tab':d=>{UI.pd.tab=d.k;render()},
+  'pd-edit':d=>pForm(mById('produtos',d.id)),
+  'pd-chip':d=>{UI.pd.f.chip=d.k||'';render()},
+  'pd-arqv':()=>{UI.pd.arq=!UI.pd.arq;UI.pd.ant=false;render()},
+  'pd-ant':()=>{UI.pd.ant=!UI.pd.ant;UI.pd.arq=false;render()},
+  'pd-disp':async d=>{const p=mById('produtos',d.id);if(!p||(p.disponibilidade||'disponivel')===d.k)return;if(await pLog(p,`Disponibilidade: ${DISP[p.disponibilidade||'disponivel'][0]} → ${DISP[d.k][0]}`,{disponibilidade:d.k,monitorarEstoque:d.k==='acabou'})){toast('Disponibilidade: '+DISP[d.k][0]);render()}},
+  'pd-arq':async d=>{const p=mById('produtos',d.id);const a=!p.arquivado;if(a&&!confirm('Arquivar este produto? Ele sai das filas, mas o histórico fica guardado.'))return;if(await pLog(p,a?'Produto arquivado':'Produto restaurado',{arquivado:a})){toast(a?'Arquivado':'Restaurado');UI.pd.open=null;render()}},
+  'pd-limpasel':()=>{UI.pd.sel={};render()},
+  'pd-roteirizar':()=>pRoteirizar(Object.keys(UI.pd.sel).filter(k=>UI.pd.sel[k])),
+  'pd-roteirizar1':d=>pRoteirizar([d.id]),
+  'pd-roteirizar-ok':async d=>{const g=k=>(document.getElementById(k)?.value||'').trim(),ids=d.ids.split(',');
+    const txt=`Roteirizar ${g('pr-qtd')||1} roteiro(s) para cada produto: ${ids.map(i=>`${i} (${mProd(i)})`).join(', ')}.`+[g('pr-apar')&&'Aparição: '+g('pr-apar'),g('pr-estr')&&'Estrutura: '+g('pr-estr'),g('pr-cen')&&'Cenário: '+g('pr-cen'),g('pr-comp')&&'Complexidade: '+g('pr-comp'),g('pr-obs')&&'Obs.: '+g('pr-obs')].filter(Boolean).map(x=>' '+x).join('');
+    if(await mcPedido('roteirizar',ids.length===1?ids[0]:'lote',txt)){UI.pd.sel={};closeForm();render()}}
+});
+document.addEventListener('input',e=>{const el=e.target;
+  if(el.id==='pd-q'){UI.pd.f.q=el.value;clearTimeout(timers._pdq);timers._pdq=setTimeout(()=>{const pos=el.selectionStart;render();const n=document.getElementById('pd-q');if(n){n.focus();try{n.setSelectionRange(pos,pos)}catch(_){}}},300)}
+  if(el.id==='pf-preco'||el.id==='pf-comissaoPct'){const pr=Number((document.getElementById('pf-preco').value||'').replace(',','.')),pc=Number((document.getElementById('pf-comissaoPct').value||'').replace(',','.'));const s=document.getElementById('pf-com');if(s)s.textContent='Comissão estimada por venda: '+brl(pr&&pc?pr*pc/100:null)+(pc>=REG().comissaoAlta?' · comissão alta':'')}
+});
+document.addEventListener('change',e=>{const el=e.target;
+  if(el.id==='pd-cat'){UI.pd.f.cat=el.value;render()}
+  if(el.id==='pd-disp'){UI.pd.f.disp=el.value;render()}
+  if(el.dataset.pdsel){UI.pd.sel[el.dataset.pdsel]=el.checked;render()}
+  if(el.id==='pf-fotoin'&&el.files[0])pFotoLer(el.files[0]);
+  if(el.dataset.reg){const k=el.dataset.reg,v=el.type==='number'?Number(el.value):el.value;MC.regras={...(MC.regras||{}),[k]:v};if(MC.on)SB.rpc('mc_merge',{p_col:'config',p_id:'regras',p_patch:{[k]:v}}).then(({error})=>toast(error?'Não salvou: '+error.message:'Regra salva'))}
+});
+document.addEventListener('submit',e=>{const f=e.target.dataset.form;
+  if(f==='pd-salvar'){e.preventDefault();pSalvar(e.target.dataset.id||'')}
+  if(f==='pd-ideia'){e.preventDefault();const id=e.target.dataset.id,t=(document.getElementById('pd-ideia-txt')?.value||'').trim();if(!t)return toast('Escreva a ideia.');
+    let n=0;MC.S.ideias.forEach(i=>{const m=/^I(\d+)$/.exec(i.id);if(m)n=Math.max(n,+m[1])});const iid='I'+String(n+1).padStart(3,'0');const doc={produto:id,texto:t,tipo:'executar',status:'pendente',criadoEm:TODAY,origem:'app',videos:[]};
+    MC.S.ideias.push({id:iid,...doc});mcSave('ideias',iid,doc).then(ok=>{if(ok){toast('Ideia salva');render()}})}
+},true);
+
+/* ---------- regras (Ajustes) ---------- */
+function vRegras(){
+  const r=REG(),row=(k,l,type='number')=>`<label class="f">${l}<input type="${type}" data-reg="${k}" value="${h(r[k])}"></label>`;
+  return`<div class="sec"><div class="card" style="gap:10px"><h3>Regras de produção</h3><div class="small muted">Valem para prioridades, prazos, metas e calendário.</div>
+  ${row('prazoDias','Prazo para o 1º vídeo publicado (dias após receber)')}${row('metaPorProduto','Meta de vídeos publicados por produto')}${row('comissaoAlta','Comissão alta a partir de (%)')}${row('viralViews','Vídeo viral a partir de (visualizações)')}${row('replicacoes','Novas versões de um vídeo campeão')}
+  <div class="row" style="flex-wrap:nowrap">${row('vendasDia','Bom desempenho: vendas por dia')}${row('vendasDias','durante (dias seguidos)')}</div>
+  ${row('semPostarDias','Alerta: produto sem postar há (dias)')}${row('maxPorDia','Máximo de vídeos do mesmo produto por dia')}${row('estoqueDias','Estoque de vídeos prontos (dias)')}${row('gravacaoDiasSemana','Dias de gravação por semana (máximo)')}${row('edicaoJanela','Janela de edição','text')}
+  <div class="row" style="flex-wrap:nowrap">${row('metaDiaAte','Meta diária de posts')}${row('metaDiaAteData','até','date')}</div>${row('metaDiaDepois','Meta diária depois disso')}</div></div>`;
+}
+
+/* ---------- Mais ---------- */
+function vMais(){
+  const np=MC.loaded&&!mcOff()?pendencias().length:0;const it=[['pendencias','Pendências',np?`${np} itens travando conteúdo`:'O que trava cada conteúdo'],['roteiros','Roteiros','Lista, revisão e aprovação'],['ideias','Notas','Ideias, referências e etiquetas'],['agenda','Agenda','Compromissos'],['ajustes','Ajustes','TikTok, conta e regras']];
+  return topBar('Mais','Outras áreas')+`<div class="sec"><div class="list">${it.map(([v,l,s])=>`<button class="card tap" data-act="go" data-v="${v}"><b>${l}</b><span class="small muted">${s}</span></button>`).join('')}<div class="card" style="opacity:.6"><b>Performance</b><span class="small muted">Em breve: vendas, GMV e vídeos campeões</span></div></div></div>`;
+}
+
+/* ============ SEU DIA, PENDÊNCIAS E SESSÕES DE GRAVAÇÃO ============ */
+UI.dia=null;
+/* Takes "com fala" pedem rosto e cenário montado; "sem fala" são mãos, produto e B-roll. */
+const tkGrupo=t=>/sem fala|narra/i.test(t.tipo||'')||!String(t.fala||'').trim()?'semfala':'fala';
+const TKG={fala:['Com fala (rosto)','🎙'],semfala:['Sem fala (mãos, produto, B-roll)','✋']};
+function sessoes(){
+  const pend=MC.S.takes.filter(t=>t.status!=='recebido'&&t.id!=='T000'),g={};
+  pend.forEach(t=>{const k=(t.local||'casa')+'|'+(t.cenario||'Sem cenário')+'|'+tkGrupo(t);(g[k]=g[k]||{local:t.local||'casa',cenario:t.cenario||'Sem cenário',grupo:tkGrupo(t),takes:[]}).takes.push(t)});
+  return Object.values(g).map(s=>({...s,prods:new Set(s.takes.map(t=>t.produto)).size})).sort((a,b)=>(a.local!=='casa')-(b.local!=='casa')||b.takes.length-a.takes.length);
+}
+function sessoesCard(){
+  const S=sessoes();if(!S.length)return'';
+  return`<div class="sec"><div class="sec-h"><h2>Sessões de gravação</h2><span class="small muted">${S.reduce((n,s)=>n+s.takes.length,0)} takes</span></div><div class="small muted">Grave tudo de um cenário e de um jeito de uma vez, sem trocar a montagem.</div>
+  <div class="list">${S.map(s=>`<button class="card tap" data-act="ses-open" data-k="${h(s.local+'|'+s.cenario+'|'+s.grupo)}" style="gap:2px"><div class="row between"><b>${TKG[s.grupo][1]} ${h(s.cenario)}</b><span class="chip acc">${s.takes.length} take${s.takes.length>1?'s':''}</span></div><span class="small muted">${s.local==='casa'?'Dentro de casa':'Externa'} · ${TKG[s.grupo][0]} · ${s.prods} produto${s.prods>1?'s':''}</span></button>`).join('')}</div></div>`;
+}
+function sessaoLista(key){
+  const [local,cenario,grupo]=key.split('|'),ord={GANCHO:0,PONTE:1,CORPO:2,CTA:3,BROLL:4};
+  const ts=MC.S.takes.filter(t=>t.status!=='recebido'&&t.id!=='T000'&&(t.local||'casa')===local&&(t.cenario||'Sem cenário')===cenario&&tkGrupo(t)===grupo).sort((a,b)=>String(mProd(a.produto)).localeCompare(mProd(b.produto))||(ord[a.etiqueta]??5)-(ord[b.etiqueta]??5)||numSort(a,b));
+  const por={};ts.forEach(t=>(por[t.produto]=por[t.produto]||[]).push(t));
+  return`<div class="sec"><button class="btn ghost sm" data-act="ses-back" style="align-self:flex-start">← Sessões</button><h2>${TKG[grupo][1]} ${h(cenario)}</h2><div class="small muted">${TKG[grupo][0]} · ${ts.length} take${ts.length===1?'':'s'} pendente${ts.length===1?'':'s'}</div>
+  ${Object.entries(por).map(([p,l])=>`<div class="sec-h" style="margin-top:12px"><h3>${h(mProd(p))}</h3><span class="small muted">${l.length}</span></div><div class="list">${l.map(mcTakeCard).join('')}</div>`).join('')||'<div class="notice ok">Tudo desta sessão já foi enviado.</div>'}</div>`;
+}
+
+/* ---------- Central de pendências: o que trava cada conteúdo ---------- */
+function pendencias(){
+  const P=[],add=(grupo,txt,act,lvl='')=>P.push({grupo,txt,act,lvl});
+  pAtivos().forEach(p=>{
+    const falta=[!p.recebidoEm&&'data de recebimento',!p.preco&&'preço',p.comissaoPct==null&&'comissão',!(p.roteiro&&(p.roteiro.beneficios||p.roteiro.descricao))&&'informações para roteiro'].filter(Boolean);
+    if(falta.length)add('Produto sem informações',`<b>${h(p.nome)}</b>: falta ${falta.join(', ')}`,`data-act="pd-open" data-id="${h(p.id)}"`);
+    const z=pPrazo(p);if(z&&!z.ok&&z.nivel!=='ok')add('Amostra perto do vencimento',`<b>${h(p.nome)}</b>: ${z.dias<0?'prazo vencido':`vence em ${z.dias} dia${z.dias===1?'':'s'}`}`,`data-act="pd-open" data-id="${h(p.id)}"`,'bad');
+    if(!pVideos(p).length)add('Produto sem roteiro',`<b>${h(p.nome)}</b>: nenhum roteiro ainda`,`data-act="pd-roteirizar1" data-id="${h(p.id)}"`);
+  });
+  const tkProd={},narProd={},insProd={};
+  MC.S.videos.forEach(v=>{
+    const r=mst(v,'roteiro'),c=mst(v,'captacao'),e=mst(v,'edicao'),pub=mst(v,'publicacao'),t=`<b>${h(v.id)}</b> · ${h(mProd(v.produto))}`;
+    if(pub==='postado')return;
+    if(r!=='aprovado'){add('Roteiro aguardando você',t,`data-act="mc-revfilt"`);return}
+    if(e==='em_revisao'){add('Edição para você revisar',t,`data-act="mc-ed" data-id="${h(v.id)}"`,'warn');return}
+    if(e==='editado'){
+      if(vAtrasado(v))add('Publicação atrasada',`${t} (era ${fmtShort(v.publicacao.data)})`,`data-act="cal-dia" data-d="${v.publicacao.data}"`,'warn');
+      else if(!vPub(v)&&pub!=='rascunho')add('Pronto sem data',t,`data-act="go" data-v="calendario"`);
+      return}
+    if(c!=='completa'){
+      const tk=arr(v.takes).filter(id=>{const x=mById('takes',id);return x&&x.status!=='recebido'}).length,ins=[...arr(v.insercoes),...arr(v.insercoesTakes)].filter(id=>{const x=mById('insercoes',id);return x&&x.status!=='recebido'}).length;
+      const acc=(o,n)=>{const g=o[v.produto]=o[v.produto]||{v:0,n:0};g.v++;g.n+=n};
+      if(tk)acc(tkProd,tk);if(v.narracao&&v.narracao.precisa&&v.narracao.status!=='recebida')acc(narProd,1);if(ins)acc(insProd,ins);
+      if(tk||ins||(v.narracao&&v.narracao.precisa&&v.narracao.status!=='recebida'))return}
+    if(!['fila','em_edicao'].includes(e))add('Edição pendente',`${t}: gravado, falta mandar pra edição`,`data-act="mc-ed" data-id="${h(v.id)}"`);
+  });
+  const porProd=(o,grupo,un,act)=>Object.entries(o).sort((x,y)=>y[1].n-x[1].n).forEach(([p,g])=>add(grupo,`<b>${h(mProd(p))}</b>: ${g.n} ${g.n>1?un.replace('ção','ções').replace(/e$/,'es').replace(/([^s])$/,'$1s'):un} · trava ${g.v} vídeo${g.v>1?'s':''}`,act));
+  porProd(tkProd,'Takes pendentes','take',`data-act="go" data-v="producao"`);
+  porProd(narProd,'Narração pendente','narração',`data-act="mc-parea" data-k="narracoes"`);
+  porProd(insProd,'Inserções pendentes','inserção',`data-act="mc-parea" data-k="insercoes"`);
+  return P;
+}
+const PEND_ORD=['Amostra perto do vencimento','Publicação atrasada','Edição para você revisar','Roteiro aguardando você','Produto sem informações','Produto sem roteiro','Takes pendentes','Narração pendente','Inserções pendentes','Edição pendente','Pronto sem data'];
+function vPendencias(){
+  let o=topBar('Pendências','O que trava cada conteúdo');const off=mcOff();if(off)return o+off;
+  const P=pendencias(),g={};P.forEach(x=>(g[x.grupo]=g[x.grupo]||[]).push(x));
+  if(!P.length)return o+'<div class="notice ok" style="margin-top:12px">Nada travado agora.</div>';
+  return o+PEND_ORD.filter(k=>g[k]).map(k=>`<details class="sec card" ${['Amostra perto do vencimento','Publicação atrasada','Edição para você revisar'].includes(k)?'open':''}><summary class="row between" style="cursor:pointer"><b>${k}</b><span class="chip ${g[k][0].lvl}">${g[k].length}</span></summary><div class="list" style="margin-top:8px">${g[k].slice(0,60).map(x=>`<button class="mc-item" ${x.act} style="padding:8px 2px"><span class="grow small">${x.txt}</span><span class="muted">›</span></button>`).join('')}${g[k].length>60?`<div class="small muted">+${g[k].length-60}</div>`:''}</div></details>`).join('');
+}
+
+/* ---------- Seu dia (Início) ---------- */
+function seuDia(){
+  const d=UI.dia||TODAY,vs=vidsOn(d),post=vs.filter(v=>mst(v,'publicacao')==='postado').length,meta=metaDia(d),e=estoque();
+  const pub=vs.filter(v=>mst(v,'publicacao')!=='postado').length;
+  const edFila=MC.S.videos.filter(v=>['fila','em_edicao','pronto'].includes(mst(v,'edicao'))).length,rev=MC.S.videos.filter(v=>mst(v,'edicao')==='em_revisao').length;
+  const nar=MC.S.videos.filter(v=>v.narracao&&v.narracao.precisa&&v.narracao.status!=='recebida'&&mst(v,'roteiro')==='aprovado').length;
+  const S=sessoes(),tk=S.reduce((n,s)=>n+s.takes.length,0);
+  const alertas=[];
+  pAtivos().forEach(p=>{const z=pPrazo(p);if(z&&!z.ok&&z.nivel!=='ok'&&z.dias<=3)alertas.push(['bad',`<b>${h(p.nome)}</b>: ${z.dias<0?'amostra vencida':`amostra vence em ${z.dias} dia${z.dias===1?'':'s'}`}. Priorize o 1º vídeo publicado.`,`data-act="pd-open" data-id="${h(p.id)}"`])});
+  const atr=MC.S.videos.filter(vAtrasado).length;if(atr)alertas.push(['warn',`<b>${atr} postage${atr>1?'ns':'m'} atrasada${atr>1?'s':''}</b> para redistribuir.`,`data-act="cal-atrasados"`]);
+  if(e.cobre<e.dias)alertas.push(['warn',`<b>Estoque baixo:</b> os vídeos prontos cobrem ${e.cobre} de ${e.dias} dias (faltam ${e.deficit}).`,`data-act="go" data-v="calendario"`]);
+  pAtivos().filter(p=>p.potencial).forEach(p=>alertas.push(['ok',`<b>${h(p.nome)}</b>: ${p.potencial==='viral'?'viralizou':'vendendo bem'}. Oportunidade de regravar.`,`data-act="pd-open" data-id="${h(p.id)}"`]));
+  const box=(n,l,act)=>`<button class="kpi card tap" ${act}><b>${n}</b><span>${l}</span></button>`;
+  return`<div class="sec" style="margin-top:4px"><div class="row between"><button class="icon-btn" data-act="dia-n" data-n="-1" aria-label="Dia anterior">‹</button><h2>${d===TODAY?'Seu dia':fmtD(d)}</h2><button class="icon-btn" data-act="dia-n" data-n="1" aria-label="Próximo dia">›</button></div>
+  <div class="card" style="gap:6px"><div class="row between"><b>Postagens ${d===TODAY?'de hoje':'do dia'}</b><span class="mono">${post}/${meta}</span></div><div class="bar ${post>=meta?'':'acc'}"><i style="width:${Math.min(100,Math.round(100*post/Math.max(1,meta)))}%"></i></div><div class="small muted">${vs.length} programada${vs.length===1?'':'s'} · ${Math.max(0,meta-post)} para bater a meta</div></div>
+  <div class="kpis">${box(pub,'Publicar',`data-act="cal-dia" data-d="${d}"`)}${box(tk,'Takes a gravar',`data-act="go" data-v="producao"`)}${box(edFila,'Para editar',`data-act="mc-parea" data-k="edicao"`)}${box(rev,'Edições p/ revisar',`data-act="mc-parea" data-k="edicao"`)}${box(nar,'Narrações',`data-act="mc-parea" data-k="narracoes"`)}${box(e.prontos,'Prontos (estoque)',`data-act="go" data-v="calendario"`)}</div>
+  ${alertas.length?`<div class="list" style="margin-top:10px">${alertas.slice(0,6).map(([l,t,a])=>`<button class="notice ${l==='ok'?'ok':l==='bad'?'bad':''} card tap" style="border:0;text-align:left;display:block" ${a}>${t}</button>`).join('')}</div>`:''}
+  <button class="btn sm" data-act="go" data-v="pendencias" style="align-self:flex-start;margin-top:8px">Ver central de pendências</button></div>`;
+}
+Object.assign(ACT,{
+  'dia-n':d=>{UI.dia=addDays(UI.dia||TODAY,Number(d.n));render()},
+  'ses-open':d=>{UI.mc.prod.sessao=d.k;UI.mc.prod.area='gravacao';if(UI.view!=='producao')go('producao');else{render();window.scrollTo(0,0)}},
+  'ses-back':()=>{UI.mc.prod.sessao=null;render()}
+});
+
+/* ============ CALENDÁRIO DO TIKTOK (publicações) ============ */
+/* Mostra os vídeos do Meu Criativo com data de postagem, a meta do dia, atrasados, estoque e a fila de prontos sem data. */
+UI.cal={modo:'mes',base:null,sel:null,prontos:true};
+const CAT_COR={Skincare:'#7C4DFF',Beleza:'#C0175A',Casa:'#0B7F62',Cabelo:'#A35F00',Moda:'#2F6FB2',Tecnologia:'#5A5F73'};
+const metaDia=d=>{const r=REG();return d<=r.metaDiaAteData?Number(r.metaDiaAte):Number(r.metaDiaDepois)};
+const PUBST=['programar','agendado','postado','rascunho'];
+const vPub=v=>PUBST.includes(mst(v,'publicacao'))&&v.publicacao&&v.publicacao.data;
+const vidsOn=d=>MC.S.videos.filter(v=>vPub(v)&&String(v.publicacao.data).slice(0,10)===d);
+const vAtrasado=v=>mst(v,'publicacao')==='programar'&&v.publicacao&&v.publicacao.data&&v.publicacao.data<TODAY;
+const vCor=v=>CAT_COR[(mById('produtos',v.produto)||{}).categoria]||'var(--t-pub)';
+const prontosSemData=()=>MC.S.videos.filter(v=>mst(v,'edicao')==='editado'&&!vPub(v)&&!['postado','rascunho'].includes(mst(v,'publicacao'))).sort((a,b)=>{const pa=mById('produtos',a.produto),pb=mById('produtos',b.produto);return(pa&&pb&&pNovo(pa)&&pNovo(pb)?pCmp(pa,pb):0)||numSort(a,b)});
+function prodOrder(){const novos=pAtivos().sort(pCmp).map(p=>p.id),resto=MC.S.produtos.filter(p=>!novos.includes(p.id)&&!p.arquivado&&p.disponibilidade!=='acabou').sort(numSort).map(p=>p.id);return[...novos,...resto]}
+/* Estoque: vídeos editados ainda não postados (com ou sem data futura) × meta dos próximos N dias, respeitando o máximo por produto/dia. */
+function estoque(){
+  const r=REG(),dias=Number(r.estoqueDias)||7,max=Number(r.maxPorDia)||5;
+  const prontos=MC.S.videos.filter(v=>mst(v,'edicao')==='editado'&&!['postado','rascunho'].includes(mst(v,'publicacao'))&&!(vPub(v)&&v.publicacao.data<TODAY));
+  let meta=0;for(let i=0;i<dias;i++)meta+=metaDia(addDays(TODAY,i));
+  const porProd={};prontos.forEach(v=>porProd[v.produto]=(porProd[v.produto]||0)+1);
+  let cobre=0,rest={...porProd};
+  for(let i=0;i<60;i++){const cap=metaDia(addDays(TODAY,i));let feito=0;for(const k of Object.keys(rest)){const n=Math.min(max,rest[k],cap-feito);if(n>0){rest[k]-=n;feito+=n}if(feito>=cap)break}if(feito<cap)break;cobre++}
+  return{prontos:prontos.length,meta,dias,cobre,deficit:Math.max(0,meta-prontos.length)};
+}
+function slotLivre(d,ign){const used=new Set(vidsOn(d).filter(v=>v.id!==ign).map(v=>v.publicacao.hora));for(let m=7*60;m<=23*60+30;m+=30){const hh=String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');if(!used.has(hh))return hh}return''}
+async function calMover(id,to){
+  const v=mById('videos',id);if(!v)return;
+  if(!to){if(await mcSave('videos',id,{status:{...(v.status||{}),publicacao:'aprovado'},publicacao:{...(v.publicacao||{}),data:'',hora:''}})){toast(id+' voltou para Prontos sem data');render()}return}
+  if(mst(v,'publicacao')==='agendado'&&!confirm(id+' já está agendado no TikTok Studio. Mudar a data aqui não muda lá. Continuar?'))return;
+  const max=Number(REG().maxPorDia)||5,mesmo=vidsOn(to).filter(x=>x.produto===v.produto&&x.id!==id).length;
+  if(mesmo>=max)return toast(`${fmtD(to)} já tem ${max} vídeos de ${mProd(v.produto)}. Escolha outro dia.`);
+  const hora=v.publicacao&&v.publicacao.data===to&&v.publicacao.hora?v.publicacao.hora:slotLivre(to,id);
+  const st=mst(v,'publicacao')==='agendado'?'agendado':'programar';
+  if(await mcSave('videos',id,{status:{...(v.status||{}),publicacao:st},publicacao:{...(v.publicacao||{}),data:to,hora}})){toast(`${id} → ${fmtD(to)}${hora?' · '+hora:''}`);render()}
+}
+/* Sugestão de plano (rascunho): distribui os prontos sem data a partir de amanhã, pela prioridade dos produtos, até a meta do dia e no máximo N por produto. */
+function calSugerir(){
+  const max=Number(REG().maxPorDia)||5,fila={};prontosSemData().forEach(v=>(fila[v.produto]=fila[v.produto]||[]).push(v.id));
+  const ordem=prodOrder().filter(p=>fila[p]).concat(Object.keys(fila).filter(p=>!prodOrder().includes(p)));
+  const itens=[],falta=[];let d=addDays(TODAY,1),guard=0;
+  while(ordem.some(p=>fila[p].length)&&guard++<60){
+    let cap=metaDia(d)-vidsOn(d).length;const porP={};vidsOn(d).forEach(v=>porP[v.produto]=(porP[v.produto]||0)+1);
+    let mexeu=true;while(cap>0&&mexeu){mexeu=false;for(const p of ordem){if(cap<=0)break;if(fila[p].length&&(porP[p]||0)<max){itens.push({v:fila[p].shift(),d});porP[p]=(porP[p]||0)+1;cap--;mexeu=true}}}
+    if(cap>0)falta.push({d,n:cap});d=addDays(d,1);
+  }
+  const plano={criadoEm:new Date().toISOString(),itens,falta};
+  MC.estado.plano=plano;if(MC.on)SB.rpc('mc_merge',{p_col:'estado',p_id:'continuar',p_patch:{plano}});
+  toast(itens.length?`Sugestão com ${itens.length} vídeo${itens.length>1?'s':''}. Confira e aprove.`:'Não há vídeos prontos sem data para distribuir.');render();
+}
+async function calAprovar(){
+  const P=MC.estado.plano;if(!P||!P.itens.length)return;
+  if(!confirm(`Aprovar o plano? ${P.itens.length} vídeos ganham data de postagem e vão para a fila "Para programar".`))return;
+  let n=0;for(const it of P.itens){const v=mById('videos',it.v);if(!v||vPub(v))continue;if(await mcSave('videos',it.v,{status:{...(v.status||{}),publicacao:'programar'},publicacao:{...(v.publicacao||{}),data:it.d,hora:slotLivre(it.d,it.v)}}))n++}
+  MC.estado.plano=null;if(MC.on)SB.rpc('mc_merge',{p_col:'estado',p_id:'continuar',p_patch:{plano:null}});toast(n+' vídeos programados');render();
+}
+const planoOn=d=>arr(MC.estado.plano&&MC.estado.plano.itens).filter(i=>i.d===d);
+
+function vCalTikTok(){
+  const C=UI.cal,base=C.base||TODAY,sel=C.sel||TODAY;
+  let o=topBar('Calendário','Postagens do TikTok',`<button class="icon-btn" data-act="go" data-v="agenda" aria-label="Compromissos" title="Compromissos">🗓</button>`);
+  const off=mcOff();if(off)return o+off;
+  const e=estoque(),P=MC.estado.plano;
+  o+=`<div class="card" style="gap:6px"><div class="row between"><b>Estoque de vídeos prontos</b><span class="chip ${e.cobre>=e.dias?'ok':'warn'}">cobre ${e.cobre} de ${e.dias} dias</span></div>
+  <div class="bar ${e.cobre>=e.dias?'':'acc'}"><i style="width:${Math.min(100,Math.round(100*e.prontos/Math.max(1,e.meta)))}%"></i></div>
+  <div class="small muted">${e.prontos} prontos · meta de ${e.meta} para ${e.dias} dias${e.deficit?` · <b style="color:var(--warn)">faltam ${e.deficit}</b>`:''}</div></div>`;
+  if(P&&arr(P.itens).length)o+=`<div class="notice" style="margin-top:10px"><span class="grow"><b>Plano sugerido (rascunho):</b> ${P.itens.length} vídeos de ${fmtShort(P.itens[0].d)} a ${fmtShort(P.itens[P.itens.length-1].d)}.${arr(P.falta).length?` Faltam vídeos para bater a meta em ${P.falta.length} dia${P.falta.length>1?'s':''}.`:''} Aparece tracejado no calendário.</span><button class="btn sm pri" data-act="cal-aprovar">Aprovar</button><button class="btn sm ghost" data-act="cal-descartar">Descartar</button></div>`;
+  o+=`<div class="tabs" style="margin-top:10px">${[['dia','Dia'],['semana','Semana'],['mes','Mês']].map(([k,l])=>`<button class="${C.modo===k?'on':''}" data-act="cal-modo" data-k="${k}">${l}</button>`).join('')}</div>`;
+  const atr=MC.S.videos.filter(vAtrasado);
+  if(atr.length)o+=`<div class="notice" style="margin-top:10px;background:#FFF4C2;color:#7A5A00"><span class="grow"><b>${atr.length} atrasado${atr.length>1?'s':''}</b>: a data passou e não foi postado. Arraste para outro dia.</span><button class="btn sm" data-act="cal-atrasados">Ver</button></div>`;
+  if(C.modo==='mes')o+=calMes(base);else if(C.modo==='semana')o+=calSemana(sel);else o+=calDia(sel);
+  if(C.modo!=='mes')o+=calProntos();
+  return o;
+}
+function calCell(d){
+  const vs=vidsOn(d),m=metaDia(d),pl=planoOn(d).length,a=vs.some(vAtrasado),n=vs.length;
+  const cats=[...new Set(vs.map(vCor))].slice(0,4);
+  return{n,m,pl,a,cats};
+}
+function calMes(base){
+  const [y,mo]=base.split('-').map(Number),first=new Date(y,mo-1,1),start=addDays(iso(first),-((first.getDay()+6)%7)),last=new Date(y,mo,0),end=addDays(iso(last),(7-((last.getDay()+6)%7)-1));
+  let o=`<div class="sec"><div class="row between"><button class="icon-btn" data-act="cal-nav" data-n="-1" aria-label="Mês anterior">‹</button><h2>${MONL[mo-1]} ${y}</h2><button class="icon-btn" data-act="cal-nav" data-n="1" aria-label="Próximo mês">›</button></div>
+  <div class="cal-wd">${['seg','ter','qua','qui','sex','sáb','dom'].map(x=>`<span>${x}</span>`).join('')}</div><div class="tk-mes">`;
+  for(let d=start;d<=end;d=addDays(d,1)){const c=calCell(d),out=d.slice(5,7)!==String(mo).padStart(2,'0'),pct=c.m?c.n/c.m:0;
+    o+=`<button class="tk-dia ${out?'out':''} ${d===TODAY?'today':''} ${c.a?'late':''}" data-act="cal-dia" data-d="${d}" data-dropday="${d}"><span class="dn">${+d.slice(8)}</span>
+    <span class="tk-n ${pct>=1?'full':pct>0?'part':''}">${c.n}/${c.m}</span>${c.pl?`<span class="tk-pl">+${c.pl}</span>`:''}<span class="tk-cats">${c.cats.map(x=>`<i style="background:${x}"></i>`).join('')}</span>${c.a?'<span class="tk-late">atrasado</span>':''}</button>`}
+  o+=`</div><div class="row small muted" style="gap:10px;margin-top:6px">${Object.entries(CAT_COR).map(([k,c])=>`<span><i style="display:inline-block;width:9px;height:9px;border-radius:50%;background:${c}"></i> ${k}</span>`).join('')}<span>+n = plano sugerido</span></div></div>`;
+  return o;
+}
+function vChip(v,d){const p=mById('produtos',v.produto)||{},late=vAtrasado(v);
+  return`<div class="tk-vid ${late?'late':''}" data-drag-video="${h(v.id)}" data-from="${h(d||'')}" style="--c:${vCor(v)}"><span class="grip">⋮⋮</span><button class="grow tk-open" data-act="mc-ed" data-id="${h(v.id)}"><b class="mono">${h(v.id)}</b> <span class="small">${h(p.nome||v.produto||'')}</span>${v.publicacao&&v.publicacao.hora?` <span class="small muted">· ${h(v.publicacao.hora)}</span>`:''}</button>${late?'<span class="chip warn">atrasado</span>':d?mpill('publicacao',mst(v,'publicacao')):'<span class="chip ok">Pronto</span>'}${d?`<button class="btn sm ghost" data-act="cal-tirar" data-id="${h(v.id)}" title="Tirar a data">✕</button>`:''}</div>`}
+function calSemana(d){
+  const ws=addDays(d,-((new Date(d+'T12:00:00').getDay()+6)%7));
+  let o=`<div class="sec"><div class="row between"><button class="icon-btn" data-act="cal-dian" data-n="-7" aria-label="Semana anterior">‹</button><h2>${fmtShort(ws)} – ${fmtShort(addDays(ws,6))}</h2><button class="icon-btn" data-act="cal-dian" data-n="7" aria-label="Próxima semana">›</button></div><div class="small muted">Segure um vídeo e arraste para outro dia.</div><div class="list">`;
+  for(let i=0;i<7;i++){const dd=addDays(ws,i),c=calCell(dd),vs=vidsOn(dd),por={};vs.forEach(v=>(por[v.produto]=por[v.produto]||[]).push(v));
+    o+=`<div class="card wk-day" data-dropday="${dd}" style="gap:6px"><button class="row between" style="border:0;background:none;padding:0" data-act="cal-dia" data-d="${dd}"><b style="${dd===TODAY?'color:var(--accent)':''}">${fmtD(dd)}</b><span class="chip ${c.n>=c.m?'ok':c.n?'warn':''}">${c.n}/${c.m}${c.pl?` · +${c.pl} plano`:''}</span></button>
+    ${Object.entries(por).map(([p,l])=>`<div class="row small" style="gap:6px"><i style="width:9px;height:9px;border-radius:50%;background:${vCor(l[0])}"></i><b>${h(mProd(p))}</b> <span class="muted">${l.length} vídeo${l.length>1?'s':''}${l.some(vAtrasado)?' · atrasado':''}</span></div>`).join('')||'<span class="small muted">Nenhuma postagem · solte um vídeo aqui</span>'}</div>`}
+  return o+`</div></div>`;
+}
+function calDia(d){
+  const vs=vidsOn(d).sort((a,b)=>String(a.publicacao.hora||'99').localeCompare(String(b.publicacao.hora||'99'))),c=calCell(d),pl=planoOn(d);
+  let o=`<div class="sec"><div class="row between"><button class="icon-btn" data-act="cal-dian" data-n="-1" aria-label="Dia anterior">‹</button><h2>${fmtD(d)}</h2><button class="icon-btn" data-act="cal-dian" data-n="1" aria-label="Próximo dia">›</button></div>${weekStripTk(d)}
+  <div class="row between"><b>Postagens: ${c.n}/${c.m}</b>${c.n<c.m?`<span class="small muted">faltam ${c.m-c.n} para a meta</span>`:'<span class="chip ok">meta do dia</span>'}</div>
+  <div class="list" data-dropday="${d}" style="min-height:60px">${vs.map(v=>vChip(v,d)).join('')||'<div class="empty">Nada para postar neste dia. Arraste um vídeo pronto para cá.</div>'}</div>
+  ${pl.length?`<div class="small muted">Plano sugerido para este dia: ${pl.map(i=>h(i.v)).join(', ')}</div>`:''}</div>`;
+  return o;
+}
+function weekStripTk(d){const ws=addDays(d,-((new Date(d+'T12:00:00').getDay()+6)%7));return`<div class="wk-strip">${Array.from({length:7},(_,i)=>{const dd=addDays(ws,i),n=vidsOn(dd).length;return`<button class="wk-pill ${dd===d?'on':''} ${dd===TODAY?'today':''}" data-act="cal-dia" data-d="${dd}" data-dropday="${dd}"><span>${WD[new Date(dd+'T12:00:00').getDay()]}</span><b>${+dd.slice(8)}</b>${n?`<i>${n}</i>`:''}</button>`}).join('')}</div>`}
+function calProntos(){
+  const L=prontosSemData();
+  return`<details class="sec card" ${UI.cal.prontos?'open':''} data-dropday=""><summary class="row between" style="cursor:pointer" data-act="cal-prontos"><b>Prontos sem data</b><span class="chip">${L.length}</span></summary>
+  <div class="small muted" style="margin:6px 0">Vídeos editados que ainda não têm dia. Segure e arraste para um dia da faixa acima${UI.cal.modo==='semana'?' ou da semana':''}. Para tirar a data de um vídeo, arraste ele de volta para cá.</div>
+  <div class="row"><button class="btn sm pri" data-act="cal-sugerir">Sugerir plano automático</button></div>
+  <div class="list" style="margin-top:8px">${L.slice(0,80).map(v=>vChip(v,'')).join('')||'<div class="empty">Nenhum vídeo pronto sem data.</div>'}</div></details>`;
+}
+Object.assign(ACT,{
+  'cal-modo':d=>{UI.cal.modo=d.k;render()},
+  'cal-nav':d=>{const b=UI.cal.base||TODAY,[y,m]=b.split('-').map(Number),n=new Date(y,m-1+Number(d.n),1);UI.cal.base=iso(n);render()},
+  'cal-dia':d=>{UI.cal.sel=d.d;UI.cal.modo='dia';if(UI.view!=='calendario')go('calendario');else{render();window.scrollTo(0,0)}},
+  'cal-dian':d=>{UI.cal.sel=addDays(UI.cal.sel||TODAY,Number(d.n));render()},
+  'cal-tirar':d=>calMover(d.id,''),
+  'cal-sugerir':()=>calSugerir(),
+  'cal-aprovar':()=>calAprovar(),
+  'cal-descartar':()=>{MC.estado.plano=null;if(MC.on)SB.rpc('mc_merge',{p_col:'estado',p_id:'continuar',p_patch:{plano:null}});render()},
+  'cal-prontos':()=>{UI.cal.prontos=!UI.cal.prontos},
+  'cal-atrasados':()=>{const a=MC.S.videos.filter(vAtrasado).map(v=>v.publicacao.data).sort()[0];if(a){UI.cal.sel=a;UI.cal.modo='dia';render()}}
+});
 
 /* ============ MODO WEB (Fase 2): Supabase + Google Drive ============ */
 let SB=null,SESSION=null,WEBCFG=null,GTOK=null;const DRIVE={folders:{},checked:{}};
@@ -2213,6 +2776,7 @@ async function webInit(){
   if(!WEBCFG.supabaseUrl){MODE='error';UI._err='O app ainda não foi configurado: faltam as variáveis do Supabase na Vercel.';return false}
   SB=window.supabase.createClient(WEBCFG.supabaseUrl,WEBCFG.supabaseAnonKey,{auth:{persistSession:true,detectSessionInUrl:false,flowType:'pkce'}});
   const qp=new URLSearchParams(location.search),hp=new URLSearchParams(location.hash.replace(/^#/,''));
+  if(qp.get('su')||qp.get('sx')||qp.get('st')){try{localStorage.setItem('cos_share',JSON.stringify({url:qp.get('su')||'',text:qp.get('sx')||'',title:qp.get('st')||''}))}catch(_){}try{history.replaceState(null,'',location.pathname)}catch(_){}}
   const urlErr=qp.get('error_description')||hp.get('error_description')||qp.get('error')||hp.get('error');
   const code=qp.get('code');const ttBack=qp.get('tiktok');if(ttBack){try{history.replaceState(null,'',location.pathname)}catch(_){}UI.view='ajustes';UI.ajTab='tiktok';setTimeout(()=>toast(ttBack==='conectado'?'TikTok conectado!':'TikTok: '+(qp.get('msg')||'não conectou')),600)}
   if(code||urlErr){try{history.replaceState(null,'',location.pathname)}catch(_){}}
@@ -2232,7 +2796,8 @@ async function webInit(){
   if(WEBCFG.ai)SAMPLE={json:async(prompt,opts={})=>{const j=await api('/api/ai',{method:'POST',body:JSON.stringify({prompt,tier:opts.modelTier||'default'})});return j.result}};
   // backup diário
   try{const {data:b}=await SB.from('os_backups').select('created_at').order('created_at',{ascending:false}).limit(1);if(!b?.length||Date.now()-new Date(b[0].created_at)>864e5){const snap={};KEYS.forEach(k=>snap[k]=S[k]);await SB.from('os_backups').insert({user_id:uidv,data:snap})}}catch(e){}
-  mcLoad().then(()=>render());ttLoad();
+  mcLoad().then(()=>render());igLoad().then(()=>render());ttLoad();
+  try{const sh=JSON.parse(localStorage.getItem('cos_share')||'null');if(sh)setTimeout(()=>{UI.view='ideias';UI.ideaTab='refs';render();openShare(sh)},300)}catch(_){}
   MODE='web';return true;
 }
 function saveDrive(){if(MODE==='web'&&SB)SB.from('os_docs').upsert({user_id:SESSION.user.id,key:'drive',items:{folders:DRIVE.folders},updated_at:new Date().toISOString()}).then(()=>{})}
@@ -2339,21 +2904,547 @@ function vTikTok(){
   <span class="eyebrow">Em andamento · ${pend} no TikTok</span><div class="list">${act.map(ttDraft).join('')||'<div class="empty">Nenhum vídeo novo nas pastas Editado.</div>'}</div>
   ${old.length?`<span class="eyebrow">Concluídos</span><div class="list">${old.slice(0,30).map(ttDraft).join('')}</div>`:''}</div>`;
 }
+/* ---------- COMPARTILHAR DO INSTAGRAM (Web Share Target) ---------- */
+function shareLink(p){const all=[p.url,p.text,p.title].filter(Boolean).join(' ');const m=all.match(/https?:\/\/\S+/);return m?m[0].replace(/[).,]+$/,''):''}
+function openShare(p){
+  const link=shareLink(p),extra=[p.title,p.text].filter(Boolean).join(' ').replace(link,'').trim();
+  UI._share={url:link,extra,tags:[]};
+  let host='';try{host=link?new URL(link).hostname.replace('www.',''):''}catch(_){}
+  sheet('Nova referência',`${link?`<div class="card" style="gap:2px"><span class="eyebrow">${h(host||'Link')}</span><a class="small" href="${h(link)}" target="_blank" rel="noopener" style="color:var(--accent);word-break:break-all">${h(link)}</a></div>`:`<input type="url" id="share-url" placeholder="Cole o link do vídeo">`}
+  <div><div class="eyebrow" style="margin-bottom:6px">Etiquetas</div><div class="chips">${REF_TAGS.map(t=>`<button type="button" class="chip btn" data-act="share-tag" data-k="${h(t)}">${h(t)}</button>`).join('')}</div></div>
+  <label class="f" for="share-obs">O que você gostou?<textarea id="share-obs" placeholder="Ex.: o gancho com pergunta, a edição com cortes rápidos, a luz da janela…" style="min-height:96px">${h(extra)}</textarea></label>
+  <div class="row"><button class="btn sm" data-act="mc-mic" data-ta="share-obs">🎙 Ditar</button></div>
+  <div class="row"><button class="btn pri grow" data-act="share-save">Salvar referência</button><button class="btn" data-act="share-cancel">Cancelar</button></div>`);
+}
+function saveShare(){
+  const S2=UI._share;if(!S2)return;
+  const url=S2.url||(document.getElementById('share-url')?.value||'').trim(),obs=(document.getElementById('share-obs')?.value||'').trim();
+  if(!url&&!obs)return toast('Cole o link ou escreva o que gostou.');
+  let host='';try{host=new URL(url).hostname.replace('www.','')}catch(_){}
+  const net=/instagram/.test(host)?'Instagram':/tiktok/.test(host)?'TikTok':/youtu/.test(host)?'YouTube':host||'Referência';
+  S.refs.unshift({id:uid('r'),title:(obs.split('\n')[0]||`${net} · ${fmtShort(TODAY)}`).slice(0,90),url,notes:obs,etiquetas:[...S2.tags],via:'compartilhar',createdAt:new Date().toISOString(),contentIds:[]});
+  save('refs');try{localStorage.removeItem('cos_share')}catch(_){}
+  UI._share=null;closeForm();UI.ideaTab='refs';UI.refTag='';go('ideias');toast('Referência salva'+(S2.tags.length?' em '+S2.tags.join(', '):''));
+}
 function vAjustes(){
   const t=UI.ajTab||'tiktok';
-  return topBar('Ajustes','TikTok e conta')+`<div class="tabs">${[['tiktok','TikTok'],['conta','Conta']].map(([k,l])=>`<button class="${t===k?'on':''}" data-act="ajtab" data-k="${k}">${l}</button>`).join('')}</div>`+(t==='conta'?vConta():vTikTok());
+  return topBar('Ajustes','TikTok e conta')+`<div class="tabs">${[['tiktok','TikTok'],['regras','Regras'],['conta','Conta']].map(([k,l])=>`<button class="${t===k?'on':''}" data-act="ajtab" data-k="${k}">${l}</button>`).join('')}</div>`+(t==='conta'?vConta():t==='regras'?vRegras():vTikTok());
 }
 function vConta(){
   if(MODE!=='web')return`<div class="sec"><div class="notice info">Conta, backup e importação ficam disponíveis no app web (Fase 2).</div></div>`;
   return`<div class="sec"><div class="card"><h3>Conta</h3><div class="small">${h(SESSION?.user?.email||'')}</div><div class="small muted">Drive: pastas em "Creative OS" no seu Google Drive.</div><button class="btn sm" data-act="logout" style="align-self:flex-start">Sair</button></div>
   <div class="card"><h3>Dados</h3><div class="small muted">Backup automático diário no banco. Você também pode baixar uma cópia.</div><div class="row"><button class="btn sm" data-act="export">Baixar backup</button><button class="btn sm" data-act="import-file">Importar backup</button><input type="file" id="import-input" data-import="1" accept="application/json,.json" hidden></div></div>
+  <div class="card"><h3>Instagram</h3><div class="small muted">${IG.on?`${IG.S.conteudos.length} conteúdos, ${IG.S.ideias.length} pautas no banco e ${IG.S.planos.length} plano(s).`:IG.missing?'Falta criar a tabela do Instagram no Supabase.':'Carregando…'} O Claude grava o plano direto no app; se ele te mandar um arquivo, importe aqui.</div><div class="row"><button class="btn sm" data-act="ig-import">Importar plano do Instagram</button><input type="file" id="ig-import-input" accept="application/json,.json" hidden></div></div>
   <div class="card"><h3>Meu Criativo</h3><div class="small muted">${MC.on?`${MC.S.videos.length} roteiros, ${MC.S.produtos.length} produtos e ${MC.S.ideias.length} ideias no app.`:MC.missing?'Falta criar a tabela dos roteiros no Supabase.':'Carregando…'} Para trazer os dados do antigo painel, importe o arquivo que o Claude te mandou.</div><div class="row"><button class="btn sm" data-act="mc-import">Importar roteiros do painel</button><input type="file" id="mc-import-input" accept="application/json,.json" hidden></div></div></div>`;
 }
 function vLogin(){return`<div class="boot" style="min-height:80vh"><div style="display:flex;flex-direction:column;gap:14px;align-items:center;max-width:320px"><span class="rec-dot" style="width:16px;height:16px"></span><h1 style="font-family:var(--f-display);font-size:2rem;margin:0">Creative OS</h1><div class="muted">Entre com sua conta Google. O app vai pedir acesso ao seu Google Drive: criar as pastas e arquivos dele e ler os vídeos prontos da pasta Editado para mandar ao TikTok.</div>${UI._err?`<div class="notice bad">${h(UI._err)}</div>`:''}<button class="btn pri wide" data-act="login">Entrar com Google</button></div></div>`}
 
+/* ============ INSTAGRAM (marca pessoal) ============
+   Separado do TikTok Shop: dados em ig_docs, navegação própria.
+   Planejamento e roteiros são feitos na conversa (skills); o app executa o plano aprovado:
+   gravar → editar (Claude) → postar (Reel de teste, feed, stories) → avaliar teste. */
+const IG={S:{conteudos:[],ideias:[],planos:[],pedidos:[]},config:{},on:false,loaded:false,missing:false};
+const IG_COLS=Object.keys(IG.S);
+UI.ws=null;try{UI.ws=sessionStorage.getItem('cos_ws')||null}catch(_){}
+UI.ig={dia:null,prod:'gravar',cen:'',cal:{base:null,sel:null},banco:{pilar:'',st:'',q:''}};
+const IG_TIPOS={reel:['Reel','🎬'],carrossel:['Carrossel','🗂'],estatico:['Estático','🖼'],storie:['Stories','◷'],live:['Live','🔴']};
+const IG_PIL={lifestyle:['Lifestyle e bastidores',40,'#C0175A'],estrategia:['Estratégia e opinião',30,'#3949AB'],validacao:['Validação e resultados',15,'#0B7F62'],uti:['Método UTI',15,'#A35F00']};
+const IG_DEST={teste:'Reel de teste',feed:'Feed',stories:'Stories',live:'Live'};
+const IG_RT={integral:'Roteiro integral',topicos:'Roteiro por tópicos',captacao:'Roteiro de captação',voiceover:'Roteiro de voice-over',edicao:'Roteiro de edição',slides:'Roteiro de slides',stories:'Sequência de stories'};
+const igById=id=>IG.S.conteudos.find(x=>x.id===id);
+const igPub=c=>(c.publicacao&&c.publicacao.data)||'';
+const igGrv=c=>(c.gravacao&&c.gravacao.data)||'';
+function igSt(c,k){
+  const s=c.status||{};if(s[k])return s[k];
+  if(k==='gravacao')return['carrossel','estatico'].includes(c.tipo)?'nao':'pendente';
+  if(k==='edicao')return['storie','live'].includes(c.tipo)?'nao':'pendente';
+  return'pendente';
+}
+const igCen=c=>((c.gravacao||{}).local||'').trim();
+/* interno/externo: o que foi marcado; sem marcação, casa/estúdio = interno */
+const igAmb=c=>{const g=c.gravacao||{};if(g.ambiente==='interno'||g.ambiente==='externo')return g.ambiente;const l=igCen(c);return!l?'':/^(casa|em casa|home|est[uú]dio|escrit[oó]rio|quarto|sala|cozinha)\b/i.test(l)&&!/,| e /.test(l)?'interno':'externo'};
+const IG_AMB={interno:'🏠 Interno',externo:'🌳 Externo'};
+const igThumb=c=>(c.thumb&&String(c.thumb).startsWith('data:image/'))?c.thumb:'';
+const igEdit=c=>arr(c.editado);
+const igIsVid=a=>/^video\//.test(a.tipo||'')||/\.(mp4|mov|m4v|webm)$/i.test(a.nome||'');
+const IG_MEDIA=new Map();
+async function igMediaURL(a){
+  if(IG_MEDIA.has(a.driveId))return IG_MEDIA.get(a.driveId);
+  const t=await gToken();const r=await fetch('https://www.googleapis.com/drive/v3/files/'+encodeURIComponent(a.driveId)+'?alt=media',{headers:{Authorization:'Bearer '+t}});
+  if(!r.ok)throw new Error('Google Drive '+r.status);
+  const u=URL.createObjectURL(await r.blob());IG_MEDIA.set(a.driveId,u);return u;
+}
+/* miniatura leve (360 px, JPEG) guardada no próprio conteúdo: a grade e o calendário abrem sem baixar nada do Drive */
+function igCanvasThumb(src,w0,h0){const W=360,H=Math.round(W*h0/w0)||480;const cv=document.createElement('canvas');cv.width=W;cv.height=H;cv.getContext('2d').drawImage(src,0,0,W,H);return cv.toDataURL('image/jpeg',.72)}
+function igThumbImg(file){return new Promise((ok,no)=>{const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{try{ok(igCanvasThumb(im,im.naturalWidth,im.naturalHeight))}catch(e){no(e)}URL.revokeObjectURL(u)};im.onerror=()=>no(new Error('imagem'));im.src=u})}
+function igThumbVidEl(v){return igCanvasThumb(v,v.videoWidth,v.videoHeight)}
+function igThumbVid(file){return new Promise((ok,no)=>{const u=URL.createObjectURL(file),v=document.createElement('video');v.muted=true;v.playsInline=true;v.preload='auto';
+  v.onloadedmetadata=()=>{v.currentTime=Math.min(1,(v.duration||2)/3)};v.onseeked=()=>{try{ok(igThumbVidEl(v))}catch(e){no(e)}};v.onerror=()=>no(new Error('vídeo'));v.src=u;setTimeout(()=>no(new Error('tempo')),15000)})}
+/* dias sem post (de hoje em diante) num mês que tem plano */
+function igVazios(m){const A=igAtivos();if(!A.some(c=>(igPub(c)||'').startsWith(m)))return[];const [y,mo]=m.split('-').map(Number),n=new Date(y,mo,0).getDate(),V=[];
+  for(let i=1;i<=n;i++){const d=m+'-'+String(i).padStart(2,'0');if(d>=TODAY&&!A.some(c=>igPub(c)===d))V.push(d)}return V}
+/* conteúdo com data comemorativa não pode passar dela (Natal até 24/12, Ano Novo até 31/12) */
+const igLimite=c=>{const t=norm((c.titulo||'')+' '+(c.serie||''));const y=(igPub(c)||TODAY).slice(0,4);if(/natal|natalin|papai noel|amigo secreto/.test(t))return y+'-12-24';if(/ano novo|reveillon|retrospectiva/.test(t))return y+'-12-31';return''};
+function igMoviveis(d){const A=igAtivos(),cnt={};A.forEach(c=>{const p=igPub(c);if(p)cnt[p]=(cnt[p]||0)+1});
+  return A.filter(c=>{const p=igPub(c);return p&&p>=TODAY&&cnt[p]>=2&&igSt(c,'publicacao')==='pendente'&&!c.fixado&&(!igLimite(c)||d<=igLimite(c))&&(!igGrv(c)||igGrv(c)<d)})
+    .sort((a,b)=>Math.abs(+new Date(igPub(a))-+new Date(d))-Math.abs(+new Date(igPub(b))-+new Date(d)))}
+const igDestino=c=>(c.publicacao&&c.publicacao.destino)||({reel:'teste',storie:'stories',live:'live'}[c.tipo]||'feed');
+/* Próxima etapa de um conteúdo e quem faz. */
+function igProx(c){
+  if(c.arquivado)return null;
+  if(igSt(c,'publicacao')==='publicado'){if(igDestino(c)==='teste'&&!['sim','nao'].includes(c.feed))return'avaliar';return null}
+  if(igSt(c,'gravacao')==='pendente')return'gravar';
+  const e=igSt(c,'edicao');
+  if(e==='em_revisao')return'revisar';
+  if(['pendente','fila','em_edicao'].includes(e))return'editar';
+  return'postar';
+}
+const IG_PROX={gravar:c=>c.tipo==='live'?'Fazer a live':'Gravar',editar:c=>['carrossel','estatico'].includes(c.tipo)?'Arte com o Claude':'Edição com o Claude',revisar:()=>'Revisar edição',postar:()=>'Postar',avaliar:()=>'Avaliar teste'};
+const igProxL=c=>{const p=igProx(c);return p?IG_PROX[p](c):'Concluído'};
+const igRotPend=c=>!c.arquivado&&(c.status||{}).roteiro==='pendente';
+const igLateG=c=>igProx(c)==='gravar'&&igGrv(c)&&igGrv(c)<TODAY;
+const igLateP=c=>igSt(c,'publicacao')!=='publicado'&&!c.arquivado&&igPub(c)&&igPub(c)<TODAY;
+const igSort=(a,b)=>(igPub(a)||'9').localeCompare(igPub(b)||'9')||String((a.publicacao||{}).hora||'').localeCompare(String((b.publicacao||{}).hora||''))||numSort(a,b);
+const igAtivos=()=>IG.S.conteudos.filter(c=>!c.arquivado);
+/* Feed do mês: entra quem tem destino feed ou teste aprovado para o feed. */
+function igFeedMes(m){return igAtivos().filter(c=>(igPub(c)||'').startsWith(m)&&(igDestino(c)==='feed'||c.feed==='sim'))}
+
+/* ---------- dados ---------- */
+function igApply(r){
+  if(!r||!r.col)return;
+  if(r.col==='config'){IG.config[r.id]=r.data||{};return}
+  if(!IG.S[r.col])return;
+  const doc=Object.assign({id:r.id},r.data||{});const L=IG.S[r.col],i=L.findIndex(x=>x.id===r.id);if(i>=0)L[i]=doc;else L.push(doc);
+}
+/* no celular a conexão em tempo real cai quando o app vai para o fundo: ao voltar, recarrega o Instagram */
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&IG.loaded&&!IG.missing&&Date.now()-(IG.at||0)>15e3)igLoad().then(()=>mcSoftRender()).catch(e=>console.warn('ig reload',e))});
+async function igLoad(){
+  if(!SB)return;
+  const all=[];
+  for(let from=0;from<20000;from+=1000){
+    const {data,error}=await SB.from('ig_docs').select('col,id,data').range(from,from+999);
+    if(error){if(/ig_docs|relation|schema cache/i.test(error.message))IG.missing=true;console.warn('ig',error.message);break}
+    all.push(...arr(data));if(arr(data).length<1000)break;
+  }
+  IG_COLS.forEach(c=>IG.S[c]=[]);all.forEach(igApply);IG.on=!IG.missing;IG.loaded=true;
+  setTimeout(()=>igDriveSync().catch(e=>console.warn('drive sync',e)),1500);
+  IG.at=Date.now();
+  if(IG.on&&!IG.live){IG.live=true;try{SB.channel('ig_docs_live').on('postgres_changes',{event:'*',schema:'public',table:'ig_docs'},p=>{
+    if(p.eventType==='DELETE'){const o=p.old||{};if(IG.S[o.col])IG.S[o.col]=IG.S[o.col].filter(x=>x.id!==o.id)}else igApply(p.new);
+    mcSoftRender()}).subscribe()}catch(e){console.warn('realtime',e)}}
+}
+async function igSave(col,id,patch){
+  if(!IG.on){toast('O Instagram ainda não está ligado ao banco.');return false}
+  const it=IG.S[col]&&IG.S[col].find(x=>x.id===id);if(it)Object.assign(it,patch);
+  const {error}=await SB.rpc('ig_merge',{p_col:col,p_id:id,p_patch:patch});
+  if(error){toast('Não salvou: '+error.message);return false}
+  return true;
+}
+async function igSetSt(id,k,v,extra={}){const c=igById(id);if(!c)return;const st={...(c.status||{}),[k]:v};await igSave('conteudos',id,{status:st,...extra});render();if(UI.detail)renderDetail()}
+async function igPedido(tipo,ref,texto){
+  const id='PD'+Date.now().toString(36).toUpperCase();const data={tipo,ref:ref||'',texto:texto||'',status:'novo',criadoEm:new Date().toISOString()};
+  IG.S.pedidos.push({id,...data});const ok=await igSave('pedidos',id,data);if(ok)toast('Pedido enviado ao Claude');return ok;
+}
+function igOff(){
+  if(MODE!=='web')return`<div class="notice info" style="margin-top:12px">O Instagram aparece no app web.</div>`;
+  if(!IG.loaded)return`<div class="empty" style="margin-top:12px">Carregando o Instagram…</div>`;
+  if(IG.missing)return`<div class="notice" style="margin-top:12px">Falta criar a tabela do Instagram no Supabase (trecho "Instagram" do supabase/schema.sql).</div>`;
+  return'';
+}
+
+/* ---------- escolha do espaço ---------- */
+function wsSet(w){UI.ws=w;try{sessionStorage.setItem('cos_ws',w);localStorage.setItem('cos_ws_last',w)}catch(_){}go(w==='instagram'?'ig_hoje':'inicio')}
+function vEscolha(){
+  const nT=MC.loaded&&!MC.missing&&typeof pendencias==='function'?pendencias().length:null;
+  const nI=IG.loaded&&!IG.missing?igAtivos().filter(c=>{const p=igProx(c);return p&&(igLateG(c)||igLateP(c)||igPub(c)===TODAY||igGrv(c)===TODAY||p==='revisar')}).length:null;
+  let last='';try{last=localStorage.getItem('cos_ws_last')||''}catch(_){}
+  const card=(w,t,s,n,em)=>`<button class="ws-card ${last===w?'last':''}" data-act="ws-set" data-w="${w}"><span class="ws-em">${em}</span><span class="grow"><b>${t}</b><span class="small muted">${s}</span></span>${n?`<span class="chip acc">${n} hoje</span>`:''}</button>`;
+  return`<div class="boot" style="min-height:86vh;align-items:stretch;color:var(--ink);text-align:left"><div style="display:flex;flex-direction:column;gap:14px;width:100%;max-width:440px;margin:0 auto">
+  <div class="eyebrow">Creative OS</div><h1 style="font-family:var(--f-display);font-size:1.9rem;margin:0;letter-spacing:-.02em">Onde você vai trabalhar agora?</h1>
+  ${card('tiktok','TikTok Shop','Produtos, roteiros, takes e postagens do Meu Criativo',nT,'🛍')}
+  ${card('instagram','Instagram','Marca pessoal: gravar, editar e postar o plano do mês',nI,'✦')}
+  <div class="small muted">Dá para trocar a qualquer momento pelo nome do espaço no topo da tela.</div></div></div>`;
+}
+const wsChip=()=>`<button class="ws-sw" data-act="ws-trocar" aria-label="Trocar de espaço">${UI.ws==='instagram'?'Instagram':'TikTok Shop'} ⇄</button>`;
+function igTop(title,eyebrow,right=''){return`<header class="top"><div class="grow">${wsChip()}<h1>${title}</h1>${eyebrow?`<div class="small muted">${eyebrow}</div>`:''}</div>${right}<button class="icon-btn" data-act="go" data-v="ajustes" aria-label="Ajustes">⚙</button></header>`}
+
+/* ---------- peças ---------- */
+const igDot=p=>`<i class="ig-dot" style="background:${(IG_PIL[p]||[])[2]||'var(--line)'}" title="${h((IG_PIL[p]||[p])[0]||'')}"></i>`;
+function igRow(c,opt={}){
+  const t=IG_TIPOS[c.tipo]||['Conteúdo','•'],p=igProx(c),late=igLateP(c)||igLateG(c);
+  const meta=[t[0],c.formato,opt.data==='grv'?[igGrv(c)?'gravar '+fmtShort(igGrv(c)):'',igCen(c)?(igAmb(c)==='externo'?'🌳 ':'🏠 ')+igCen(c):''].filter(Boolean).join(' · '):(igPub(c)?fmtShort(igPub(c))+((c.publicacao||{}).hora?' '+c.publicacao.hora:''):'sem data')].filter(Boolean).join(' · ');
+  return`<div class="ig-row ${late?'late':''}"><button class="ig-main" data-act="ig-open" data-id="${c.id}">${igDot(c.pilar)}<span class="grow"><b>${h(c.titulo||c.id)}</b><span class="small muted">${t[1]} ${h(meta)}${c.fixado?' · 📌 fixado':''}${igRotPend(c)?' · <span style="color:var(--warn)">✎ roteiro pendente</span>':''}</span></span><span class="chip ${p==='revisar'||p==='avaliar'?'warn':p?'':'ok'}">${h(opt.label||igProxL(c))}</span></button>${opt.acts?`<div class="ig-acts">${opt.acts}</div>`:''}</div>`;
+}
+function igActs(c){
+  const p=igProx(c),id=c.id;
+  if(p==='gravar')return`<button class="btn sm" data-act="ig-up" data-id="${id}">⬆ Subir</button><button class="btn sm ok" data-act="ig-gravado" data-id="${id}">✓ ${c.tipo==='live'?'Live feita':'Gravado'}</button>`;
+  if(p==='editar'){const e=igSt(c,'edicao');return e==='pendente'?`<button class="btn sm pri" data-act="ig-fila" data-id="${id}">${['carrossel','estatico'].includes(c.tipo)?'Pedir a arte ao Claude':'Mandar pra edição'}</button>`:`<span class="small muted">${e==='fila'?'Na fila do Claude':'Claude editando'}</span>`}
+  if(p==='revisar')return`<button class="btn sm ok" data-act="ig-aprovar" data-id="${id}">✓ Aprovar</button><button class="btn sm" data-act="ig-ajuste" data-id="${id}" data-k="edicao">Pedir ajuste</button>`;
+  if(p==='postar')return`${(c.roteiro||{}).legenda?`<button class="btn sm" data-act="ig-copiar" data-id="${id}">Copiar legenda</button>`:''}<button class="btn sm ok" data-act="ig-postei" data-id="${id}">✓ Postei</button>`;
+  if(p==='avaliar')return`<button class="btn sm ok" data-act="ig-feed" data-id="${id}" data-v="sim">Vai pro feed</button><button class="btn sm" data-act="ig-feed" data-id="${id}" data-v="nao">Fica só no teste</button>`;
+  return'';
+}
+function igMedidor(m){
+  const F=igFeedMes(m),n=F.length,cont={};F.forEach(c=>cont[c.pilar]=(cont[c.pilar]||0)+1);
+  return`<div class="card" style="gap:8px"><div class="row between"><b>Feed de ${MONL[+m.slice(5,7)-1].toLowerCase()}</b><span class="small muted">${n} post${n===1?'':'s'} · meta 40/30/15/15</span></div>
+  <div class="ig-bar">${Object.entries(IG_PIL).map(([k,v])=>`<i style="flex:${cont[k]||0};background:${v[2]}"></i>`).join('')}${n?'':'<i style="flex:1;background:var(--sunk)"></i>'}</div>
+  <div class="ig-leg">${Object.entries(IG_PIL).map(([k,v])=>{const pct=n?Math.round(100*(cont[k]||0)/n):0,d=pct-v[1];return`<span>${igDot(k)} ${v[0]} <b>${pct}%</b>${n&&Math.abs(d)>=8?` <span style="color:var(--warn)">(${d>0?'+':''}${d})</span>`:''}</span>`}).join('')}</div></div>`;
+}
+
+/* ---------- HOJE ---------- */
+function vIgHoje(){
+  const dia=UI.ig.dia||TODAY,hoje=dia===TODAY;
+  let o=igTop(hoje?'Hoje':fmtD(dia),hoje?fmtD(dia):rel(dia),`<button class="icon-btn" data-act="ig-dia" data-n="-1" aria-label="Dia anterior">‹</button><button class="icon-btn" data-act="ig-dia" data-n="1" aria-label="Próximo dia">›</button>`);
+  const off=igOff();if(off)return o+off;
+  const A=igAtivos();
+  if(!A.length)return o+`<div class="empty" style="margin-top:14px">Nenhum plano aprovado ainda. Faça o planejamento do mês na conversa com o Claude: quando você aprovar, os conteúdos aparecem aqui como gravações, edições e postagens.</div>`;
+  const postar=A.filter(c=>igPub(c)===dia&&igSt(c,'publicacao')!=='publicado').sort(igSort);
+  const gravar=A.filter(c=>igGrv(c)===dia&&igProx(c)==='gravar');
+  const revisar=A.filter(c=>igProx(c)==='revisar');
+  const avaliar=A.filter(c=>igProx(c)==='avaliar');
+  const atrasG=hoje?A.filter(igLateG):[],atrasP=hoje?A.filter(c=>igLateP(c)&&!postar.includes(c)):[];
+  const feitos=A.filter(c=>igPub(c)===dia&&igSt(c,'publicacao')==='publicado');
+  if(hoje&&(atrasG.length||atrasP.length))o+=`<div class="notice" style="margin-top:4px"><span class="grow"><b>Atrasados:</b> ${[atrasP.length?`${atrasP.length} postage${atrasP.length>1?'ns':'m'}`:'',atrasG.length?`${atrasG.length} gravaç${atrasG.length>1?'ões':'ão'}`:''].filter(Boolean).join(' e ')}. Remarque ou faça hoje.</span></div>`;
+  const RP=hoje?A.filter(igRotPend).sort((a,b)=>(igGrv(a)||igPub(a)||'9').localeCompare(igGrv(b)||igPub(b)||'9')):[];
+  if(RP.length){const nx=RP[0],d=igGrv(nx)||igPub(nx),pd='roteiriza os pendentes do Instagram';o+=`<div class="notice" style="margin-top:4px"><span class="grow"><b>${RP.length} roteiro${RP.length>1?'s':''} pendente${RP.length>1?'s':''}</b>${d?` · o primeiro é para ${fmtShort(d)}`:''}. Peça na conversa com o Claude: “${pd}”.</span><button class="btn sm ghost" data-act="ig-copy" data-t="${pd}">Copiar</button></div>`}
+  const sec=(t,L,opt={})=>L.length?`<div class="sec"><div class="sec-h"><h2>${t}</h2><span class="small muted">${opt.sub||L.length}</span></div><div class="list">${L.map(c=>igRow(c,{acts:igActs(c),...opt})).join('')}</div></div>`:'';
+  if(postar.length){const G={};postar.forEach(c=>(G[igDestino(c)]=G[igDestino(c)]||[]).push(c));
+    o+=`<div class="sec"><div class="sec-h"><h2>Postar</h2><span class="small muted">${postar.length}${feitos.length?` · ${feitos.length} já postado${feitos.length>1?'s':''}`:''}</span></div>${['feed','teste','stories','live'].filter(k=>G[k]).map(k=>`<div class="eyebrow" style="margin-top:4px">${IG_DEST[k]}</div><div class="list">${G[k].map(c=>igRow(c,{acts:igActs(c)})).join('')}</div>`).join('')}</div>`}
+  else if(feitos.length)o+=`<div class="sec"><div class="notice ok">Tudo postado ${hoje?'hoje':'neste dia'} (${feitos.length}).</div></div>`;
+  if(gravar.length){const B={};gravar.forEach(c=>{const k=igCen(c)?(igAmb(c)==='externo'?'🌳 ':'🏠 ')+igCen(c):'Cenário a definir';(B[k]=B[k]||[]).push(c)});
+    o+=`<div class="sec"><div class="sec-h"><h2>Gravar</h2><span class="small muted">${gravar.length}</span></div>${Object.entries(B).map(([b,L])=>`<div class="eyebrow" style="margin-top:4px">${h(b)}</div><div class="list">${L.map(c=>igRow(c,{acts:igActs(c)})).join('')}</div>`).join('')}</div>`}
+  o+=sec('Revisar edição',revisar)+sec('Testes para avaliar',avaliar,{sub:'feed ou só teste?'});
+  if(hoje)o+=sec('Atrasados',[...atrasP,...atrasG.filter(c=>!atrasP.includes(c))]);
+  if(!postar.length&&!gravar.length&&!revisar.length&&!avaliar.length&&!feitos.length)o+=`<div class="empty" style="margin-top:14px">Nada programado ${hoje?'para hoje':'neste dia'}.</div>`;
+  o+=`<div class="sec">${igMedidor(dia.slice(0,7))}</div>`;
+  return o;
+}
+
+/* ---------- PRODUÇÃO ---------- */
+function vIgProd(){
+  let o=igTop('Produção','Gravar, editar e postar');const off=igOff();if(off)return o+off;
+  const A=igAtivos(),k=UI.ig.prod;
+  const G=A.filter(c=>igProx(c)==='gravar'),E=A.filter(c=>['editar','revisar'].includes(igProx(c))),P=A.filter(c=>['postar','avaliar'].includes(igProx(c)));
+  o+=`<div class="tabs">${[['gravar','Gravar',G.length],['editar','Editar',E.length],['postar','Postar',P.length]].map(([x,l,n])=>`<button class="${k===x?'on':''}" data-act="ig-prod" data-k="${x}">${l}${n?` · ${n}`:''}</button>`).join('')}</div>`;
+  if(k==='gravar'){
+    if(!G.length)return o+`<div class="empty" style="margin-top:14px">Nada para gravar.</div>`;
+    const F=UI.ig.cen,nA=a=>G.filter(c=>igAmb(c)===a).length,CEN=[...new Set(G.map(igCen).filter(Boolean))].sort();
+    const ch=(v,l,n)=>`<button class="chip btn ${F===v?'on':''}" data-act="ig-cen" data-v="${h(v)}">${l}${n!=null?` · ${n}`:''}</button>`;
+    o+=`<div class="scroll-x" style="margin-top:6px">${ch('','Todos',G.length)}${ch('a:externo','🌳 Externos',nA('externo'))}${ch('a:interno','🏠 Internos',nA('interno'))}${CEN.length>1?CEN.map(x=>ch('c:'+x,h(x))).join(''):''}</div>`;
+    const GF=G.filter(c=>!F||(F.startsWith('a:')?igAmb(c)===F.slice(2):igCen(c)===F.slice(2)));
+    if(!GF.length)return o+`<div class="empty" style="margin-top:14px">Nada para gravar neste filtro.</div>`;
+    const B={};GF.forEach(c=>{const d=igGrv(c)||'',b=igCen(c);const key=d+'|'+b;(B[key]=B[key]||{d,b,a:igAmb(c),L:[]}).L.push(c)});
+    Object.values(B).sort((a,b)=>(a.d||'9').localeCompare(b.d||'9')||a.b.localeCompare(b.b)).forEach(g=>{
+      o+=`<div class="sec"><div class="sec-h"><h2>${g.d?fmtD(g.d):'Sem data'}</h2><span class="small ${g.d&&g.d<TODAY?'':'muted'}" ${g.d&&g.d<TODAY?'style="color:var(--bad)"':''}>${g.d&&g.d<TODAY?'atrasado':rel(g.d)}</span></div><div class="small"><b>${g.b?(g.a==='externo'?'🌳 ':'🏠 ')+h(g.b):'Cenário a definir'}</b>${g.a?` <span class="muted">· ${g.a}</span>`:''}</div><div class="list">${g.L.map(c=>{const M=arr((c.roteiro||{}).materiais),ok=M.filter(x=>x.ok).length;return igRow(c,{acts:igActs(c),label:M.length?`materiais ${ok}/${M.length}`:'Gravar'})}).join('')}</div></div>`});
+    return o;
+  }
+  if(k==='editar'){
+    if(!E.length)return o+`<div class="empty" style="margin-top:14px">Nenhuma edição pendente.</div>`;
+    const rev=E.filter(c=>igProx(c)==='revisar'),pr=E.filter(c=>igSt(c,'edicao')==='pendente'),fila=E.filter(c=>['fila','em_edicao'].includes(igSt(c,'edicao')));
+    if(rev.length)o+=`<div class="sec"><div class="sec-h"><h2>Para você revisar</h2><span class="small muted">${rev.length}</span></div><div class="list">${rev.sort(igSort).map(c=>igRow(c,{acts:igActs(c)})).join('')}</div></div>`;
+    if(pr.length)o+=`<div class="sec"><div class="sec-h"><h2>Prontos para editar</h2>${pr.length>1?`<button class="btn sm pri" data-act="ig-fila-todos">Mandar todos</button>`:''}</div><div class="small muted">Material gravado. Mande para a fila e peça ao Claude "edita a fila do Instagram".</div><div class="list">${pr.sort(igSort).map(c=>igRow(c,{acts:igActs(c)})).join('')}</div></div>`;
+    if(fila.length)o+=`<div class="sec"><div class="sec-h"><h2>Com o Claude</h2><span class="small muted">${fila.length}</span></div><div class="list">${fila.sort(igSort).map(c=>igRow(c,{acts:igActs(c)})).join('')}</div></div>`;
+    return o;
+  }
+  if(!P.length)return o+`<div class="empty" style="margin-top:14px">Nada pronto para postar.</div>`;
+  const av=P.filter(c=>igProx(c)==='avaliar'),po=P.filter(c=>igProx(c)==='postar').sort(igSort);
+  if(po.length)o+=`<div class="sec"><div class="sec-h"><h2>Prontos para postar</h2><span class="small muted">${po.length}</span></div><div class="list">${po.map(c=>igRow(c,{acts:igActs(c)})).join('')}</div></div>`;
+  if(av.length)o+=`<div class="sec"><div class="sec-h"><h2>Reels de teste para avaliar</h2><span class="small muted">${av.length}</span></div><div class="small muted">Olhe retenção, compartilhamentos e visitas ao perfil. Decida se entra no feed.</div><div class="list">${av.map(c=>igRow(c,{acts:igActs(c)})).join('')}</div></div>`;
+  return o;
+}
+
+/* ---------- CALENDÁRIO ---------- */
+function vIgCal(){
+  const C=UI.ig.cal,base=C.base||TODAY,sel=C.sel||TODAY,vis=C.vis||'mes';
+  let o=igTop('Calendário','Postagens e gravações',`<button class="icon-btn" data-act="ig-sync" aria-label="Atualizar do Drive" title="Atualizar do Drive">↻</button>`);const off=igOff();if(off)return o+off;
+  setTimeout(()=>igDriveSync().catch(()=>{}),0);
+  const [y,mo]=base.split('-').map(Number),first=new Date(y,mo-1,1),start=addDays(iso(first),-((first.getDay()+6)%7)),last=new Date(y,mo,0),end=addDays(iso(last),(7-((last.getDay()+6)%7)-1));
+  const A=igAtivos(),mk=base.slice(0,7);
+  o+=`<div class="tabs">${[['mes','Calendário'],['feed','Como o feed fica']].map(([k,l])=>`<button class="${vis===k?'on':''}" data-act="ig-cal-vis" data-v="${k}">${l}</button>`).join('')}</div>`;
+  o+=`<div class="sec"><div class="row between"><button class="icon-btn" data-act="ig-cal-nav" data-n="-1" aria-label="Mês anterior">‹</button><h2>${MONL[mo-1]} ${y}</h2><button class="icon-btn" data-act="ig-cal-nav" data-n="1" aria-label="Próximo mês">›</button></div>`;
+  if(vis==='feed'){
+    const fim=iso(last),isF=c=>igDestino(c)==='feed'||c.feed==='sim';
+    const F=A.filter(c=>isF(c)&&igPub(c)&&igPub(c)<=fim),srt=(a,b)=>(igPub(b)+((b.publicacao||{}).hora||'')).localeCompare(igPub(a)+((a.publicacao||{}).hora||''));
+    const fix=F.filter(c=>c.fixado).sort(srt).slice(0,3),rest=F.filter(c=>!fix.includes(c)).sort(srt);
+    const mes=rest.filter(c=>igPub(c).startsWith(mk)),ant=rest.filter(c=>!igPub(c).startsWith(mk)).slice(0,9);
+    const tile=(c,old)=>{const th=igThumb(c),pc=(IG_PIL[c.pilar]||[])[2]||'var(--muted)';return`<button class="ig-tile ${old?'old':''}" data-act="ig-open" data-id="${c.id}" aria-label="${h(c.titulo||c.id)}">${th?`<img src="${th}" alt="" loading="lazy">`:`<span class="ph" style="background:${pc}">${h(c.titulo||c.id)}</span>`}<span class="lb">${c.fixado?'📌 ':''}${fmtShort(igPub(c))}</span><span class="ic">${c.tipo==='reel'?'▶':c.tipo==='carrossel'?'❐':''}</span></button>`};
+    const sem=[...fix,...mes].filter(c=>!igThumb(c)).length;
+    o+=`<div class="small muted">Como o seu perfil vai aparecer: o mais novo em cima${fix.length?', com os fixados primeiro':''}. Os mais apagados são de meses anteriores.</div>`;
+    o+=`<div class="ig-grade">${[...fix.map(c=>tile(c,!igPub(c).startsWith(mk))),...mes.map(c=>tile(c)),...ant.map(c=>tile(c,true))].join('')}</div>`;
+    if(!fix.length&&!mes.length)o+=`<div class="empty">Nenhum post de feed neste mês.</div>`;
+    else if(sem)o+=`<div class="small muted">${sem} post${sem>1?'s':''} ainda sem capa: aparece${sem>1?'m':''} com a cor do pilar. Suba a capa ou o editado na página do conteúdo.</div>`;
+    return o+`</div><div class="sec">${igMedidor(mk)}</div>`;
+  }
+  const VZ=igVazios(mk);if(VZ.length)o+=`<div class="notice" style="margin:6px 0"><span class="grow"><b>${VZ.length} dia${VZ.length>1?'s':''} sem post:</b> ${VZ.map(x=>+x.slice(8)).join(', ')}. Toque no dia para trazer um conteúdo de um dia que tem 2.</span></div>`;
+  o+=`<div class="cal-wd">${['seg','ter','qua','qui','sex','sáb','dom'].map(x=>`<span>${x}</span>`).join('')}</div><div class="ig-mes">`;
+  for(let d=start;d<=end;d=addDays(d,1)){
+    const L=A.filter(c=>igPub(c)===d).sort(igSort),g=A.filter(c=>igGrv(c)===d&&igProx(c)==='gravar').length,out=d.slice(5,7)!==String(mo).padStart(2,'0'),late=L.some(igLateP),done=L.length&&L.every(c=>igSt(c,'publicacao')==='publicado');
+    const tc=L.find(c=>igThumb(c)&&igDestino(c)==='feed')||L.find(c=>igThumb(c)),th=tc?igThumb(tc):'';
+    const vz=!out&&!L.length&&d>=TODAY&&A.some(c=>(igPub(c)||'').startsWith(mk));
+    o+=`<button class="ig-dia ${th?'th':''} ${vz?'vazio':''} ${out?'out':''} ${d===TODAY?'today':''} ${d===sel?'sel':''} ${late?'late':''}" data-act="ig-cal-dia" data-d="${d}" ${th?`style="background-image:url('${th}')"`:''}><span class="dn">${+d.slice(8)}</span>${th?'':`<span class="ig-dots">${L.slice(0,4).map(c=>igDot(c.pilar)).join('')}</span>`}${L.length?`<span class="ig-n ${done?'done':''}">${L.length}</span>`:vz?'<span class="ig-n">vazio</span>':''}${g?'<span class="ig-g" title="Gravação">🎥</span>':''}</button>`}
+  o+=`</div><div class="ig-leg small">${Object.entries(IG_PIL).map(([k,v])=>`<span>${igDot(k)} ${v[0]}</span>`).join('')}<span>🎥 gravação</span></div><div class="small muted">Toque num dia para ver os conteúdos, o status, a capa e assistir o editado.</div></div>`;
+  o+=`<div class="sec">${igMedidor(mk)}</div>`;
+  const sd=A.filter(c=>!igPub(c)&&igSt(c,'publicacao')!=='publicado');
+  if(sd.length)o+=`<div class="sec"><div class="sec-h"><h2>Sem data</h2><span class="small muted">${sd.length}</span></div><div class="list">${sd.map(c=>igRow(c)).join('')}</div></div>`;
+  return o;
+}
+
+/* ---------- MAIS ---------- */
+function vIgMais(){
+  const m=TODAY.slice(0,7),pl=IG.S.planos.find(p=>p.id===m)||[...IG.S.planos].sort((a,b)=>String(b.id).localeCompare(String(a.id)))[0];
+  const it=[['ig-plano','Plano do mês',pl?`${pl.titulo||pl.id} · ${pl.status==='aprovado'?'aprovado':h(pl.status||'rascunho')}`:'Ainda não aprovado'],['ig-banco','Banco de ideias',`${IG.S.ideias.length} pautas guardadas`],['agenda','Compromissos','Agenda compartilhada com o TikTok Shop'],['ajustes','Ajustes','Conta e importação']];
+  return igTop('Mais','Instagram')+`<div class="sec"><div class="list">${it.map(([v,l,s])=>`<button class="card tap" data-act="${v.startsWith('ig-')?v:'go'}" data-v="${v}"><b>${l}</b><span class="small muted">${s}</span></button>`).join('')}
+  <button class="card tap" data-act="ws-set" data-w="tiktok"><b>Ir para o TikTok Shop</b><span class="small muted">Trocar de espaço</span></button></div></div>`;
+}
+function igPlanoSheet(){
+  const m=TODAY.slice(0,7),pl=IG.S.planos.find(p=>p.id===m)||[...IG.S.planos].sort((a,b)=>String(b.id).localeCompare(String(a.id)))[0];
+  if(!pl)return sheet('Plano do mês',`<div class="empty">O plano é feito na conversa, com a skill de Planejamento do Instagram. Quando você aprovar, ele aparece aqui.</div>`);
+  const L=igAtivos().filter(c=>(igPub(c)||'').startsWith(pl.id)),T={};L.forEach(c=>T[c.tipo]=(T[c.tipo]||0)+1);
+  const done=L.filter(c=>igSt(c,'publicacao')==='publicado').length;
+  sheet(h(pl.titulo||'Plano '+pl.id),`<div class="small muted">${pl.status==='aprovado'?'Aprovado':'Rascunho'}${pl.aprovadoEm?' em '+fmtShort(pl.aprovadoEm):''}</div>
+  ${pl.resumo?`<div class="card"><div class="ig-txt">${igTxt(pl.resumo)}</div></div>`:''}
+  <div class="kpis"><div class="kpi"><b>${L.length}</b><span>Conteúdos</span></div><div class="kpi"><b>${done}</b><span>Postados</span></div>${Object.entries(T).map(([k,n])=>`<div class="kpi"><b>${n}</b><span>${(IG_TIPOS[k]||[k])[0]}</span></div>`).join('')}</div>
+  ${igMedidor(pl.id)}${arr(pl.notas).length?`<div class="card"><h3>A confirmar</h3>${pl.notas.map(n=>`<div class="small">• ${h(n)}</div>`).join('')}</div>`:''}`);
+}
+function vIgBanco(){
+  const F=UI.ig.banco,q=norm(F.q);
+  const L=IG.S.ideias.filter(i=>(!F.pilar||i.pilar===F.pilar)&&(!F.st||i.status===F.st)&&(!q||norm(i.titulo+' '+(i.obs||'')).includes(q))).sort(numSort);
+  const ST={D:'No plano',J:'Próximo mês',B:'Banco'};
+  return`<header class="top"><button class="icon-btn" data-act="go" data-v="ig_mais" aria-label="Voltar">‹</button><div class="grow">${wsChip()}<h1 style="font-size:1.3rem">Banco de ideias</h1></div></header>
+  <div class="small muted">As pautas são escolhidas no planejamento com o Claude. Nada daqui é apagado: o que sai do plano volta para o banco.</div>
+  <div class="sec" style="margin-top:10px"><input type="search" placeholder="Buscar pauta" value="${h(F.q)}" data-igq="1">
+  <div class="scroll-x">${[['','Todos os pilares'],...Object.entries(IG_PIL).map(([k,v])=>[k,v[0]])].map(([k,l])=>`<button class="chip btn ${F.pilar===k?'on':''}" data-act="ig-bf" data-f="pilar" data-v="${k}">${l}</button>`).join('')}</div>
+  <div class="scroll-x">${[['','Todas'],...Object.entries(ST)].map(([k,l])=>`<button class="chip btn ${F.st===k?'on':''}" data-act="ig-bf" data-f="st" data-v="${k}">${l}</button>`).join('')}</div>
+  <div class="list">${L.map(i=>`<div class="card" style="gap:4px"><div class="row">${igDot(i.pilar)}<b class="grow">${h(i.titulo)}</b><span class="chip ${i.status==='D'?'acc':i.status==='J'?'warn':''}">${ST[i.status]||h(i.status||'')}</span></div>${i.obs?`<div class="small muted">${h(i.obs)}</div>`:''}<div class="small muted mono">${h(i.id)}${i.formato?' · '+h(i.formato):''}${i.conteudo?' · '+h(i.conteudo):''}</div></div>`).join('')||'<div class="empty">Nenhuma pauta.</div>'}</div></div>`;
+}
+
+/* ---------- DETALHE DO CONTEÚDO ---------- */
+/* Texto do roteiro: quebras de linha preservadas; "## " vira título; "- " vira item. */
+function igTxt(s){return String(s||'').split('\n').map(l=>{const t=l.trimEnd();if(/^##\s/.test(t))return`<h4>${h(t.slice(3))}</h4>`;if(/^[-•]\s/.test(t))return`<div class="ig-li">• ${h(t.slice(2))}</div>`;return t?`<p>${h(t)}</p>`:''}).join('')}
+function igEtapas(c){
+  const E=[];const g=igSt(c,'gravacao'),e=igSt(c,'edicao'),p=igSt(c,'publicacao');
+  E.push(['Roteiro',!igRotPend(c)]);
+  if(g!=='nao')E.push([c.tipo==='live'?'Live':'Gravar',g==='gravado']);
+  if(e!=='nao')E.push([['carrossel','estatico'].includes(c.tipo)?'Arte':'Edição',e==='editado']);
+  if(c.tipo!=='live')E.push(['Postar',p==='publicado']);
+  if(igDestino(c)==='teste')E.push(['Feed?',['sim','nao'].includes(c.feed)]);
+  const cur=E.findIndex(x=>!x[1]);
+  return`<div class="ig-steps">${E.map(([l,ok],i)=>`<span class="${ok?'ok':i===cur?'cur':''}">${ok?'✓ ':''}${l}</span>`).join('')}</div>`;
+}
+function pIg(c){
+  if(!c){UI.detail=null;return''}
+  const R=c.roteiro||{},t=IG_TIPOS[c.tipo]||['Conteúdo','•'],pub=c.publicacao||{},gr=c.gravacao||{};
+  let o=`<header class="top"><button class="icon-btn" data-act="close-detail" aria-label="Voltar">‹</button><div class="grow"><div class="eyebrow">${h(c.id)} · ${t[1]} ${t[0]}</div><h1 style="font-size:1.25rem">${h(c.titulo||c.id)}</h1></div></header>`;
+  o+=`<div class="chips">${c.pilar?`<span class="chip">${igDot(c.pilar)} ${h(IG_PIL[c.pilar]?.[0]||c.pilar)}</span>`:''}${c.formato?`<span class="chip">${h(c.formato)}</span>`:''}<span class="chip">${IG_DEST[igDestino(c)]}</span>${c.fixado?'<span class="chip acc">📌 Fixado</span>':''}${c.serie?`<span class="chip">${h(c.serie)}</span>`:''}${R.versao?`<span class="chip">${h(R.versao)}</span>`:''}</div>`;
+  o+=igEtapas(c);
+  if(igThumb(c)||igEdit(c).length)o+=`<div style="margin-top:12px">${igMidia(c)}</div>`;
+  const acts=igActs(c);if(acts)o+=`<div class="row" style="margin-top:10px">${acts}</div>`;
+  arr(c.alertas).forEach(a=>o+=`<div class="notice" style="margin-top:10px">${h(a)}</div>`);
+  /* datas */
+  const grv=igSt(c,'gravacao')!=='nao',amb=igAmb(c);
+  o+=`<div class="sec"><h2>Gravação e publicação</h2><div class="card" style="gap:10px">
+  ${grv?`<label class="f">Data da gravação<input type="date" value="${h(gr.data||'')}" data-igf="gravacao.data" data-id="${c.id}"></label>
+  <label class="f">Cenário<input type="text" value="${h(gr.local||'')}" placeholder="ex.: sala de casa, escritório da Calesa, rua" data-igf="gravacao.local" data-id="${c.id}"></label>
+  <div class="row" role="group" aria-label="Interno ou externo">${Object.entries(IG_AMB).map(([k,l])=>`<button class="chip btn ${amb===k?'on':''}" data-act="ig-amb" data-id="${c.id}" data-v="${k}">${l}</button>`).join('')}</div>`:''}
+  <label class="f">Formato${grv?' de gravação':''}<input type="text" value="${h(c.formato||'')}" placeholder="ex.: falando com a câmera, vlog, tela verde" data-igf="formato" data-id="${c.id}"></label>
+  <div class="row"><label class="f grow">${c.tipo==='live'?'Live':'Publicação'}<input type="date" value="${h(pub.data||'')}" data-igf="publicacao.data" data-id="${c.id}"></label><label class="f" style="width:110px">Horário<input type="time" value="${h(pub.hora||'')}" data-igf="publicacao.hora" data-id="${c.id}"></label></div>
+  ${c.tipo==='reel'?`<label class="f">Onde entra<select data-igf="publicacao.destino" data-id="${c.id}">${['teste','feed'].map(k=>`<option value="${k}" ${igDestino(c)===k?'selected':''}>${IG_DEST[k]}</option>`).join('')}</select></label>`:`<div class="small"><span class="muted">Onde entra:</span> <b>${IG_DEST[igDestino(c)]}</b></div>`}</div></div>`;
+  /* roteiro */
+  const tem=R.gancho||R.texto||arr(R.blocos).length||arr(R.slides).length||arr(R.telas).length;
+  o+=`<div class="sec"><div class="sec-h"><h2>${h(IG_RT[R.tipo]||'Roteiro')}</h2>${R.duracao?`<span class="small muted">${h(R.duracao)}</span>`:''}</div>`;
+  if(igRotPend(c))o+=`<div class="notice"><span class="grow"><b>Roteiro pendente.</b> Peça na conversa com o Claude: “roteiriza o ${h(c.id)}”. Quando você aprovar, ele aparece aqui.</span><button class="btn sm ghost" data-act="ig-copy" data-t="roteiriza o ${h(c.id)}">Copiar</button></div>`;
+  else if(!tem)o+=`<div class="empty">Sem roteiro no app. ${c.tipo==='reel'?'Este conteúdo é captado livremente ou o roteiro está sendo feito na conversa.':''}</div>`;
+  if(R.objetivo)o+=`<div class="small muted"><b>Objetivo:</b> ${h(R.objetivo)}</div>`;
+  if(R.gancho)o+=`<div class="card ig-gancho"><div class="eyebrow">Gancho</div><div>${h(R.gancho)}</div></div>`;
+  if(R.texto)o+=`<div class="card ig-txt">${igTxt(R.texto)}</div>`;
+  if(arr(R.slides).length)o+=`<div class="list">${R.slides.map((s,i)=>`<div class="card" style="gap:4px"><div class="eyebrow">Slide ${String(i+1).padStart(2,'0')}${s.etapa?' · '+h(s.etapa):''}</div><b>${h(s.titulo||'')}</b>${s.texto?`<div class="ig-txt small">${igTxt(s.texto)}</div>`:''}</div>`).join('')}</div>`;
+  if(arr(R.telas).length)o+=`<div class="list">${R.telas.map((s,i)=>`<div class="card" style="gap:4px"><div class="eyebrow">Story ${i+1}${s.tipo?' · '+h(s.tipo):''}</div>${s.texto?`<div class="ig-txt small">${igTxt(s.texto)}</div>`:''}</div>`).join('')}</div>`;
+  arr(R.blocos).forEach(b=>o+=`<details class="card ig-blk"><summary><b>${h(b.titulo||'')}</b></summary><div class="ig-txt small">${igTxt(b.texto)}</div></details>`);
+  o+=`</div>`;
+  const M=arr(R.materiais);
+  if(M.length)o+=`<div class="sec"><div class="sec-h"><h2>Materiais</h2><span class="small muted">${M.filter(x=>x.ok).length}/${M.length}</span></div><div class="card" style="gap:6px">${M.map((m,i)=>`<label class="row ig-chk"><input type="checkbox" ${m.ok?'checked':''} data-igmat="${i}" data-id="${c.id}"><span class="${m.ok?'muted':''}">${h(m.txt||m)}</span></label>`).join('')}</div></div>`;
+  const pubF=[['Headline',R.headline],['Capa',R.capa],['CTA',R.cta],['Legenda',R.legenda]].filter(x=>x[1]);
+  if(pubF.length)o+=`<div class="sec"><h2>Publicação</h2><div class="list">${pubF.map(([l,v])=>`<div class="card" style="gap:4px"><div class="row between"><span class="eyebrow">${l}</span><button class="btn sm ghost" data-act="ig-copy" data-t="${h(v)}">Copiar</button></div><div class="ig-txt small">${igTxt(v)}</div></div>`).join('')}</div></div>`;
+  const th=igThumb(c);
+  o+=`<div class="sec"><h2>Capa</h2><div class="card row" style="gap:12px;align-items:center;flex-direction:row">${th?`<img src="${th}" alt="Capa" style="width:84px;aspect-ratio:3/4;object-fit:cover;border-radius:10px;flex:none">`:`<div style="width:84px;aspect-ratio:3/4;border-radius:10px;background:var(--sunk);display:grid;place-items:center;flex:none" class="small muted">sem capa</div>`}<div class="grow" style="display:flex;flex-direction:column;gap:6px"><span class="small muted">${c.capa&&c.capa.driveId?'Na pasta Capa do Drive. Aparece no calendário e na grade do feed.':th?'Capa tirada do vídeo aprovado. Suba a sua para trocar.':'Vai para a pasta Capa deste conteúdo no Drive e aparece no calendário e no feed.'}</span><button class="btn sm ${c.capa&&c.capa.driveId?'':'pri'}" style="align-self:flex-start" data-act="ig-up" data-k="capa" data-id="${c.id}">⬆ ${c.capa&&c.capa.driveId?'Trocar capa':'Subir capa'}</button></div></div></div>`;
+  const PS=[['bruto','Brutos',c.arquivos,'O que você gravou'],['insercao','Inserções',c.insercoes,'Prints, imagens e telas que entram no vídeo'],['broll','B-rolls',c.brolls,'Imagens de apoio'],['editado','Aprovado',c.editado,'A versão final, depois que você aprova a edição']];
+  o+=`<div class="sec"><div class="sec-h"><h2>Pasta no Drive</h2>${c.drive&&c.drive.link?`<a class="btn sm ghost" href="${h(c.drive.link)}" target="_blank" rel="noopener">Abrir pasta ↗</a>`:''}</div><div class="list">${PS.map(([k,l,A,d])=>{A=arr(A);return`<div class="card" style="gap:4px"><div class="row between"><b>${l}${A.length?` · ${A.length}`:''}</b><button class="btn sm" data-act="ig-up" data-k="${k}" data-id="${c.id}">⬆ Subir</button></div><span class="small muted">${d}</span>${A.map(a=>`<a class="small" href="${h(a.link||'#')}" target="_blank" rel="noopener" style="color:var(--accent);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${h(a.nome||'arquivo')} ↗</a>`).join('')}</div>`}).join('')}</div><div class="small muted">${c.drive?'O que você ou o Claude colocar direto nessas pastas do Drive aparece aqui sozinho.':'A pasta é criada no Drive no primeiro envio: Creative OS / Instagram / '+h(c.id)+' …, com Brutos, Inserções, B-rolls, Capa e Aprovado.'}</div></div>`;
+  if(igSt(c,'publicacao')==='publicado')o+=`<div class="sec"><div class="card" style="gap:8px"><b>Postado${pub.em?' em '+fmtShort(pub.em.slice(0,10)):''}</b><label class="f">Link do post<input type="url" value="${h(pub.link||'')}" placeholder="https://www.instagram.com/…" data-igf="publicacao.link" data-id="${c.id}"></label><button class="btn sm ghost" data-act="ig-despostar" data-id="${c.id}" style="align-self:flex-start">Desfazer “postei”</button></div></div>`;
+  o+=`<div class="sec"><button class="btn wide" data-act="ig-ajuste" data-id="${c.id}" data-k="roteiro">Pedir ajuste ao Claude</button>${c.obs?`<div class="small muted">${h(c.obs)}</div>`:''}</div>`;
+  return o;
+}
+function igOpen(id){const D=UI.detail;UI.detail={t:'ig',id,...(D&&D.t==='igdia'?{back:D}:{})};renderDetail()}
+/* capa + vídeo editado: a capa vem do próprio conteúdo; o vídeo só é baixado do Drive quando ela toca no play */
+function igMidia(c){
+  const E=igEdit(c),v=E.filter(igIsVid).slice(-1)[0],im=E.filter(a=>!igIsVid(a)),th=igThumb(c),sq=c.tipo!=='reel';
+  let o=`<div class="ig-media ${sq?'sq':''}" id="m-${c.id}">`;
+  if(th)o+=`<img src="${th}" alt="Capa de ${h(c.titulo||c.id)}">`;
+  if(v)o+=`<button class="play" data-act="ig-play" data-id="${c.id}" aria-label="Assistir">▶</button>`;
+  else if(im.length)o+=`<button class="play" data-act="ig-slides" data-id="${c.id}" aria-label="Ver as imagens" style="font-size:1rem;font-weight:700">Ver ${im.length} imagem${im.length>1?'ns':''}</button>`;
+  else if(!th)o+=`<div class="vazio"><span>Sem capa e sem arquivo editado ainda.</span><span class="row"><button class="btn sm" data-act="ig-up" data-k="capa" data-id="${c.id}">⬆ Capa</button><button class="btn sm" data-act="ig-up" data-k="editado" data-id="${c.id}">⬆ Editado</button></span></div>`;
+  return o+`</div>`;
+}
+async function igPlay(id){
+  const c=igById(id),el=document.getElementById('m-'+id);if(!c||!el)return;
+  const v=igEdit(c).filter(igIsVid).slice(-1)[0];if(!v)return;
+  if(MODE!=='web')return toast('O vídeo toca no app web.');
+  el.querySelector('button.play')?.remove();el.insertAdjacentHTML('beforeend','<div class="play" style="font-size:.9rem;font-weight:700">Carregando o vídeo…</div>');
+  try{const u=await igMediaURL(v);el.innerHTML=`<video src="${u}" controls playsinline autoplay></video>`;
+    const ve=el.querySelector('video');ve.play().catch(()=>{});
+    if(!igThumb(c))ve.addEventListener('loadeddata',async()=>{try{await new Promise(r=>setTimeout(r,600));igSave('conteudos',id,{thumb:igThumbVidEl(ve),thumbDe:'video'})}catch(_){}},{once:true});
+  }catch(e){el.innerHTML=`<div class="vazio"><span>Não consegui abrir o vídeo (${h(e.message)}).</span>${v.link?`<a class="btn sm" href="${h(v.link)}" target="_blank" rel="noopener">Abrir no Drive</a>`:''}</div>`}
+}
+async function igSlides(id){
+  const c=igById(id),el=document.getElementById('m-'+id);if(!c||!el)return;
+  const im=igEdit(c).filter(a=>!igIsVid(a));el.innerHTML='<div class="vazio">Carregando…</div>';
+  try{const U=[];for(const a of im)U.push(await igMediaURL(a));el.outerHTML=`<div class="ig-slides" id="m-${id}">${U.map((u,i)=>`<img src="${u}" alt="Imagem ${i+1}">`).join('')}</div>`}
+  catch(e){el.innerHTML=`<div class="vazio">Não consegui abrir as imagens (${h(e.message)}).</div>`}
+}
+function pIgDia(d){
+  const A=igAtivos(),P=A.filter(c=>igPub(c)===d).sort(igSort),G=A.filter(c=>igGrv(c)===d&&igPub(c)!==d&&igProx(c)==='gravar');
+  let o=`<header class="top"><button class="icon-btn" data-act="close-detail" aria-label="Voltar">‹</button><div class="grow"><div class="eyebrow">${rel(d)}</div><h1 style="font-size:1.25rem">${fmtD(d)}</h1></div><button class="icon-btn" data-act="ig-dia-pg" data-n="-1" aria-label="Dia anterior">‹</button><button class="icon-btn" data-act="ig-dia-pg" data-n="1" aria-label="Próximo dia">›</button></header>`;
+  if(!P.length&&d>=TODAY){const M=igMoviveis(d).slice(0,8);
+    o+=`<div class="notice" style="margin-top:10px"><span class="grow"><b>Dia sem post.</b> ${M.length?'Traga um destes conteúdos, que estão em dias com 2 ou mais:':'Não há conteúdo de dia cheio que possa vir para cá.'}</span></div>`;
+    if(M.length)o+=`<div class="list" style="margin-top:8px">${M.map(c=>igRow(c,{label:'hoje em '+fmtShort(igPub(c)),acts:`<button class="btn sm pri" data-act="ig-mover" data-id="${c.id}" data-d="${d}">Trazer para ${fmtShort(d)}</button>`})).join('')}</div>`}
+  else if(!P.length&&!G.length)o+=`<div class="empty" style="margin-top:14px">Nada neste dia.</div>`;
+  if(P.length)o+=`<div class="sec"><div class="sec-h"><h2>Postagens</h2><span class="small muted">${P.length}</span></div>${P.map(c=>{const t=IG_TIPOS[c.tipo]||['Conteúdo','•'],pb=c.publicacao||{},a=igActs(c);
+    return`<div class="ig-dcard"><button class="ig-main" style="padding:0" data-act="ig-open" data-id="${c.id}">${igDot(c.pilar)}<span class="grow"><b>${h(c.titulo||c.id)}</b><span class="small muted">${t[1]} ${t[0]} · ${IG_DEST[igDestino(c)]}${pb.hora?' · '+h(pb.hora):''}${c.fixado?' · 📌 fixado':''}</span></span><span class="small muted">›</span></button>${igEtapas(c).replace('margin-top:12px','margin-top:0')}${igMidia(c)}${a?`<div class="row" style="flex-wrap:wrap;gap:6px">${a}</div>`:''}</div>`}).join('')}</div>`;
+  if(G.length)o+=`<div class="sec"><div class="sec-h"><h2>Gravações</h2><span class="small muted">${G.length}</span></div><div class="list">${G.map(c=>igRow(c,{acts:igActs(c),data:'grv'})).join('')}</div></div>`;
+  return o;
+}
+
+/* ---------- envio para o Drive ---------- */
+/* pasta de cada conteúdo no Drive: Creative OS / Instagram / IG036 Título / {Brutos, Inserções, B-rolls, Capa, Aprovado}.
+   Os ids ficam em c.drive; a skill de edição lê e grava nessas pastas, e o app espelha o que estiver lá. */
+const IG_SUB={brutos:'Brutos',insercoes:'Inserções',brolls:'B-rolls',capa:'Capa',aprovado:'Aprovado'};
+const IG_UPK={bruto:['brutos','image/*,video/*,audio/*',true,'arquivos','Brutos'],insercao:['insercoes','image/*,video/*,audio/*',true,'insercoes','Inserções'],broll:['brolls','video/*,image/*',true,'brolls','B-rolls'],editado:['aprovado','video/*,image/*',true,'editado','Aprovado'],capa:['capa','image/*',false,'capa','Capa']};
+async function igPasta(c){
+  const D=c.drive||{};if(D.pasta&&D.sub&&Object.keys(IG_SUB).every(k=>D.sub[k]))return D;
+  const base=['Creative OS','Instagram',`${c.id} ${c.titulo||''}`.trim()],pasta=D.pasta||await driveFolder(base),sub={...(D.sub||{})};
+  for(const [k,n] of Object.entries(IG_SUB))if(!sub[k])sub[k]=await driveFolder([...base,n]);
+  const nd={pasta,link:'https://drive.google.com/drive/folders/'+pasta,sub};await igSave('conteudos',c.id,{drive:nd});return nd;
+}
+/* espelha as pastas do Drive no app (o que a skill de edição ou ela mesma colocou direto no Drive) */
+async function igDriveSync(force){
+  if(MODE!=='web'||!IG.on||IG._sync)return;if(!force&&IG.syncAt&&Date.now()-IG.syncAt<120e3)return;
+  IG._sync=true;IG.syncAt=Date.now();let n=0;
+  try{
+    const L=igAtivos().filter(c=>c.drive&&c.drive.sub);
+    const one=async c=>{
+      const sub=c.drive.sub,inv={};Object.entries(sub).forEach(([k,id])=>inv[id]=k);
+      const q=`(${Object.values(sub).map(id=>`'${id}' in parents`).join(' or ')}) and trashed=false and mimeType!='application/vnd.google-apps.folder'`;
+      const j=await gdrive(`files?q=${encodeURIComponent(q)}&pageSize=1000&orderBy=createdTime&fields=${encodeURIComponent('files(id,name,mimeType,parents,webViewLink,createdTime)')}`);
+      const G={brutos:[],insercoes:[],brolls:[],capa:[],aprovado:[]};
+      arr(j.files).forEach(f=>{const k=inv[arr(f.parents).find(p=>inv[p])];if(k)G[k].push({nome:f.name,driveId:f.id,link:f.webViewLink||`https://drive.google.com/file/d/${f.id}/view`,data:(f.createdTime||'').slice(0,10),tipo:f.mimeType||''})});
+      const ids=a=>arr(a).map(x=>x.driveId).join(','),pt={};
+      if(ids(G.brutos)!==ids(c.arquivos))pt.arquivos=G.brutos;
+      if(ids(G.insercoes)!==ids(c.insercoes))pt.insercoes=G.insercoes;
+      if(ids(G.brolls)!==ids(c.brolls))pt.brolls=G.brolls;
+      if(ids(G.aprovado)!==ids(c.editado)){pt.editado=G.aprovado;if(G.aprovado.length){const st={...(c.status||{})};if(st.edicao!=='nao')st.edicao='editado';if(st.gravacao&&st.gravacao!=='nao')st.gravacao='gravado';if(st.roteiro==='pendente')st.roteiro='aprovado';pt.status=st}}
+      const cp=G.capa[G.capa.length-1];
+      if(cp&&(!c.capa||c.capa.driveId!==cp.driveId)){pt.capa=cp;try{const u=await igMediaURL(cp),b=await(await fetch(u)).blob();pt.thumb=await igThumbImg(new File([b],cp.nome,{type:b.type||'image/jpeg'}));pt.thumbDe='capa'}catch(_){}}
+      if(!cp&&c.capa&&c.capa.driveId){pt.capa=null;if(c.thumbDe==='capa'){pt.thumb='';pt.thumbDe=''}}
+      if(Object.keys(pt).length&&await igSave('conteudos',c.id,pt))n++;
+    };
+    for(let i=0;i<L.length;i+=4)await Promise.all(L.slice(i,i+4).map(c=>one(c).catch(e=>console.warn('drive',c.id,e.message))));
+  }finally{IG._sync=false}
+  if(n){mcSoftRender();if(force)toast(n+' conteúdo(s) atualizado(s) do Drive')}else if(force)toast('Tudo em dia com o Drive');
+}
+function igUpPick(id,kind='bruto'){
+  if(MODE!=='web')return toast('O envio para o Drive funciona no app web.');
+  const K=IG_UPK[kind]||IG_UPK.bruto,inp=document.createElement('input');inp.type='file';inp.multiple=K[2];inp.accept=K[1];
+  inp.onchange=()=>{const fs=[...inp.files];if(fs.length)igUpload(id,fs,kind)};inp.click();
+}
+async function igUpload(id,files,kind='bruto'){
+  const K=IG_UPK[kind]||IG_UPK.bruto;let thumb='';
+  const c=igById(id)||{id};
+  sheet('Enviando para '+K[4],`<div class="small muted">${h(id)} · ${h(c.titulo||'')}</div><div id="up-box" class="list"></div><div class="notice info">Não feche o app até aparecer "Concluído".</div>`);
+  const box=()=>document.getElementById('up-box');const got=[];
+  for(const file of files){
+    const row=document.createElement('div');row.className='card';row.innerHTML=`<b class="small">${h(file.name)}</b><div class="bar acc"><i style="width:0%"></i></div><span class="small muted">Preparando pastas…</span>`;box()?.appendChild(row);
+    const bar=row.querySelector('i'),lab=row.querySelector('span');
+    try{
+      const parent=(await igPasta(igById(id)||c)).sub[K[0]];
+      if(!thumb&&(kind==='capa'||(kind==='editado'&&(!igThumb(c)||c.thumbDe==='video'))))thumb=await(/^video\//.test(file.type)?igThumbVid(file):igThumbImg(file)).catch(()=>'');
+      const f2=new File([file],`Instagram ${id} - ${file.name}`,{type:file.type||'application/octet-stream'});
+      const up=await driveUpload(f2,parent,p=>{bar.style.width=Math.round(p*100)+'%';lab.textContent='Enviando… '+Math.round(p*100)+'%'});
+      got.push({nome:f2.name,driveId:up.id,link:up.webViewLink||`https://drive.google.com/file/d/${up.id}/view`,data:TODAY,tipo:file.type||''});if(kind==='editado'||kind==='capa')IG_MEDIA.set(up.id,URL.createObjectURL(file));
+      row.innerHTML=`<b class="small">✓ ${h(file.name)}</b><div class="small" style="color:var(--ok)">Concluído no Drive, na pasta ${K[4]}.${kind!=='editado'&&kind!=='capa'?' Pode apagar do celular.':''}</div>`;
+    }catch(e){row.innerHTML=`<b class="small">${h(file.name)}</b><div class="small" style="color:var(--bad)">Não enviado: ${h(e.message)}</div><div class="small muted">O arquivo continua no celular. Não apague.</div>`}
+  }
+  const c2=igById(id)||c;
+  if(got.length&&(kind==='insercao'||kind==='broll')){await igSave('conteudos',id,{[K[3]]:[...arr(c2[K[3]]),...got]});toast(got.length+' arquivo(s) em '+K[4]);box()?.insertAdjacentHTML('afterend','<button class="btn pri" data-act="close-form">Fechar</button>')}
+  if(got.length&&(kind==='editado'||kind==='capa')){
+    const pt=kind==='capa'?{capa:got[got.length-1]}:{editado:[...arr(c2.editado),...got]};
+    if(thumb){pt.thumb=thumb;pt.thumbDe=kind==='capa'?'capa':'video'}
+    if(kind==='editado'){const st={...(c.status||{})};if(st.edicao!=='nao')st.edicao='editado';if(st.gravacao&&st.gravacao!=='nao')st.gravacao='gravado';if(st.roteiro==='pendente')st.roteiro='aprovado';pt.status=st}
+    await igSave('conteudos',id,pt);toast(kind==='capa'?'Capa salva':'Editado salvo: a edição ficou como pronta');
+    box()?.insertAdjacentHTML('afterend','<button class="btn pri" data-act="close-form">Fechar</button>');
+  }
+  if(got.length&&kind==='bruto'){await igSave('conteudos',id,{arquivos:[...arr(c2.arquivos),...got]});toast(got.length+' arquivo(s) no Drive');
+    box()?.insertAdjacentHTML('afterend',igProx(igById(id)||{})==='gravar'?`<button class="btn pri" data-act="ig-gravado" data-id="${id}">✓ Terminei de gravar este</button><button class="btn ghost" data-act="close-form">Ainda falta gravar</button>`:'<button class="btn pri" data-act="close-form">Fechar</button>')}
+  render();if(UI.detail)renderDetail();
+}
+
+/* ---------- importar (plano gerado pelo Claude) ---------- */
+async function igImport(file){
+  let j;try{j=JSON.parse(await file.text())}catch(e){return toast('Arquivo inválido.')}
+  const docs=arr(j.docs).filter(d=>d&&d.col&&d.id&&d.data);if(!docs.length)return toast('Esse arquivo não tem dados do Instagram.');
+  if(!confirm(`Importar ${docs.length} itens do Instagram? Itens com o mesmo código são atualizados.`))return;
+  let n=0;
+  for(let i=0;i<docs.length;i+=50){const part=docs.slice(i,i+50);
+    for(const d of part){const {error}=await SB.rpc('ig_merge',{p_col:d.col,p_id:d.id,p_patch:d.data});if(error){toast('Parou no item '+(i+1)+': '+error.message);await igLoad();render();return}n++}
+    toast(`Importando… ${n}/${docs.length}`)}
+  await igLoad();render();toast(`${n} itens do Instagram importados`);
+}
+
+/* ---------- ações ---------- */
+Object.assign(ACT,{
+  'ws-set':d=>wsSet(d.w),
+  'ws-trocar':()=>{UI.ws=null;try{sessionStorage.removeItem('cos_ws')}catch(_){}UI.detail=null;document.getElementById('layer').innerHTML='';render();window.scrollTo(0,0)},
+  'ig-open':d=>igOpen(d.id),
+  'ig-dia':d=>{UI.ig.dia=addDays(UI.ig.dia||TODAY,+d.n);render()},
+  'ig-prod':d=>{UI.ig.prod=d.k;render()},
+  'ig-cen':d=>{UI.ig.cen=UI.ig.cen===d.v?'':d.v;render()},
+  'ig-amb':async d=>{const c=igById(d.id);if(!c)return;await igSave('conteudos',c.id,{gravacao:{...(c.gravacao||{}),ambiente:d.v}});toast('Salvo');render();if(UI.detail)renderDetail()},
+  'ig-cal-nav':d=>{const b=UI.ig.cal.base||TODAY,[y,m]=b.split('-').map(Number),n=new Date(y,m-1+(+d.n),1);UI.ig.cal.base=iso(n);render()},
+  'ig-cal-dia':d=>{UI.ig.cal.sel=d.d;render();UI.detail={t:'igdia',d:d.d};renderDetail()},
+  'ig-plano':()=>igPlanoSheet(),
+  'ig-banco':()=>go('ig_banco'),
+  'ig-bf':d=>{UI.ig.banco[d.f]=d.v;render()},
+  'ig-up':d=>igUpPick(d.id,d.k||'bruto'),
+  'ig-play':d=>igPlay(d.id),
+  'ig-mover':async d=>{const c=igById(d.id);if(!c)return;const de=igPub(c);await igSave('conteudos',c.id,{publicacao:{...(c.publicacao||{}),data:d.d}});toast(`${c.id} saiu de ${fmtShort(de)} e foi para ${fmtShort(d.d)}`);render();renderDetail()},
+  'ig-sync':()=>{toast('Olhando o Drive…');igDriveSync(true).catch(e=>toast('Drive: '+e.message))},
+  'ig-slides':d=>igSlides(d.id),
+  'ig-dia-pg':d=>{UI.detail={t:'igdia',d:addDays(UI.detail.d,+d.n)};UI.ig.cal.sel=UI.detail.d;renderDetail()},
+  'ig-cal-vis':d=>{UI.ig.cal.vis=d.v;render()},
+  'ig-gravado':d=>{document.getElementById('layer').querySelector('.sheet')&&(UI.detail?renderDetail():document.getElementById('layer').innerHTML='');igSetSt(d.id,'gravacao','gravado').then(()=>toast('Marcado como gravado'))},
+  'ig-fila':d=>igSetSt(d.id,'edicao','fila').then(()=>toast('Na fila de edição do Claude')),
+  'ig-fila-todos':async()=>{const L=igAtivos().filter(c=>igProx(c)==='editar'&&igSt(c,'edicao')==='pendente');for(const c of L)await igSave('conteudos',c.id,{status:{...(c.status||{}),edicao:'fila'}});render();toast(L.length+' na fila de edição')},
+  'ig-aprovar':d=>igSetSt(d.id,'edicao','editado').then(()=>toast('Edição aprovada')),
+  'ig-postei':d=>{const c=igById(d.id);if(!c)return;igSetSt(d.id,'publicacao','publicado',{publicacao:{...(c.publicacao||{}),em:new Date().toISOString(),data:igPub(c)||TODAY}}).then(()=>toast(igDestino(c)==='teste'?'Postado como teste. Avalie depois se vai pro feed.':'Postado'))},
+  'ig-despostar':d=>{if(confirm('Voltar este conteúdo para "a postar"?'))igSetSt(d.id,'publicacao','pendente')},
+  'ig-feed':d=>{igSave('conteudos',d.id,{feed:d.v}).then(()=>{render();if(UI.detail)renderDetail();toast(d.v==='sim'?'Vai pro feed: compartilhe o reel no perfil':'Fica só como teste')})},
+  'ig-copiar':d=>{const c=igById(d.id);const t=(c?.roteiro||{}).legenda||'';navigator.clipboard?.writeText(t).then(()=>toast('Legenda copiada'),()=>toast('Não consegui copiar'))},
+  'ig-copy':d=>navigator.clipboard?.writeText(d.t||'').then(()=>toast('Copiado'),()=>toast('Não consegui copiar')),
+  'ig-ajuste':d=>{const c=igById(d.id);sheet('Pedir ajuste ao Claude',`<div class="small muted">${h(c?.titulo||d.id)} · ${d.k==='edicao'?'edição':'roteiro'}</div><textarea id="ig-aj-txt" placeholder="O que precisa mudar? Ex.: 0:12 cortar a pausa; trocar o gancho…"></textarea><button class="btn pri" data-act="ig-ajuste-env" data-id="${d.id}" data-k="${d.k}">Enviar</button><div class="small muted">Na conversa, peça ao Claude "atende os pedidos do Instagram".</div>`)},
+  'ig-ajuste-env':async d=>{const t=(document.getElementById('ig-aj-txt')?.value||'').trim();if(!t)return toast('Escreva o ajuste.');
+    if(await igPedido(d.k==='edicao'?'ajuste_edicao':'ajuste_roteiro',d.id,t)){if(d.k==='edicao')await igSetSt(d.id,'edicao','fila');const L=document.getElementById('layer');L.querySelector('.sheet')?.remove();L.querySelector('.scrim')?.remove()}},
+  'ig-import':()=>document.getElementById('ig-import-input')?.click()
+});
+/* Campos editáveis do detalhe (datas, link) e materiais. */
+document.addEventListener('change',async e=>{const el=e.target;
+  if(el.dataset.igf){const c=igById(el.dataset.id);if(!c)return;const [g,k]=el.dataset.igf.split('.');await igSave('conteudos',c.id,k?{[g]:{...(c[g]||{}),[k]:el.value}}:{[g]:el.value});toast('Salvo');render()}
+  if(el.dataset.igmat!=null&&el.dataset.id){const c=igById(el.dataset.id);if(!c)return;const R={...(c.roteiro||{})};R.materiais=arr(R.materiais).map((m,i)=>i===+el.dataset.igmat?{...(typeof m==='string'?{txt:m}:m),ok:el.checked}:m);await igSave('conteudos',c.id,{roteiro:R});render();renderDetail()}
+  if(el.id==='ig-import-input'&&el.files[0]){igImport(el.files[0]);el.value=''}
+});
+document.addEventListener('input',e=>{const el=e.target;if(el.dataset.igq){UI.ig.banco.q=el.value;clearTimeout(timers._igq);timers._igq=setTimeout(()=>{render();const i=document.querySelector('[data-igq]');if(i){i.focus();i.setSelectionRange(i.value.length,i.value.length)}},250)}});
+
 /* ============ BOOT ============ */
 (async function boot(){
   const tok=(location.hash||'').slice(1);if(VIEWS.some(v=>v[0]===tok))UI.view=tok;
+  if(UI.ws&&(IG_VIEWS.some(v=>v[0]===tok)||tok==='ig_banco'))UI.view=tok;
   render();
   if(window.COS_WEB){await webInit();render();return}
   const use=n=>window.claude?.use?window.claude.use(n).catch(()=>null):Promise.resolve(null);

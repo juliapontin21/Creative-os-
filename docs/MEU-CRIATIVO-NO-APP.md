@@ -6,9 +6,10 @@ Os roteiros, produtos, takes, inserções, ideias e pedidos do Meu Criativo pass
 
 | Aba | O que tem |
 |---|---|
-| **Início** | Lembretes, semana (roteiros registrados, distribuição por produto), indicadores, "Precisam de você", continuar de onde parou, pedidos para o Claude, agenda de hoje |
+| **Início** | **Seu dia** (navega por data): postagens do dia × meta, publicar, takes a gravar, edições, narrações, estoque e alertas (amostra a vencer, atrasados, estoque baixo, viralizou). Embaixo, lembretes, agenda do dia e a visão da semana (recolhida) |
+| **Mais → Pendências** | Central do que trava cada conteúdo: produto sem informações ou sem roteiro, roteiro a aprovar, takes/narração/inserções pendentes (por produto), edição, pronto sem data, publicação atrasada. Cada item leva ao lugar de resolver |
 | **Roteiros** | Lista com busca e filtros, revisão em sequência (aprovar, pedir ajuste, ditar), produtos com os dois bancos |
-| **Produção** | Gravação por cenário (casa/externas → cenário → blocados/contínuos → produto → takes), narrações, inserções, edição. Botão **Subir** envia direto ao Drive; ⟳ confere os envios |
+| **Produção** | **Sessões de gravação** (takes pendentes agrupados por cenário e por com fala/sem fala, de todos os produtos) e gravação por cenário (casa/externas → cenário → blocados/contínuos → produto → takes), narrações, inserções, edição. Botão **Subir** envia direto ao Drive; ⟳ confere os envios |
 | **Notas** | Ideias rápidas e vídeos de referência (como antes), **Ideias de produto** (do Meu Criativo) e plano do mês |
 | **Agenda** | Postagens e compromissos, agora com os rascunhos enviados ao TikTok e as datas de publicação dos roteiros |
 | **⚙ Ajustes** | TikTok (rascunhos) e Conta (backup, importar roteiros do painel) |
@@ -35,3 +36,29 @@ Saíram: Captar agora e Projetos.
 > - **Envio de arquivos**: a Júlia sobe takes, narrações, contínuos e inserções pelo próprio app (Produção → Subir). Os nomes continuam `MeuCriativo T014 CORPO - …`, `MeuCriativo NAR-V012 - …`, `MeuCriativo VC-V012 - …`, `MeuCriativo X003 - …`, em `Meu Criativo / <produto> / <V012> / Takes brutos` ou `Inserções`. A antiga página de envio não é mais usada.
 > - **Fila de edição**: depois de gravado, a Júlia escolhe no app quais vídeos mandar pra edição (botão **Mandar pra edição**, ou todos os gravados de uma vez). O vídeo fica com `status.edicao = "fila"` e nasce um pedido `editar_video` para o Claude. Quando ela pedir "edita a fila", edite os vídeos com `edicao = "fila"` em ordem (ao começar, `em_edicao`; prévia mandada, `em_revisao`; aprovado e salvo, `editado`). O painel **Edição da semana** (Produção → Edição) mostra quanto já foi editado e quanto falta, no total e por produto.
 > - **TikTok**: o vídeo aprovado é salvo em `Editado` (com o arquivo `V012 - legenda.txt`). Nada vai sozinho para o TikTok: no app, a Júlia toca em **Programar** (`status.publicacao = "programar"`, com `publicacao.data` e `publicacao.hora`; a skill **Agendamento de Post** programa no TikTok Studio e muda para `agendado`) ou em **Mandar pro rascunho** (vai para a caixa de entrada do TikTok e muda para `rascunho`). Quando ela publica, `postado`.
+
+## Produtos (aba Produtos) — campos para o Claude preencher
+
+Cada produto é `mc_docs` com `col = 'produtos'` (ids `P01`, `P02`…). Além de `banco1`/`banco2`, a aba Produtos usa:
+
+| Campo | O que é |
+|---|---|
+| `nome`, `marca`, `categoria` (Skincare, Beleza, Casa, Cabelo, Moda), `subcategoria` | Identificação |
+| `foto` | Imagem pequena (data URL JPEG ~360 px) |
+| `recebidoEm` (AAAA-MM-DD), `prazoOficial` | Prazo da amostra: recebimento + 15 dias, ou o oficial se vier antes. Com `origem = compra` não há prazo |
+| `link` | Link no TikTok Shop |
+| `preco`, `comissaoPct`, `promocao` (true/false), `precoPromo`, `origem` (amostra, compra, parceria) | Comercial; a comissão por venda é calculada no app |
+| `obs`, `variacaoRecebida` | Observações livres (prioridade, onde gravar) e cor/tamanho recebido |
+| `disponibilidade` | `disponivel`, `acabando` ou `acabou` |
+| `arquivado` | true tira das filas, preserva o histórico |
+| `roteiro` | `{descricao, composicao, beneficios, diferenciais, modoUso, dores, publico, objecoes, restricoes, narrativas}` |
+| `referencias` | `[{link, criador, gancho, obs}]` — considerar ao roteirizar |
+| `potencial` | `viral` ou `vendas` quando houver dado de performance (regravação indicada) |
+| `metricas` | `{views, interacoes, vendas, gmv, comissao, atualizadoEm}` (fase Performance) |
+| `historico` | `[{em, txt}]` — o app registra mudanças de preço, disponibilidade e arquivamento |
+
+**Cadastro por foto e link (pela conversa):** a Júlia manda a foto e o link; o Claude lê, preenche os campos acima com `mc_merge('produtos','P09', …)` (próximo número livre) e **não inventa** o que não conseguir confirmar. Deixe vazio e diga o que faltou.
+
+**Pedidos `roteirizar`** (botão "Pedir roteiros" na aba Produtos, para um ou vários produtos) trazem quantidade, aparição, estrutura, cenário, complexidade e observações no texto do pedido.
+
+As regras (prazo, meta de 20, comissão alta, viral etc.) ficam em `config/regras` e são editáveis em Ajustes → Regras.

@@ -15,7 +15,11 @@ O diferencial: transformar momentos reais da rotina em oportunidades organizadas
 | `supabase/schema.sql` | Tabelas do banco (Supabase) com acesso só da dona |
 | `docs/FASE2-SETUP.md` | Passo a passo para colocar a Fase 2 no ar |
 | `docs/MEU-CRIATIVO-NO-APP.md` | Roteiros, gravação blocada e edição do Meu Criativo dentro do app; como o Claude grava no banco |
+| `docs/INSTAGRAM-NO-APP.md` | Espaço Instagram (marca pessoal): escolha na entrada, Hoje, Produção, Calendário; contrato de dados das skills; publicação automática |
+| `app/seed/instagram/` | Plano de dezembro/2026 do Instagram (gerado dos PDFs da estratégia) |
 | `docs/TIKTOK-SETUP.md` | TikTok: você escolhe por vídeo entre programar (skill Agendamento de Post, no PC) e mandar pro rascunho do celular |
+| `skills/roteirizacao-instagram/` | Skill que escreve os roteiros do Instagram (8 etapas, 7 tipos de roteiro, voz da Júlia) a partir dos pendentes do app e grava o aprovado |
+| `skills/planejamento-instagram/` | Skill que planeja o mês do Instagram (pilares, dois calendários, gravação e edição) e grava o plano aprovado no app |
 | `skills/agendamento-de-post/` | Skill que programa no TikTok Studio a fila "Para programar" do app (legenda, produto e horário) |
 
 ## Fase 2 (em configuração)
