@@ -162,3 +162,16 @@ O TikTok quer continuar sendo plataforma de entretenimento, não de comércio, e
 - **Acessórios do produto entram nos dois corpos, sempre com o uso mostrado.** No P41, são dois bocais: o tradicional, para o chão, e o menor, para sofá, tapete, carro, cantinhos e em cima do rodapé (lugar difícil de limpar).
 - **Sujeira produzida para a prova.** Ela suja de propósito: cabelo, farelo e arroz cru na frente do aspirador. O roteiro já prevê esses takes e diz no "Preparar" o que espalhar.
 - **Material extra é bem-vindo.** Se, na gravação, ela vir oportunidade de outra cena ou de outra fala, ela grava e sobe no app. A edição precisa aceitar e aproveitar esse material, mesmo que ele não bata 100% com a cena prevista no roteiro. → Isso vale para a skill de edição (edicao-tiktokshop): trabalhar com o material que existe e não travar por divergência com o roteiro. → No app: lugar para subir "takes extras" por produto (ver backlog).
+- **P41, segunda revisão. Entrar na cabeça e na vida da pessoa.** O gancho fala exatamente do problema dela, com uma cena concreta e uma consequência que dói. Exemplos que ela deu:
+  - Ruim: "todo mundo me falou pra comprar aspirador sem fio" (não tem sentimento).
+  - Bom: "deixei de ir numa festa no domingo pra limpar a casa toda, e quando fui aspirar, a bateria tinha acabado".
+  - Ruim: "vassoura só espalha a poeira".
+  - Bom: "...e ainda fica com a sujeira acumulada na ponta, que você tem que arrancar com a mão, e mesmo assim não limpa tudo". Isso vira take: arrancando cabelo da vassoura.
+  - Ruim: "embaixo da cama mora a sujeira".
+  - Bom: "...às vezes você não para de espirrar, ou o seu filho vive com rinite, por causa da poeira que a vassoura não alcança". Fala com a vida de quem assiste, em segunda pessoa.
+  - Ruim: "a faxina que levava a manhã inteira" ("e daí?"). Sempre perguntar "e daí?" e completar com a perda real.
+- **Nunca afirmar fato pessoal falso.** Ela não tem cabelo comprido. A versão certa: "meu cabelo cai pela casa toda e o meu namorado reclama todo dia. Se isso também acontece na sua casa…"
+- **Exemplo de uso tem que ser o mais comum, não o específico.** "Quem é que aspira arroz?" O certo é falar de cabelo, farelo grande, poeira e sujeira grudada no tapete.
+- **Toda fala tem a cena literal.** "Eu tinha acabado de varrer esse chão" exige mostrar ela varrendo, depois aspirando e depois o que saiu. "Quando passava o pé ainda tinha farelo" exige mostrar o pé preto, cheio de farelo.
+- **Caixa do produto disponível = unboxing.** A parte do corpo que fala das peças vira um mini unboxing: caixa, embalagem, peças e montagem. Também entra um vídeo extra de unboxing com música, além das headlines.
+- **Partes removíveis são mostradas** (ex.: tirar o reservatório para esvaziar e lavar).
