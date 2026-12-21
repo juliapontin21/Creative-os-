@@ -148,3 +148,7 @@ O TikTok quer continuar sendo plataforma de entretenimento, não de comércio, e
 - **Fato de vida que não foi confirmado fica genérico.** "Descascou em três meses" virou "descascou rapidinho".
 - **Série com entretenimento:** ep. 4, "o meu namorado tentou me ensinar a fazer farofa, e segundo ele o segredo é a panela". Usa o fato real de que ela não cozinha como humor.
 - **Headline com música:** o vídeo fica como "a revisar" no app até ela aprovar as headlines no final. As do P12 já tinham sido aprovadas.
+
+## Comida especificada em cada take (21/12)
+- **Todo take de panela, frigideira ou utensílio diz qual é a comida e em qual peça**, com o tamanho. Exemplo: "🍲 COMIDA: ARROZ na panela de 16 cm". Quando a peça aparece vazia, só com água ou já usada, o take diz isso também.
+- No fim do roteiro de cozinha, entregar o **cardápio completo do dia de gravação**, para quem vai cozinhar saber o que preparar e em qual panela.
