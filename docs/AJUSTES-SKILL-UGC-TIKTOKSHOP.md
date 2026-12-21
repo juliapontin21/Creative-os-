@@ -79,3 +79,27 @@ O TikTok quer continuar sendo plataforma de entretenimento, não de comércio, e
 - **Argumento irrelevante sai:** "um óleo a menos pra comprar no mercado" não pesa na decisão. Cada frase tem que responder uma dúvida real.
 - **Contexto real dela (21/12):** a Júlia não cozinha; quem cozinha é o namorado. Roteiro de cozinha não pode dizer "eu cozinhei"; usa a verdade como história ("eu não sei cozinhar, então quem fez foi meu namorado"; "eu fiquei com a louça").
 - **Takes que dependem de outra pessoa ou de um evento (21/12):** separar em dois blocos de gravação: bloco 1 (ela sozinha: ganchos, narrações, unboxing, detalhes) e bloco 2 (evento: ex. namorado cozinhando a ceia, só inserções). O cadastro no app deve dizer em qual bloco cada take é gravado.
+
+## Aula completa da Júlia sobre ganchos e corpos (P16, 21/12) — mensagem marcada por ela como muito relevante
+### Gancho
+1. **Identificação com o máximo de pessoas.** Usar pontos da rotina dela, mas testar sempre: "quantas pessoas vivem isso?". Ex. reprovados: "toda vez que alguém cozinha aqui em casa" (pouca gente recebe alguém pra cozinhar), "me mudei e tinha uma panela só" (só jovens que se mudam). Equilíbrio entre a vida dela e o público amplo é a parte mais difícil.
+2. **O problema do gancho tem que ser motivo de compra daquele produto.** Perguntar: "quais problemas fazem uma pessoa comprar este produto?". Ex. reprovado: "queimar a mão no cabo" (ninguém troca o jogo inteiro por isso). Ex. aprovado: "homem é especialista em deixar tudo grudado no fundo da panela e sobra pra mim lavar".
+3. **Ganchos comparativos** funcionam para produto de valor: "essa de marca custa X e entrega isso; esse kit entrega o mesmo e custa menos". Preço de comparação precisa ser real (pesquisar/confirmar).
+4. **Storytelling em vez de gancho direto/vendedor.** Ela não gosta de "se a sua panela tá assim, vou te mostrar a melhor opção". Prefere trazer para a vida dela: "minhas panelas tavam nojentas e eu morria de vergonha quando minha sogra vinha aqui". Pode partir de um react (vídeo de panelas estragadas), mas contado como história dela.
+5. **Gancho com muitas trocas de cena** (ou ela falando com cortes): quanto mais cenas, mais chance de alguém se reconhecer em uma delas e ficar.
+6. Todo gancho gera sentimento ou identificação; gancho sem isso ("primeira ceia na casa nova e eu nem tinha panela") não segura.
+### Posicionamento
+7. **Ser honesta com o nível do produto.** Kit simples: não vender estética. Vender funcionalidade e praticidade: "o básico que funciona", "arroz e feijão bem feito", "pra quem precisa renovar e não quer investir muito agora".
+8. **Comparar com alternativas** (ex.: por que este e não um de cerâmica: a de cerâmica costuma ser mais cara e mais pesada). Pesquisar os prós reais.
+### Corpo
+9. **Kits: mostrar cada peça**, dizer a utilidade (o que cozinhar nela, por que é indispensável), mostrar em uso no fogão, e no fim um take de todas juntas para mostrar o volume.
+10. **Tangibilizar medidas:** não basta "18 cm" ou "2 litros"; mostrar na tela o que cabe (caixas de leite, xícaras de arroz, bifes) e falar na linguagem mais acessível.
+11. **Especificações que geram dúvida entram:** compatibilidade com fogão, capacidade, material. Quanto mais objeção quebrada, melhor.
+12. **Mostrar o resultado:** em produto de utilidade, sempre mostrar a comida pronta e bonita no fim. A pessoa deseja a comida e atribui à panela (gatilho de compra).
+13. **Momento em família gera sentimento:** takes da ceia, família reunida ("quero esse momento com a minha família").
+14. Sem óleo também vale para bife e outras coisas (antiaderente).
+15. Arroz soltinho na panela é imagem de desejo.
+### Imagem e edição
+16. **Trocar de cena o máximo possível**, sempre com o que é dito aparecendo.
+17. **Mostrar visualmente:** facilidade de cozinhar, facilidade de limpar, tamanho do kit.
+18. **Casa e cozinha: imagens bonitas e estéticas** (público: donas de casa, quem gosta de organização e ASMR). A orientação de cena deve pedir enquadramento caprichado, luz bonita, bancada arrumada, mesmo quando o produto é simples.
