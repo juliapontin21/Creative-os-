@@ -217,3 +217,7 @@ O TikTok quer continuar sendo plataforma de entretenimento, não de comércio, e
   6. **Produto de segurança: explorar o MEDO** (o puxão, a vida inteira que vai junto com o celular).
   - Proibido: headline só objetiva ("O rodinho que acabou com a mancha"), headline morna ("O jeito certo de…"), headline que só conta o que eu fiz ("Derrubei suco e não usei papel"). Unboxing também segue essas regras.
   - Teste final: "a pessoa se reconhece nessa cena?" e "ela fica com vontade de clicar pra saber o resto?". Se uma das respostas for não, refazer.
+- **Terceira reprovação (21/12): a situação precisa ser comum e verdadeira, e a consequência precisa doer.**
+  - "Quem deixa o fogão sujo de farofa? Quem faz farofa no fogão?" Uma situação rara ou forçada não gera identificação. Pergunta-teste: "isso acontece na casa da maioria das pessoas, toda semana?"
+  - "Se tem cabelo no chão, tem na comida… E daí?" Antes de fechar a headline, aplicar o "e daí?": a consequência tem que ser algo que a pessoa sente (vergonha, tempo perdido, nojo de verdade, medo, dinheiro).
+  - Para diminuir as voltas, entregar **2 opções por headline** para ela escolher.
