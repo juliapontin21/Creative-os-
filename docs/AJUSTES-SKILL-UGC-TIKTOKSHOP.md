@@ -136,3 +136,15 @@ O TikTok quer continuar sendo plataforma de entretenimento, não de comércio, e
 - Todo produto tem vídeos no formato **"takes com música de fundo e headline na tela"**. Não é opcional e não precisa ser rediscutido a cada produto.
 - No roteiro, a skill só propõe as headlines.
 - A Júlia aprova as headlines **no final**, todas juntas (validação em lote), e não produto a produto. Até lá, elas ficam sinalizadas como pendentes de aprovação.
+
+## Ajustes do P31, wok Tramontina (21/12)
+- **Termo técnico sempre vira linguagem popular, com o porquê.** Ninguém sabe o que é "livre de PFOA". A fala explica o que é, qual era o problema e qual é o benefício: "livre de PFOA, que é uma química que as panelas antiaderentes antigas usavam e que foi proibida por estar ligada a problemas de saúde. Nessa, não tem." Vale para todo termo técnico, como BPA (P12) e camadas de antiaderente. E sempre sem prometer de forma absoluta que "não faz mal".
+- **Prova padrão do cabo:** sempre que a fala diz que o cabo não esquenta, entram dois takes em sequência:
+  1. Esquenta o cabo com o isqueiro e pega com a mão.
+  2. Pega com o pano, joga o pano fora e pega sem.
+
+  Isso vale para todos os corpos que citam o cabo. A regra foi aplicada também no P16.
+- **Marca forte é diferencial e tem que aparecer.** Quando o produto é de marca conhecida (Tramontina), a marca entra no gancho e/ou no fechamento: "a Tramontina chegou no TikTok Shop e eu aproveitei, porque aqui tá com um preço diferente". Close do logo nas cenas.
+- **Fato de vida que não foi confirmado fica genérico.** "Descascou em três meses" virou "descascou rapidinho".
+- **Série com entretenimento:** ep. 4, "o meu namorado tentou me ensinar a fazer farofa, e segundo ele o segredo é a panela". Usa o fato real de que ela não cozinha como humor.
+- **Headline com música:** o vídeo fica como "a revisar" no app até ela aprovar as headlines no final. As do P12 já tinham sido aprovadas.
