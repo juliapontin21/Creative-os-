@@ -113,3 +113,18 @@ O TikTok quer continuar sendo plataforma de entretenimento, não de comércio, e
 - **No cadastro:** campo `ponte` do vídeo fica vazio; o texto da ponte vai junto na fala do take de GANCHO.
 - **Ganchos novos do P16 nesse padrão:** "queimei o feijão e vou jogar a panela no lixo" (ela joga a panela de verdade no lixo) + "foi depois desse dia que eu decidi comprar um kit antiaderente, pra nunca mais queimar nada aqui em casa"; "passei mais tempo esfregando a panela do arroz do que comendo, mesmo deixando de molho de um dia pro outro; tudo isso porque as minhas panelas estavam grudando" + "e foi por isso que eu decidi comprar...". Ganchos parecidos se juntam num só: a cena de "panela de molho" virou inserção do gancho do esfregar, em vez de um gancho separado.
 - **Humor autodepreciativo funciona:** "eu não sabia que era possível queimar feijão, mas aparentemente eu sou tão ruim na cozinha que eu consegui" (coerente com a vida real: ela não cozinha).
+
+## Revisão dos corpos do P16 (21/12)
+- **Tudo que é falado aparece, sempre com prova.** Cada frase do corpo vem com a cena que prova o que foi dito. Exemplos dela:
+  - "cabe uma caixinha e meia de leite": despejar de verdade.
+  - "tem tampa de vidro": mostrar a tampa.
+  - "o cabo não esquenta": esquentar o cabo com isqueiro e pegar com a mão.
+  - "não precisa de pano": pegar com pano, jogar o pano fora e pegar sem.
+  - Escumadeira: mostrar escorrendo macarrão.
+  - Itens simples, como colher e espátula: basta mostrar.
+- **Didático e visual, mas sem ser redundante ou trabalhoso demais.** O máximo de cenas que valem a pena.
+- **Nada que não faz parte da vida dela.** "O leite das crianças" saiu porque ela não tem crianças na rotina. Não inventar uso para público que não é o dela.
+- **Capacidade em número de pessoas**, e não "dá pra família toda".
+- **O corpo é atemporal. A data fica no gancho.** O corpo não fala de ceia, Natal ou qualquer data, porque ele vai ser reaproveitado o ano todo; o gancho pode ser de data, porque é só trocar o gancho. Takes de corpo gravados num evento (ceia) devem ter enquadramento fechado, sem enfeite de data aparecendo.
+- **Fechamento do corpo com resultado e emoção:** comida pronta e bonita mais um momento especial (com o mozão), quebrando um mito. Exemplo dela: "falam que só panela velha faz comida boa, mas olha a comida deliciosa que esse kit novinho fez. Além de proporcionar um momento super especial com o mozão".
+- Ela pode trocar o exemplo de comida pelo que realmente for cozinhado. A fala final é a gravada.
