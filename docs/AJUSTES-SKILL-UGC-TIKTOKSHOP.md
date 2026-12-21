@@ -221,3 +221,10 @@ O TikTok quer continuar sendo plataforma de entretenimento, não de comércio, e
   - "Quem deixa o fogão sujo de farofa? Quem faz farofa no fogão?" Uma situação rara ou forçada não gera identificação. Pergunta-teste: "isso acontece na casa da maioria das pessoas, toda semana?"
   - "Se tem cabelo no chão, tem na comida… E daí?" Antes de fechar a headline, aplicar o "e daí?": a consequência tem que ser algo que a pessoa sente (vergonha, tempo perdido, nojo de verdade, medo, dinheiro).
   - Para diminuir as voltas, entregar **2 opções por headline** para ela escolher.
+- **Quarta reprovação (21/12): A REGRA DA HEADLINE, nas palavras dela.** "Precisa ser contraintuitiva, gerar curiosidade, gerar identificação com uma dor ou um problema, estar associada a um driver de compra e parar o scroll."
+  - **Proibido o óbvio.** "Pé preto = chão sujo" e "a culpa não é sua" a pessoa já sabe. Isso não é curiosidade.
+  - **Proibido o "e daí?".** "Lixo transbordando" é fato, não provoca nada.
+  - **A solução não é "abrir a caixa".** No unboxing, a headline fala da dor ou da descoberta, e a caixa é só o visual.
+  - **Padrão forte dela: confissão + emoção + lacuna.** Ex.: "Eu sempre morri de nojo dessa mancha branca no box e nunca soube como evitar." Tem sentimento (nojo), identificação (todo mundo tem) e curiosidade (como evitar?), e está ligado ao driver (evitar a mancha).
+  - **Contraintuitivo de verdade é virar a crença comum.** Ex.: "o jeito mais comum de roubarem celular não é assalto, é um puxão"; "a rinite piora logo depois que você varre".
+  - Quando ela não comenta uma headline, ela está aprovada.
