@@ -131,3 +131,8 @@ O TikTok quer continuar sendo plataforma de entretenimento, não de comércio, e
 - **Gancho comparativo:** o preço da marca citada é pesquisado na hora, em lojas grandes, e arredondado de forma honesta. No P16, o Tramontina de 7 peças custava de R$ 300 a R$ 550 (o Paris, por volta de R$ 400) e o kit custava R$ 199, então a fala ficou "uns 400 reais / menos da metade".
 - **Capacidade de panela em pessoas:** para macarrão, conta-se cerca de 1 L de água para cada 100 g de massa e 80 a 100 g por pessoa. Assim, uma caçarola de 2,7 L dá macarrão para umas 3 pessoas. Não exagerar.
 - **No cadastro, cada take começa com "BLOCO 1" ou "BLOCO 2".** O Bloco 1 é o que ela grava sozinha. O Bloco 2 depende de outra pessoa ou de um evento (no P16, a ceia com o namorado cozinhando). Inserções de gancho que dependem do evento viram takes de etiqueta GANCHO no Bloco 2.
+
+## Formato obrigatório em todo produto (21/12)
+- Todo produto tem vídeos no formato **"takes com música de fundo e headline na tela"**. Não é opcional e não precisa ser rediscutido a cada produto.
+- No roteiro, a skill só propõe as headlines.
+- A Júlia aprova as headlines **no final**, todas juntas (validação em lote), e não produto a produto. Até lá, elas ficam sinalizadas como pendentes de aprovação.
