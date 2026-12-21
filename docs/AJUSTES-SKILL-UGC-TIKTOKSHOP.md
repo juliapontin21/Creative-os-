@@ -192,3 +192,19 @@ O TikTok quer continuar sendo plataforma de entretenimento, não de comércio, e
 - **Gancho de segurança sempre leva imagem de apoio**, como notícia, puxão, praia, bloquinho ou fogos. Cada uma vira uma inserção no app.
 - **React a notícia real:** usar caso verificado ("lembra daquela repórter…"), sem dizer "recentemente" se não foi, e sem zombar da vítima.
 - **Restrição do anúncio vence o argumento.** Se o anúncio diz "reduz o risco", a fala não promete "evita roubo" nem "ninguém consegue arrancar". O certo é "o celular fica preso no corpo".
+
+## Headline: os pré-requisitos (21/12, ela reprovou todas)
+- **A headline precisa ter pelo menos um destes, e de preferência mais de um:**
+  - gera curiosidade;
+  - é contraintuitiva;
+  - gera sentimento (nojo, medo, alívio, orgulho, humor);
+  - resume o que acontece no vídeo;
+  - gera identificação com uma dor, um problema ou um desejo de quem assiste.
+- **Pergunta-teste: "por que alguém pararia pra assistir isso?"** Se a resposta for "por nada", a headline está fraca. Reprovadas: "Adeus, papel toalha", "Comida boa em panela nova, sim", "3 frigideiras rosê pra cozinha nova", "UNBOXING: abrindo o meu aspirador novo".
+- **Achar o driver de compra real, para não queimar a headline.** "Ninguém compra lixeira para deixar a cozinha bonita; para isso compra papel de parede." O driver da lixeira é não encostar a mão no lixo.
+- **Exemplos bons, dados por ela:**
+  - "Chega de meter a mão no lixo."
+  - "Se eu fosse na sua casa e o seu box estivesse manchado, eu teria nojo."
+  - "Resolvi a rinite do meu filho com isso aqui" (identificação: a poeira estava embaixo da cama).
+- **Marca forte no lugar de termo genérico:** "uma Tramontina" em vez de "uma de marca".
+- **Unboxing também precisa de headline com motivo para assistir.** Não serve só "UNBOXING: produto".
