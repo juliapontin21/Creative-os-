@@ -175,3 +175,10 @@ O TikTok quer continuar sendo plataforma de entretenimento, não de comércio, e
 - **Toda fala tem a cena literal.** "Eu tinha acabado de varrer esse chão" exige mostrar ela varrendo, depois aspirando e depois o que saiu. "Quando passava o pé ainda tinha farelo" exige mostrar o pé preto, cheio de farelo.
 - **Caixa do produto disponível = unboxing.** A parte do corpo que fala das peças vira um mini unboxing: caixa, embalagem, peças e montagem. Também entra um vídeo extra de unboxing com música, além das headlines.
 - **Partes removíveis são mostradas** (ex.: tirar o reservatório para esvaziar e lavar).
+
+## Ajustes do P23, película CrystalArmor (21/12)
+- **Marca famosa entra em todo gancho, pelo nome.** Se a marca é conhecida e chama atenção (Crystal Armor, Tramontina), o nome aparece em todos os ganchos, não só no corpo.
+- **Narrativa "colocar à prova".** Para produto famoso por resistência, os ganchos são testes bem visuais (faca, furadeira, chave, água), com expressões como "vou colocar a Crystal Armor à prova" e "vamos ver se é tudo isso mesmo". A fala sempre conta o resultado real do teste. Se o produto falhar, o take não entra.
+- **Formato react ao vídeo oficial da marca.** Quando a conta oficial da marca no TikTok Shop faz vídeos de teste, ela reage com o vídeo de fundo (tela verde ou costura) e depois refaz os testes sozinha. Tom de humor desconfiado: "eu odeio mentira na internet… não é possível que seja tudo isso, então eu comprei pra testar".
+- **Vídeo inteiro, sem blocar.** Esse react e o compilado de testes são gravados do começo ao fim como um vídeo só, com gancho e corpo juntos. O mesmo vale para o vídeo da aplicação completa.
+- **Celular dela: iPhone 18 Pro.** Conferir a compatibilidade antes de roteirizar acessórios de celular.
