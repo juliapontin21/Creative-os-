@@ -62,3 +62,4 @@ O TikTok quer continuar sendo plataforma de entretenimento, não de comércio, e
 4. Gancho inicial sempre com uma dor ou situação do dia a dia que muita gente vive, com sentimento.
 5. Formato obrigatório em todo produto: takes com música de fundo e headline.
 6. Sempre sugerir o produto na rotina, como vlog ou série em episódios.
+- **P14 (21/12), ganchos reprovados:** "Esse ovo tá deslizando sozinho na frigideira" (só demonstração, sem dor) e "Morar sozinha e fritar um ovo numa frigideira gigante é a coisa mais triste que existe" (humor sem dor real). Lição: o gancho precisa de uma situação concreta do dia a dia que a pessoa já viveu (pressa de manhã, frigideira descascando, louça de molho), e não só de um efeito visual ou de uma piada.
