@@ -208,3 +208,12 @@ O TikTok quer continuar sendo plataforma de entretenimento, não de comércio, e
   - "Resolvi a rinite do meu filho com isso aqui" (identificação: a poeira estava embaixo da cama).
 - **Marca forte no lugar de termo genérico:** "uma Tramontina" em vez de "uma de marca".
 - **Unboxing também precisa de headline com motivo para assistir.** Não serve só "UNBOXING: produto".
+- **COMO A JÚLIA ESCREVE (o padrão dela, segunda reprovação, 21/12).** A headline dela não descreve o produto. Ela entra no dia a dia de quem assiste e provoca.
+  1. **Fala com o "você" e com a casa ou a vida da pessoa**, não com o "eu comprei". Ex.: "Se eu fosse na sua casa…", "o seu box", "o seu filho".
+  2. **Cena concreta e exagerada do cotidiano.** Ex.: "agora o seu filho pode até jogar suco pra cima, que isso não vai te estressar".
+  3. **Sentimento forte:** nojo, estresse, medo, alívio, julgamento. Ex.: "eu teria nojo".
+  4. **Resultado com "isso aqui", que puxa a curiosidade.** Ex.: "Resolvi a rinite do meu filho com isso aqui".
+  5. **Virada contraintuitiva, ou culpa jogada no lugar inesperado.** Ex.: "o problema não é você, é…", "a culpa é da…".
+  6. **Produto de segurança: explorar o MEDO** (o puxão, a vida inteira que vai junto com o celular).
+  - Proibido: headline só objetiva ("O rodinho que acabou com a mancha"), headline morna ("O jeito certo de…"), headline que só conta o que eu fiz ("Derrubei suco e não usei papel"). Unboxing também segue essas regras.
+  - Teste final: "a pessoa se reconhece nessa cena?" e "ela fica com vontade de clicar pra saber o resto?". Se uma das respostas for não, refazer.
