@@ -186,3 +186,9 @@ O TikTok quer continuar sendo plataforma de entretenimento, não de comércio, e
 - **Print de preço externo também é inserção** (ex.: preço da troca de tela na Apple).
 - **Vídeo inteiro no app:** `gravacao: "continuo"`, sem takes. A fala livre do resultado real fica marcada como [Fala livre: …].
 - **Aplicada em todos os produtos e obrigatória daqui pra frente** (21/12). **Vale só para vídeos narrados ou falados. Headline com música e unboxing com música não levam prova social.** A frase entra na narração de cada corpo, logo antes do CTA, e cada produto ganhou a sua inserção de gravação de tela: P12 X183, P14 X184, P16 X185, P31 X186, P38 X187, P41 X188 e P44 X189. Quando o número de vendidos não está no cadastro, a fala é "muita gente já comprou e gostou". Se o número for alto, ela troca por "mais de X pessoas" na hora de gravar.
+
+## Ajustes do P35, capinha com cordão (21/12)
+- **O gancho traz o contexto e o medo. O corpo fica estético e atemporal.** No P35, os ganchos falam de segurança (furto por puxão, fim de ano, verão, carnaval, perder a vida inteira que está no celular). O corpo só mostra o produto: colocar, tirar, encaixar, regular, as cores, limpar e o silicone que não escorrega.
+- **Gancho de segurança sempre leva imagem de apoio**, como notícia, puxão, praia, bloquinho ou fogos. Cada uma vira uma inserção no app.
+- **React a notícia real:** usar caso verificado ("lembra daquela repórter…"), sem dizer "recentemente" se não foi, e sem zombar da vítima.
+- **Restrição do anúncio vence o argumento.** Se o anúncio diz "reduz o risco", a fala não promete "evita roubo" nem "ninguém consegue arrancar". O certo é "o celular fica preso no corpo".
