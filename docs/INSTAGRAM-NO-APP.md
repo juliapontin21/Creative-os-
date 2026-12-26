@@ -50,7 +50,7 @@ Tabela `ig_docs` (`col`, `id`, `data` jsonb), no mesmo padrão do `mc_docs`:
 | `arquivos` / `insercoes` / `brolls` / `editado` | `[{nome, driveId, link, data, tipo}]`: o conteúdo das subpastas Brutos, Inserções, B-rolls e Aprovado. `tipo` é o mime (`video/mp4`, `image/jpeg`): vídeo toca no app, imagens viram carrossel. Ter arquivo em Aprovado marca a edição como pronta |
 | `capa` | `{nome, driveId, link, data, tipo}`: a capa (subpasta `Capa`; vale a mais recente) |
 | `thumb` / `thumbDe` | miniatura JPEG de 360 px em data URL, feita pelo app a partir da capa (`thumbDe: capa`) ou de um quadro do vídeo editado (`video`). É o que aparece no calendário e na grade do feed, sem baixar nada do Drive. Quem grava o editado por fora (skill de edição) pode deixar sem: o app gera ao tocar o vídeo pela primeira vez |
-| `arquivado` | `true` tira das filas (e a pauta volta ao banco) |
+| `arquivado` / `excluidoEm` | `true` tira das filas (na conversa, a skill também devolve a pauta ao banco). É o que o botão **Excluir publicação** do app grava; dá para restaurar em **Mais → Excluídos**. O Drive não é tocado |
 
 **`roteiro.tipo`**: `integral`, `topicos`, `captacao`, `voiceover`, `edicao`, `slides` (carrossel e estático) e `stories`. No `texto` e nos `blocos`, uma linha que começa com `## ` vira título e uma que começa com `- ` vira item de lista.
 

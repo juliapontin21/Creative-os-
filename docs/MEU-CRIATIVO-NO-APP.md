@@ -31,6 +31,7 @@ Saíram: Captar agora e Projetos.
 > - **Gravar ou juntar campos** (cria se não existir): `select mc_merge('videos', 'V012', '{"linkEditado": "…"}'::jsonb);`. A junção é só no primeiro nível: para mudar um campo dentro de `status`, `narracao` etc., leia o objeto e mande ele inteiro (ex.: `'{"status": {"roteiro":"aprovado","captacao":"pendente","edicao":"editado","publicacao":"aprovado"}}'`).
 > - **Vários de uma vez**: várias chamadas `mc_merge` no mesmo `execute_sql`, separadas por `;`.
 > - **Apagar**: `delete from mc_docs where col = 'takes' and id = 'T000';`
+> - **Vídeo excluído pela Júlia** (botão **Excluir publicação**): fica com `arquivado: true`, `excluidoEm` e `antesExcluir` (status e publicação de antes, usados pelo **Restaurar** em Mais → Excluídos). Não edite, programe nem conte vídeos com `arquivado = true`.
 > - **Pedidos dos botões do app**: `select id, data from mc_docs where col = 'pedidos' and data->>'status' = 'novo';` Atenda e marque com `mc_merge('pedidos', '<id>', '{"status":"feito","resposta":"…"}'::jsonb)`.
 > - O app mostra tudo na hora (atualização ao vivo). Não declarar pronto o que não foi gravado no banco.
 > - **Envio de arquivos**: a Júlia sobe takes, narrações, contínuos e inserções pelo próprio app (Produção → Subir). Os nomes continuam `MeuCriativo T014 CORPO - …`, `MeuCriativo NAR-V012 - …`, `MeuCriativo VC-V012 - …`, `MeuCriativo X003 - …`, em `Meu Criativo / <produto> / <V012> / Takes brutos` ou `Inserções`. A antiga página de envio não é mais usada.
