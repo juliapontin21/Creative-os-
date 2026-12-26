@@ -1800,6 +1800,7 @@ document.addEventListener('change',e=>{const el=e.target;
 /* Os dados vêm da tabela mc_docs (Supabase). O Claude grava lá pelo conector; o app mostra e age. */
 const MC={S:{produtos:[],videos:[],takes:[],ideias:[],pedidos:[],semanas:[],insercoes:[],linguagem:[]},estado:{},config:{},on:false,loaded:false};
 const MC_COLS=Object.keys(MC.S);
+MC.lixo=[]; /* vídeos excluídos pela Júlia (arquivado:true): fora de todas as telas, só em Mais → Excluídos */
 UI.mc={rtab:'roteiros',lista:null,rev:null,ed:null,produto:null,f:{produto:'',status:'',semana:'',q:''},prod:{area:'gravacao',local:'casa',cenario:null,modo:'blocados',produto:null},ideias:{produto:'',status:''}};
 try{UI.mc.trecho=!!localStorage.getItem('mc-trecho')}catch(e){UI.mc.trecho=false};try{UI.mc.narCenas=!!localStorage.getItem('mc-narcenas')}catch(e){UI.mc.narCenas=false}
 const mById=(c,id)=>MC.S[c].find(x=>x.id===id);
@@ -1826,6 +1827,7 @@ function mcApply(r){
   if(r.col==='config'&&r.id==='geral'){MC.config=r.data||{};return}
   if(r.col==='config'&&r.id==='regras'){MC.regras=r.data||{};return}
   if(!MC.S[r.col])return;
+  if(r.col==='videos'){MC.lixo=MC.lixo.filter(x=>x.id!==r.id);if(doc.arquivado){MC.lixo.push(doc);MC.S.videos=MC.S.videos.filter(x=>x.id!==r.id);return}}
   const L=MC.S[r.col],i=L.findIndex(x=>x.id===r.id);if(i>=0)L[i]=doc;else L.push(doc);
 }
 async function mcLoad(){
@@ -1836,7 +1838,7 @@ async function mcLoad(){
     if(error){if(/mc_docs|relation|schema cache/i.test(error.message))MC.missing=true;console.warn('mc',error.message);break}
     all.push(...arr(data));if(arr(data).length<1000)break;
   }
-  MC_COLS.forEach(c=>MC.S[c]=[]);all.forEach(mcApply);MC.on=!MC.missing;MC.loaded=true;
+  MC_COLS.forEach(c=>MC.S[c]=[]);MC.lixo=[];all.forEach(mcApply);MC.on=!MC.missing;MC.loaded=true;
   if(MC.on){
     try{SB.channel('mc_docs_live').on('postgres_changes',{event:'*',schema:'public',table:'mc_docs'},p=>{
       if(p.eventType==='DELETE'){const o=p.old||{};if(MC.S[o.col])MC.S[o.col]=MC.S[o.col].filter(x=>x.id!==o.id)}else mcApply(p.new);
@@ -2094,7 +2096,8 @@ function mcEdDetail(v){
   ${['pronto','aguardando'].includes(mst(v,'edicao'))?`<div class="card" style="gap:8px"><h3>Edição</h3><div class="small muted">${mst(v,'edicao')==='pronto'?'Gravação completa. Quando quiser, mande para o Claude editar.':'Ainda faltam arquivos deste vídeo. Se mandar mesmo assim, o Claude edita com o que tiver e avisa o que adaptou.'}</div><button class="btn sm pri" style="align-self:flex-start" data-act="mc-edsend" data-id="${h(v.id)}">Mandar pra edição</button></div>`:''}
   ${mst(v,'edicao')==='fila'?`<div class="card" style="gap:8px"><h3>Edição</h3><div class="small">Na fila de edição. Peça ao Claude: “edita a fila”.</div><button class="btn sm ghost" style="align-self:flex-start" data-act="mc-edunsend" data-id="${h(v.id)}">Tirar da fila</button></div>`:''}
   ${mst(v,'edicao')==='editado'?mcPubCard(v):''}
-  ${arr(v.edicaoVersoes).length?`<details class="card"><summary><b>Versões</b> (${v.edicaoVersoes.length})</summary>${v.edicaoVersoes.map(x=>`<div class="small" style="padding:6px 0;border-top:1px solid var(--line)">v${h(x.v)} · ${h(x.data||'')} ${x.pedido?'· '+h(x.pedido):''} ${x.link?`<a href="${h(x.link)}" target="_blank" rel="noopener" style="color:var(--accent)">abrir</a>`:''}</div>`).join('')}</details>`:''}</div>`;
+  ${arr(v.edicaoVersoes).length?`<details class="card"><summary><b>Versões</b> (${v.edicaoVersoes.length})</summary>${v.edicaoVersoes.map(x=>`<div class="small" style="padding:6px 0;border-top:1px solid var(--line)">v${h(x.v)} · ${h(x.data||'')} ${x.pedido?'· '+h(x.pedido):''} ${x.link?`<a href="${h(x.link)}" target="_blank" rel="noopener" style="color:var(--accent)">abrir</a>`:''}</div>`).join('')}</details>`:''}
+  <button class="btn wide danger" data-act="mc-excluir" data-id="${h(v.id)}">Excluir publicação</button></div>`;
 }
 
 /* ---------- PAINEL DA EDIÇÃO: quanto já foi editado e quanto falta ---------- */
@@ -2136,6 +2139,29 @@ function mcPubCard(v){
   ${edit?`<div class="row" style="gap:8px;flex-wrap:wrap"><label class="f" style="flex:1">Dia<input type="date" id="mc-pubdata" value="${h(s.data)}"></label><label class="f" style="flex:1">Horário<input type="time" id="mc-pubhora" step="1800" value="${h(s.hora)}"></label></div><div class="row" style="gap:6px"><button class="btn sm pri" data-act="mc-pubsave" data-id="${h(v.id)}">Pôr na fila para programar</button><button class="btn sm ghost" data-act="mc-pubcancel">Cancelar</button></div>`:''}
   ${st!=='programar'&&!edit?`<div class="small muted">Escolha como este vídeo vai para o TikTok. Nada é enviado sozinho.</div><div class="row" style="flex-wrap:wrap;gap:6px"><button class="btn sm pri" data-act="mc-pubedit" data-id="${h(v.id)}">Programar</button><button class="btn sm" data-act="mc-pubdraft" data-id="${h(v.id)}">Mandar pro rascunho</button></div>`:''}
   </div>`;
+}
+/* Excluir = arquivar: sai de todas as telas e das filas do Claude, e pode ser restaurado em Mais → Excluídos. Nada é apagado no Drive nem no TikTok. */
+async function mcExcluir(id){
+  const v=mById('videos',id);if(!v)return;const st=mst(v,'publicacao');
+  const av=st==='postado'?'\n\nEle já foi postado: continua no TikTok, mas sai das contagens do app.':st==='agendado'?'\n\nEle já está agendado no TikTok Studio: cancele lá também, senão será publicado.':st==='rascunho'?'\n\nO rascunho continua no TikTok do celular: apague lá também.':'';
+  if(!confirm(`Excluir ${id} · ${mProd(v.produto)}?${av}\n\nOs arquivos do Drive não são apagados. Dá para restaurar em Mais → Excluídos.`))return;
+  const old={status:v.status,publicacao:v.publicacao,arquivado:v.arquivado,excluidoEm:v.excluidoEm,antesExcluir:v.antesExcluir};
+  const s={...(v.status||{}),publicacao:'nao'};if(['fila','em_edicao'].includes(s.edicao))s.edicao='pronto';
+  if(!await mcSave('videos',id,{arquivado:true,excluidoEm:new Date().toISOString(),antesExcluir:{status:v.status||{},publicacao:v.publicacao||{}},status:s,publicacao:{...(v.publicacao||{}),data:'',hora:''}})){Object.assign(v,old);return}
+  mcApply({col:'videos',id,data:v});
+  for(const p of MC.S.pedidos.filter(p=>p.ref===id&&p.status==='novo'))await mcSave('pedidos',p.id,{status:'feito',resposta:'Publicação excluída no app.'});
+  UI.mc.ed=null;render();toast(id+' excluído');
+}
+async function mcRestaurar(id){
+  const v=MC.lixo.find(x=>x.id===id);if(!v)return;const a=v.antesExcluir||{};
+  const pt={arquivado:false,excluidoEm:null,antesExcluir:null,...(a.status?{status:a.status}:{}),...(a.publicacao?{publicacao:a.publicacao}:{})};
+  if(!await mcSave('videos',id,pt))return;
+  mcApply({col:'videos',id,data:{...v,...pt}});render();lixoSheet('tiktok');toast(id+' restaurado');
+}
+/* Lista dos excluídos, com Restaurar (TikTok Shop e Instagram). */
+function lixoSheet(w){
+  const ig=w==='instagram',L=(ig?IG.S.conteudos.filter(c=>c.arquivado):MC.lixo).slice().sort((a,b)=>String(b.excluidoEm||'').localeCompare(String(a.excluidoEm||''))||numSort(a,b));
+  sheet('Excluídos',`<div class="small muted">Não aparecem em nenhuma tela nem nas filas. Os arquivos do Drive continuam lá.</div><div class="list">${L.map(x=>`<div class="card"><div class="row between"><span class="grow"><b>${h(ig?(x.titulo||x.id):vTitle(x))}</b><br><span class="small muted">${h(x.id)}${x.excluidoEm?' · excluído em '+fmtShort(iso(new Date(x.excluidoEm))):''}</span></span><button class="btn sm" data-act="${ig?'ig':'mc'}-restaurar" data-id="${h(x.id)}">Restaurar</button></div></div>`).join('')||'<div class="empty">Nada excluído.</div>'}</div>`);
 }
 async function mcPubDraft(id){
   if(MODE!=='web')return toast('O envio para o TikTok funciona no app web.');
@@ -2248,6 +2274,9 @@ Object.assign(ACT,{
   'mc-need':d=>{const ids=mcNeed().filter(o=>o.kind==='roteiro').map(o=>o.v.id);mcOpenRev(ids,ids.indexOf(d.id))},
   'mc-needall':()=>mcOpenLista('Precisam de você',mcNeed().map(o=>o.v.id)),
   'mc-ed':d=>{UI.mc.ed=d.id;go('producao')},
+  'mc-excluir':d=>mcExcluir(d.id),
+  'mc-restaurar':d=>mcRestaurar(d.id),
+  'lixo':d=>lixoSheet(d.w),
   'mc-edback':()=>{UI.mc.ed=null;render()},
   'mc-back':()=>{if(UI.mc.rev&&UI.mc.lista)UI.mc.rev=null;else{UI.mc.rev=null;UI.mc.lista=null}render();window.scrollTo(0,0)},
   'mc-rtab':d=>{if(d.k==='produtos'){go('produtos');return}UI.mc.rtab=d.k;UI.mc.produto=null;render()},
@@ -2306,7 +2335,7 @@ document.addEventListener('change',e=>{const el=e.target,v=el.value;
 /* ---------- agenda: rascunhos do TikTok e datas de publicação ---------- */
 function mcCalItems(){
   const out=[];
-  arr(UI.tt?.drafts).forEach(r=>{if(!r.sent_at||['erro','ignorado','substituido'].includes(r.status))return;const d=iso(new Date(r.sent_at));out.push({kind:'mc',type:'publicacao',date:d,time:'',label:(r.status==='publicado'?'Publicado: ':'Rascunho: ')+[r.video_code,r.product].filter(Boolean).join(' · '),sub:r.status==='publicado'?'Publicado no TikTok':'Rascunho no TikTok · cole a legenda e publique',act:'data-act="go-tt"'})});
+  const fora=new Set(MC.lixo.map(v=>v.id));arr(UI.tt?.drafts).forEach(r=>{if(!r.sent_at||fora.has(r.video_code)||['erro','ignorado','substituido'].includes(r.status))return;const d=iso(new Date(r.sent_at));out.push({kind:'mc',type:'publicacao',date:d,time:'',label:(r.status==='publicado'?'Publicado: ':'Rascunho: ')+[r.video_code,r.product].filter(Boolean).join(' · '),sub:r.status==='publicado'?'Publicado no TikTok':'Rascunho no TikTok · cole a legenda e publique',act:'data-act="go-tt"'})});
   const inTT=new Set(arr(UI.tt?.drafts).map(r=>r.video_code).filter(Boolean));
   const porDia={};MC.S.videos.forEach(v=>{const d=v.publicacao&&v.publicacao.data;if(!d||inTT.has(v.id))return;(porDia[String(d).slice(0,10)]=porDia[String(d).slice(0,10)]||[]).push(v)});
   Object.entries(porDia).forEach(([d,vs])=>out.push({kind:'mc',type:'publicacao',date:d,time:'',label:`TikTok: ${vs.length} postage${vs.length>1?'ns':'m'}`,sub:[...new Set(vs.map(v=>mProd(v.produto)))].slice(0,3).join(' · '),act:`data-act="cal-dia" data-d="${d}"`}));
@@ -2555,7 +2584,7 @@ function vRegras(){
 /* ---------- Mais ---------- */
 function vMais(){
   const np=MC.loaded&&!mcOff()?pendencias().length:0;const it=[['pendencias','Pendências',np?`${np} itens travando conteúdo`:'O que trava cada conteúdo'],['roteiros','Roteiros','Lista, revisão e aprovação'],['ideias','Notas','Ideias, referências e etiquetas'],['agenda','Agenda','Compromissos'],['ajustes','Ajustes','TikTok, conta e regras']];
-  return topBar('Mais','Outras áreas')+`<div class="sec"><div class="list">${it.map(([v,l,s])=>`<button class="card tap" data-act="go" data-v="${v}"><b>${l}</b><span class="small muted">${s}</span></button>`).join('')}<div class="card" style="opacity:.6"><b>Performance</b><span class="small muted">Em breve: vendas, GMV e vídeos campeões</span></div></div></div>`;
+  return topBar('Mais','Outras áreas')+`<div class="sec"><div class="list">${it.map(([v,l,s])=>`<button class="card tap" data-act="go" data-v="${v}"><b>${l}</b><span class="small muted">${s}</span></button>`).join('')}<button class="card tap" data-act="lixo" data-w="tiktok"><b>Excluídos</b><span class="small muted">${MC.lixo.length?MC.lixo.length+' para restaurar se quiser':'Publicações que você excluir ficam aqui'}</span></button><div class="card" style="opacity:.6"><b>Performance</b><span class="small muted">Em breve: vendas, GMV e vídeos campeões</span></div></div></div>`;
 }
 
 /* ============ SEU DIA, PENDÊNCIAS E SESSÕES DE GRAVAÇÃO ============ */
@@ -3045,6 +3074,20 @@ async function igSave(col,id,patch){
   return true;
 }
 async function igSetSt(id,k,v,extra={}){const c=igById(id);if(!c)return;const st={...(c.status||{}),[k]:v};await igSave('conteudos',id,{status:st,...extra});render();if(UI.detail)renderDetail()}
+async function igExcluir(id){
+  const c=igById(id);if(!c)return;const st=igSt(c,'publicacao');
+  const av=st==='publicado'?'\n\nEla já foi postada: continua no Instagram, mas sai do calendário e do feed do app.':st==='programado'?'\n\nEla já está programada: cancele no Instagram também, senão será publicada.':'';
+  if(!confirm(`Excluir “${c.titulo||id}”?${av}\n\nOs arquivos do Drive não são apagados. Dá para restaurar em Mais → Excluídos.`))return;
+  const s={...(c.status||{})},old={arquivado:c.arquivado,excluidoEm:c.excluidoEm,status:c.status};if(['fila','em_edicao'].includes(s.edicao))s.edicao='pendente';
+  if(!await igSave('conteudos',id,{arquivado:true,excluidoEm:new Date().toISOString(),status:s})){const x=igById(id);if(x)Object.assign(x,old);return}
+  for(const p of IG.S.pedidos.filter(p=>p.ref===id&&p.status==='novo'))await igSave('pedidos',p.id,{status:'feito',resposta:'Publicação excluída no app.'});
+  if(UI.detail&&UI.detail.t==='ig'&&UI.detail.id===id)ACT['close-detail']();else{render();if(UI.detail)renderDetail()}
+  toast('Publicação excluída');
+}
+async function igRestaurar(id){
+  if(!await igSave('conteudos',id,{arquivado:false,excluidoEm:null})){const c=igById(id);if(c)c.arquivado=true;return}
+  render();if(UI.detail)renderDetail();else lixoSheet('instagram');toast('Publicação restaurada');
+}
 async function igPedido(tipo,ref,texto){
   const id='PD'+Date.now().toString(36).toUpperCase();const data={tipo,ref:ref||'',texto:texto||'',status:'novo',criadoEm:new Date().toISOString()};
   IG.S.pedidos.push({id,...data});const ok=await igSave('pedidos',id,data);if(ok)toast('Pedido enviado ao Claude');return ok;
@@ -3198,6 +3241,7 @@ function vIgMais(){
   const m=TODAY.slice(0,7),pl=IG.S.planos.find(p=>p.id===m)||[...IG.S.planos].sort((a,b)=>String(b.id).localeCompare(String(a.id)))[0];
   const it=[['ig-plano','Plano do mês',pl?`${pl.titulo||pl.id} · ${pl.status==='aprovado'?'aprovado':h(pl.status||'rascunho')}`:'Ainda não aprovado'],['ig-banco','Banco de ideias',`${IG.S.ideias.length} pautas guardadas`],['agenda','Compromissos','Agenda compartilhada com o TikTok Shop'],['ajustes','Ajustes','Conta e importação']];
   return igTop('Mais','Instagram')+`<div class="sec"><div class="list">${it.map(([v,l,s])=>`<button class="card tap" data-act="${v.startsWith('ig-')?v:'go'}" data-v="${v}"><b>${l}</b><span class="small muted">${s}</span></button>`).join('')}
+  <button class="card tap" data-act="lixo" data-w="instagram"><b>Excluídos</b><span class="small muted">${(n=>n?n+' para restaurar se quiser':'Publicações que você excluir ficam aqui')(IG.S.conteudos.filter(c=>c.arquivado).length)}</span></button>
   <button class="card tap" data-act="ws-set" data-w="tiktok"><b>Ir para o TikTok Shop</b><span class="small muted">Trocar de espaço</span></button></div></div>`;
 }
 function igPlanoSheet(){
@@ -3274,7 +3318,7 @@ function pIg(c){
   const PS=[['bruto','Brutos',c.arquivos,'O que você gravou'],['insercao','Inserções',c.insercoes,'Prints, imagens e telas que entram no vídeo'],['broll','B-rolls',c.brolls,'Imagens de apoio'],['editado','Aprovado',c.editado,'A versão final, depois que você aprova a edição']];
   o+=`<div class="sec"><div class="sec-h"><h2>Pasta no Drive</h2>${c.drive&&c.drive.link?`<a class="btn sm ghost" href="${h(c.drive.link)}" target="_blank" rel="noopener">Abrir pasta ↗</a>`:''}</div><div class="list">${PS.map(([k,l,A,d])=>{A=arr(A);return`<div class="card" style="gap:4px"><div class="row between"><b>${l}${A.length?` · ${A.length}`:''}</b><button class="btn sm" data-act="ig-up" data-k="${k}" data-id="${c.id}">⬆ Subir</button></div><span class="small muted">${d}</span>${A.map(a=>`<a class="small" href="${h(a.link||'#')}" target="_blank" rel="noopener" style="color:var(--accent);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${h(a.nome||'arquivo')} ↗</a>`).join('')}</div>`}).join('')}</div><div class="small muted">${c.drive?'O que você ou o Claude colocar direto nessas pastas do Drive aparece aqui sozinho.':'A pasta é criada no Drive no primeiro envio: Creative OS / Instagram / '+h(c.id)+' …, com Brutos, Inserções, B-rolls, Capa e Aprovado.'}</div></div>`;
   if(igSt(c,'publicacao')==='publicado')o+=`<div class="sec"><div class="card" style="gap:8px"><b>Postado${pub.em?' em '+fmtShort(pub.em.slice(0,10)):''}</b><label class="f">Link do post<input type="url" value="${h(pub.link||'')}" placeholder="https://www.instagram.com/…" data-igf="publicacao.link" data-id="${c.id}"></label><button class="btn sm ghost" data-act="ig-despostar" data-id="${c.id}" style="align-self:flex-start">Desfazer “postei”</button></div></div>`;
-  o+=`<div class="sec"><button class="btn wide" data-act="ig-ajuste" data-id="${c.id}" data-k="roteiro">Pedir ajuste ao Claude</button>${c.obs?`<div class="small muted">${h(c.obs)}</div>`:''}</div>`;
+  o+=`<div class="sec"><button class="btn wide" data-act="ig-ajuste" data-id="${c.id}" data-k="roteiro">Pedir ajuste ao Claude</button>${c.arquivado?`<button class="btn wide" data-act="ig-restaurar" data-id="${c.id}">Restaurar publicação</button>`:`<button class="btn wide danger" data-act="ig-excluir" data-id="${c.id}">Excluir publicação</button>`}${c.obs?`<div class="small muted">${h(c.obs)}</div>`:''}</div>`;
   return o;
 }
 function igOpen(id){const D=UI.detail;UI.detail={t:'ig',id,...(D&&D.t==='igdia'?{back:D}:{})};renderDetail()}
@@ -3312,7 +3356,7 @@ function pIgDia(d){
     if(M.length)o+=`<div class="list" style="margin-top:8px">${M.map(c=>igRow(c,{label:'hoje em '+fmtShort(igPub(c)),acts:`<button class="btn sm pri" data-act="ig-mover" data-id="${c.id}" data-d="${d}">Trazer para ${fmtShort(d)}</button>`})).join('')}</div>`}
   else if(!P.length&&!G.length)o+=`<div class="empty" style="margin-top:14px">Nada neste dia.</div>`;
   if(P.length)o+=`<div class="sec"><div class="sec-h"><h2>Postagens</h2><span class="small muted">${P.length}</span></div>${P.map(c=>{const t=IG_TIPOS[c.tipo]||['Conteúdo','•'],pb=c.publicacao||{},a=igActs(c);
-    return`<div class="ig-dcard"><button class="ig-main" style="padding:0" data-act="ig-open" data-id="${c.id}">${igDot(c.pilar)}<span class="grow"><b>${h(c.titulo||c.id)}</b><span class="small muted">${t[1]} ${t[0]} · ${IG_DEST[igDestino(c)]}${pb.hora?' · '+h(pb.hora):''}${c.fixado?' · 📌 fixado':''}</span></span><span class="small muted">›</span></button>${igEtapas(c).replace('margin-top:12px','margin-top:0')}${igMidia(c)}${a?`<div class="row" style="flex-wrap:wrap;gap:6px">${a}</div>`:''}</div>`}).join('')}</div>`;
+    return`<div class="ig-dcard"><button class="ig-main" style="padding:0" data-act="ig-open" data-id="${c.id}">${igDot(c.pilar)}<span class="grow"><b>${h(c.titulo||c.id)}</b><span class="small muted">${t[1]} ${t[0]} · ${IG_DEST[igDestino(c)]}${pb.hora?' · '+h(pb.hora):''}${c.fixado?' · 📌 fixado':''}</span></span><span class="small muted">›</span></button>${igEtapas(c).replace('margin-top:12px','margin-top:0')}${igMidia(c)}<div class="row" style="flex-wrap:wrap;gap:6px">${a}<button class="btn sm ghost danger" data-act="ig-excluir" data-id="${c.id}">Excluir</button></div></div>`}).join('')}</div>`;
   if(G.length)o+=`<div class="sec"><div class="sec-h"><h2>Gravações</h2><span class="small muted">${G.length}</span></div><div class="list">${G.map(c=>igRow(c,{acts:igActs(c),data:'grv'})).join('')}</div></div>`;
   return o;
 }
@@ -3407,6 +3451,8 @@ Object.assign(ACT,{
   'ws-set':d=>wsSet(d.w),
   'ws-trocar':()=>{UI.ws=null;try{sessionStorage.removeItem('cos_ws')}catch(_){}UI.detail=null;document.getElementById('layer').innerHTML='';render();window.scrollTo(0,0)},
   'ig-open':d=>igOpen(d.id),
+  'ig-excluir':d=>igExcluir(d.id),
+  'ig-restaurar':d=>igRestaurar(d.id),
   'ig-dia':d=>{UI.ig.dia=addDays(UI.ig.dia||TODAY,+d.n);render()},
   'ig-prod':d=>{UI.ig.prod=d.k;render()},
   'ig-cen':d=>{UI.ig.cen=UI.ig.cen===d.v?'':d.v;render()},
